@@ -18,7 +18,9 @@
   <meta property="og:url" content="https://nidoos.nido-holdings.com/vi/" />
   <meta property="og:title" content="NidoOS — Hệ điều hành Linux cho người Việt trên nền Ubuntu 26.04 LTS" />
   <meta property="og:description" content="Cài xong gõ tiếng Việt Sen Việt mượt ngay, font Be Vietnam Pro chuẩn dấu, NidoOffice hỗ trợ ký số USB Token, NidoBox OCR tiếng Việt ngoại tuyến và AI Bật/Tắt chủ động." />
-  <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/wallpaper-halong.jpg" />
+  <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-vi.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,7 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/styles.css" />
 </head>
-<body data-asset-base="../assets">
+<body data-shot-base="../assets/screenshots/vi">
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="./" aria-label="Trang chủ NidoOS">
@@ -128,66 +130,25 @@
 
         <div class="showcase">
           <div class="showcase-frame">
-            <img class="showcase-real-img" data-real-screenshot alt="Ảnh chụp màn hình thực tế NidoOS" hidden />
-
-            <div class="showcase-ui" data-fallback-ui>
-              <div class="shell-topbar">
-                <span class="shell-pill">Menu Nido</span>
-                <span class="shell-pill">T5 14:30</span>
-                <div class="shell-right">
-                  <span class="shell-pill">NidoBox</span>
-                  <span class="shell-pill">VI &middot; Sen Việt</span>
-                </div>
-              </div>
-
-              <div class="shell-card" data-shot-panel="desktop">
-                <div class="shell-card-head">
-                  <span>Nido Calm Shell</span>
-                  <span class="shell-tag">Tiếng Việt 100%</span>
-                </div>
-                <h3>Giao diện thuần Việt, sạch telemetry</h3>
-                <p>Thanh Viên nang (Stage Capsule) tinh gọn kết hợp bộ hình nền danh thắng Việt Nam (Vịnh Ngọc Hạ Long, Rừng Thông Sương) và font Be Vietnam Pro không lỗi dấu từ trình cài đặt đến desktop.</p>
-              </div>
-
-              <div class="shell-card" data-shot-panel="nidohub-ai" hidden>
-                <div class="shell-card-head">
-                  <span>Nido AI Gateway &middot; 127.0.0.1:18090</span>
-                  <span class="shell-tag">Bật / Tắt chủ động</span>
-                </div>
-                <h3>Chạy Ollama ngoại tuyến, đám mây hoặc tắt hẳn</h3>
-                <p>Phù hợp cho cả cá nhân, văn phòng và phòng máy trường học: bật AI bằng Ollama offline / tài khoản Gemini, ChatGPT, Claude — hoặc tắt hoàn toàn chỉ bằng một cú bấm.</p>
-              </div>
-
-              <div class="shell-card" data-shot-panel="nidooffice" hidden>
-                <div class="shell-card-head">
-                  <span>NidoOffice &amp; Email Geary</span>
-                  <span class="shell-tag">Văn phòng Việt Nam</span>
-                </div>
-                <h3>Mở chuẩn file Word/Excel và ký số USB Token</h3>
-                <p>Xử lý mượt DOCX, XLSX, PPTX, PDF chuẩn hành chính – văn phòng Việt Nam, hỗ trợ ký số PAdES qua USB Token PKCS#11 ngay trên Linux, kèm email Geary nhẹ mượt.</p>
-              </div>
-
-              <div class="shell-card" data-shot-panel="senboard-box" hidden>
-                <div class="shell-card-head">
-                  <span>Sen Việt &amp; NidoBox</span>
-                  <span class="shell-tag">Telex &amp; VNI bản địa</span>
-                </div>
-                <h3>Gõ tiếng Việt không gạch chân &amp; tiện ích thực chiến</h3>
-                <p>Bộ gõ Sen Việt tích hợp sâu trên GNOME IBus (Telex &amp; VNI, đổi nhanh Super+Space), kèm NidoBox chụp ảnh + OCR tiếng Việt ngoại tuyến, giải nén không vỡ tên tệp tiếng Việt và mở khóa ổ đĩa NTFS từ Windows.</p>
-              </div>
-
-              <div style="height:8px;"></div>
-            </div>
+            <img
+              class="showcase-real-img"
+              data-real-screenshot
+              src="../assets/screenshots/vi/desktop.webp"
+              width="1280"
+              height="800"
+              fetchpriority="high"
+              alt="Màn hình chính NidoOS 0.2.1 LTS với Menu Nido và hình nền Vịnh Ngọc Hạ Long"
+            />
           </div>
 
           <div class="showcase-switcher">
-            <div class="tab-strip" role="tablist" aria-label="Khám phá NidoOS">
-              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-shot="desktop">Giao diện</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="nidohub-ai">AI Bật/Tắt</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="nidooffice">NidoOffice</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="senboard-box">Sen Việt &amp; Box</button>
+            <div class="tab-strip" role="tablist" aria-label="Ảnh chụp thực tế NidoOS">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-shot="desktop" data-alt="Màn hình chính NidoOS 0.2.1 LTS tiếng Việt" data-caption="Giao diện Nido Calm Shell thuần Việt trên nền Vịnh Ngọc Hạ Long, bộ gõ Sen Việt sẵn sàng">Giao diện</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="nidohub-ai" data-alt="NidoHub quản lý Bật/Tắt Trợ lý AI ngoại tuyến và đám mây" data-caption="NidoHub cho phép Bật/Tắt Trợ lý AI, chạy Ollama ngoại tuyến hoặc tài khoản Google/Gemini">AI Bật/Tắt</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="nidooffice" data-alt="NidoOffice bảng tính dự toán ngân sách tiếng Việt kèm trợ lý Nido AI" data-caption="NidoOffice mở bảng tính dự toán tiếng Việt và tóm tắt phân tích trực tiếp bằng Nido AI">NidoOffice</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="about" data-alt="Màn hình Giới thiệu hệ thống NidoOS 0.2.1 LTS" data-caption="Thông tin hệ thống NidoOS 0.2.1 LTS và thanh Viên nang (Stage Capsule) nổi ở đáy">Hệ thống</button>
             </div>
-            <span class="showcase-note" data-showcase-note data-real-note="Ảnh chụp thực tế nguyên bản từ NidoOS 0.2.1">Hình nền Vịnh Ngọc Hạ Long Sáng/Tối &middot; Thử nút góc trên bên phải</span>
+            <span class="showcase-note" data-showcase-note>Giao diện Nido Calm Shell thuần Việt trên nền Vịnh Ngọc Hạ Long, bộ gõ Sen Việt sẵn sàng</span>
           </div>
         </div>
       </div>

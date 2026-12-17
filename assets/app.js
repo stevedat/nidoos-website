@@ -109,44 +109,23 @@
 
   function initShowcase() {
     const buttons = document.querySelectorAll(".tab-btn[data-shot]");
-    const cards = document.querySelectorAll("[data-shot-panel]");
-    const realImg = document.querySelector("[data-real-screenshot]");
-    const fallbackUi = document.querySelector("[data-fallback-ui]");
+    const img = document.querySelector("[data-real-screenshot]");
     const noteEl = document.querySelector("[data-showcase-note]");
-    const assetBase = document.body.getAttribute("data-asset-base") || "./assets";
-
-    function loadShot(name) {
-      cards.forEach((c) => {
-        c.hidden = c.getAttribute("data-shot-panel") !== name;
-      });
-      if (!realImg || !fallbackUi) return;
-
-      const probe = new Image();
-      const src = `${assetBase}/screenshots/${name}.webp`;
-      probe.onload = () => {
-        realImg.src = src;
-        realImg.hidden = false;
-        fallbackUi.hidden = true;
-        if (noteEl && noteEl.getAttribute("data-real-note")) {
-          noteEl.textContent = noteEl.getAttribute("data-real-note");
-        }
-      };
-      probe.onerror = () => {
-        realImg.hidden = true;
-        fallbackUi.hidden = false;
-      };
-      probe.src = src;
-    }
+    const shotBase = document.body.getAttribute("data-shot-base") || "./assets/screenshots/en";
+    if (!buttons.length || !img) return;
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.getAttribute("data-shot");
+        const caption = btn.getAttribute("data-caption");
+        const alt = btn.getAttribute("data-alt");
+        if (!target) return;
         buttons.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-        if (target) loadShot(target);
+        img.setAttribute("src", `${shotBase}/${target}.webp`);
+        if (alt) img.setAttribute("alt", alt);
+        if (noteEl && caption) noteEl.textContent = caption;
       });
     });
-
-    loadShot("desktop");
   }
 
   function initCopyButtons() {

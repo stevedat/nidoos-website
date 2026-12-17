@@ -18,7 +18,9 @@
   <meta property="og:url" content="https://nidoos.nido-holdings.com/" />
   <meta property="og:title" content="NidoOS — Quiet Linux Desktop with Optional Local-First AI" />
   <meta property="og:description" content="Ubuntu 26.04 LTS with GNOME Wayland, an explicit ON/OFF local AI gateway, SenBoard global multilingual keyboard, NidoOffice, and NidoBox for amd64 and arm64." />
-  <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/wallpaper-halong.jpg" />
+  <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="vi_VN" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -57,7 +59,7 @@
   }
   </script>
 </head>
-<body data-asset-base="./assets">
+<body data-shot-base="./assets/screenshots/en">
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="./" aria-label="NidoOS home">
@@ -158,66 +160,25 @@
 
         <div class="showcase">
           <div class="showcase-frame">
-            <img class="showcase-real-img" data-real-screenshot alt="NidoOS real desktop screenshot" hidden />
-
-            <div class="showcase-ui" data-fallback-ui>
-              <div class="shell-topbar">
-                <span class="shell-pill">Nido Menu</span>
-                <span class="shell-pill">Thu 14:30</span>
-                <div class="shell-right">
-                  <span class="shell-pill">NidoBox</span>
-                  <span class="shell-pill">EN &middot; SenBoard</span>
-                </div>
-              </div>
-
-              <div class="shell-card" data-shot-panel="desktop">
-                <div class="shell-card-head">
-                  <span>Nido Calm Shell</span>
-                  <span class="shell-tag">GNOME Wayland</span>
-                </div>
-                <h3>Clean workspace, zero telemetry noise</h3>
-                <p>Floating Stage Capsule shows only open windows. Canonical telemetry, Ubuntu Pro nags, and pre-seeded Snap bloat are gone while standard Ubuntu APT stays 100% intact.</p>
-              </div>
-
-              <div class="shell-card" data-shot-panel="nidohub-ai" hidden>
-                <div class="shell-card-head">
-                  <span>Nido AI Gateway &middot; 127.0.0.1:18090</span>
-                  <span class="shell-tag">Explicit ON / OFF</span>
-                </div>
-                <h3>Local Ollama, cloud providers, or completely off</h3>
-                <p>First login asks once. Turn AI ON with offline Ollama or your own Gemini, ChatGPT, or Claude account — or turn AI OFF with strict fail-closed enforcement.</p>
-              </div>
-
-              <div class="shell-card" data-shot-panel="nidooffice" hidden>
-                <div class="shell-card-head">
-                  <span>NidoOffice &amp; Geary Email</span>
-                  <span class="shell-tag">Pre-installed</span>
-                </div>
-                <h3>Documents, PDF signing, and lightweight mail</h3>
-                <p>Native DOCX, XLSX, PPTX, PDF (with PAdES PKCS#11 hardware token signatures), and Markdown replace LibreOffice, paired with GTK Geary + Himalaya CLI.</p>
-              </div>
-
-              <div class="shell-card" data-shot-panel="senboard-box" hidden>
-                <div class="shell-card-head">
-                  <span>SenBoard &amp; NidoBox</span>
-                  <span class="shell-tag">15+ Languages · IBus</span>
-                </div>
-                <h3>Global multilingual typing and daily utilities</h3>
-                <p>SenBoard delivers smooth native IBus typing across 15+ languages and US/EU/JIS keyboards on Wayland and X11, paired with NidoBox capture + offline OCR, LAN QR sharing, and NTFS repair.</p>
-              </div>
-
-              <div style="height:8px;"></div>
-            </div>
+            <img
+              class="showcase-real-img"
+              data-real-screenshot
+              src="./assets/screenshots/en/desktop.webp"
+              width="1280"
+              height="800"
+              fetchpriority="high"
+              alt="NidoOS 0.2.1 LTS desktop with Nido Calm Shell menu on Ha Long Jade wallpaper"
+            />
           </div>
 
           <div class="showcase-switcher">
-            <div class="tab-strip" role="tablist" aria-label="Explore NidoOS">
-              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-shot="desktop">Desktop</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="nidohub-ai">AI ON/OFF</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="nidooffice">NidoOffice</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="senboard-box">SenBoard &amp; Box</button>
+            <div class="tab-strip" role="tablist" aria-label="Real NidoOS screenshots">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-shot="desktop" data-alt="NidoOS 0.2.1 LTS desktop with Nido Calm Shell menu" data-caption="Nido Calm Shell desktop with quick Nido Menu &amp; zero telemetry clutter">Desktop</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="nidohub-ai" data-alt="NidoHub AI Assistant ON/OFF control and local Ollama + cloud status" data-caption="NidoHub explicit AI ON/OFF control with offline Ollama (qwen2.5) and cloud accounts">AI ON/OFF</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="nidooffice" data-alt="NidoOffice document editor with integrated Nido AI assistant sidebar" data-caption="NidoOffice native DOCX/XLSX/PPTX/PDF suite with integrated Nido AI sidebar">NidoOffice</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="about" data-alt="GNOME Settings About screen showing NidoOS 0.2.1 LTS" data-caption="NidoOS 0.2.1 LTS system details with floating Nido Stage Capsule">About NidoOS</button>
             </div>
-            <span class="showcase-note" data-showcase-note data-real-note="Real unedited capture from NidoOS 0.2.1">Adaptive Obsidian &amp; Mist preview &middot; Toggle Light/Dark above</span>
+            <span class="showcase-note" data-showcase-note>Nido Calm Shell desktop with quick Nido Menu &amp; zero telemetry clutter</span>
           </div>
         </div>
       </div>
