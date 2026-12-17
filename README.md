@@ -4,7 +4,7 @@ Static bilingual website for **NidoOS** deployed at [https://nidoos.nido-holding
 
 - **English (Global):** `/` · RSS: `/en/rss.xml`
 - **Tiếng Việt:** `/vi/` · RSS: `/vi/rss.xml`
-- **OS Source & Issue Tracker:** [github.com/stevedat/NidoHub](https://github.com/stevedat/NidoHub)
+- **OS Source & Issue Tracker:** [github.com/stevedat/NidoOS](https://github.com/stevedat/NidoOS)
 
 ## Deployment
 
