@@ -173,7 +173,7 @@
     video.setAttribute("poster", posterUrl);
     if (playbackBtn) playbackBtn.hidden = true;
 
-    if (prefersReducedMotion() || !clipName) return;
+    if (!clipName) return;
 
     const base = getVideoBase();
     const cacheKey = `${base}/${clipName}`;
@@ -230,12 +230,27 @@
     video.load();
   }
 
+  function wirePlaybackToggle(stage) {
+    const playbackBtn = stage.querySelector("[data-playback-toggle]");
+    const video = stage.querySelector("video");
+    if (!playbackBtn || !video) return;
+    playbackBtn.addEventListener("click", () => {
+      if (video.paused) {
+        video.play().then(() => updatePlaybackButton(stage, true)).catch(() => {});
+      } else {
+        video.pause();
+        updatePlaybackButton(stage, false);
+      }
+    });
+  }
+
   function initMediaStages() {
     const mediaLang = resolveMediaLang();
     const shotBase = document.body.getAttribute("data-shot-base") || `/assets/screenshots/${mediaLang}`;
 
     const heroStage = document.querySelector('[data-media-stage="hero"]');
     if (heroStage) {
+      wirePlaybackToggle(heroStage);
       const heroClip = heroStage.getAttribute("data-clip") || "hero";
       attachClipToStage(heroStage, heroClip, `${shotBase}/desktop.webp`);
     }
@@ -245,6 +260,7 @@
     const featureButtons = document.querySelectorAll("[data-feature-btn]");
 
     if (featureStage && featurePoster && featureButtons.length) {
+      wirePlaybackToggle(featureStage);
       const activateFeature = (btn, loadVideo) => {
         const clip = btn.getAttribute("data-clip") || "";
         const posterName = btn.getAttribute("data-poster") || "desktop";
@@ -264,19 +280,6 @@
       featureButtons.forEach((btn) => {
         btn.addEventListener("click", () => activateFeature(btn, true));
       });
-
-      const playbackBtn = featureStage.querySelector("[data-playback-toggle]");
-      const featureVideo = featureStage.querySelector("video");
-      if (playbackBtn && featureVideo) {
-        playbackBtn.addEventListener("click", () => {
-          if (featureVideo.paused) {
-            featureVideo.play().then(() => updatePlaybackButton(featureStage, true)).catch(() => {});
-          } else {
-            featureVideo.pause();
-            updatePlaybackButton(featureStage, false);
-          }
-        });
-      }
 
       // Lazy-load the first feature clip only when the feature section scrolls near view
       if ("IntersectionObserver" in window) {

@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F3F5F2" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <title>NidoOS — Un escritorio sereno y listo para estudiar y trabajar</title>
   <meta name="description" content="NidoOS es un sistema de escritorio gratuito y sin anuncios: NidoOffice para todos tus formatos, conexión rápida a Claude, ChatGPT/Codex, Gemini o IA local, y sistema limpio con copias de seguridad y apps en NidoHub." />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/es" />
@@ -176,6 +177,18 @@
               poster="/assets/screenshots/en/desktop.webp"
               aria-hidden="true"
             ></video>
+            <button
+              type="button"
+              class="stage-playback-btn"
+              data-playback-toggle
+              data-pause-label="Pausar vista previa"
+              data-play-label="Reproducir vista previa"
+              aria-label="Pausar vista previa"
+              hidden
+            >
+              <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+              <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
+            </button>
           </div>
           <figcaption class="stage-caption">Escritorio NidoOS 0.2.1 — espacio sereno con NidoOffice, NidoAI y NidoHub listos desde el inicio</figcaption>
         </figure>

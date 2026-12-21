@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F3F5F2" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <title>NidoOS — Un bureau calme et prêt à l&#x27;emploi pour étudier et travailler</title>
   <meta name="description" content="NidoOS est un système desktop gratuit et sans publicité : NidoOffice multi-formats, connexion directe à Claude, ChatGPT/Codex, Gemini ou l&#x27;IA locale, et un système propre avec sauvegardes et applications dans NidoHub." />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/fr" />
@@ -176,6 +177,18 @@
               poster="/assets/screenshots/en/desktop.webp"
               aria-hidden="true"
             ></video>
+            <button
+              type="button"
+              class="stage-playback-btn"
+              data-playback-toggle
+              data-pause-label="Mettre l&#x27;aperçu en pause"
+              data-play-label="Lire l&#x27;aperçu"
+              aria-label="Mettre l&#x27;aperçu en pause"
+              hidden
+            >
+              <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+              <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
+            </button>
           </div>
           <figcaption class="stage-caption">Bureau NidoOS 0.2.1 — espace calme avec NidoOffice, NidoAI et NidoHub prêts dès l&#x27;installation</figcaption>
         </figure>

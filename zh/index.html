@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F3F5F2" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <title>NidoOS — 专注学习与高效办公的静谧桌面操作系统</title>
   <meta name="description" content="NidoOS 是一款免费、无广告、开箱即用的桌面操作系统：内置全格式 NidoOffice，一键接入 Claude、ChatGPT/Codex、Gemini 或本地 AI，并通过 NidoHub 轻松管理安全、备份与常用应用。" />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/zh" />
@@ -176,6 +177,18 @@
               poster="/assets/screenshots/en/desktop.webp"
               aria-hidden="true"
             ></video>
+            <button
+              type="button"
+              class="stage-playback-btn"
+              data-playback-toggle
+              data-pause-label="暂停预览"
+              data-play-label="播放预览"
+              aria-label="暂停预览"
+              hidden
+            >
+              <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+              <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
+            </button>
           </div>
           <figcaption class="stage-caption">NidoOS 0.2.1 桌面 — 开箱即用的 NidoOffice、NidoAI 与 NidoHub 纯净工作空间</figcaption>
         </figure>

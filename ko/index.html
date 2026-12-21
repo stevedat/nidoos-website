@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F3F5F2" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <title>NidoOS — 공부와 업무에 집중하는 고요한 데스크톱 OS</title>
   <meta name="description" content="광고와 추적 없는 무료 데스크톱 OS. 모든 문서 형식을 지원하는 NidoOffice, Claude·ChatGPT/Codex·Gemini·로컬 AI 간편 연결, NidoHub의 깔끔한 보안과 백업까지 바로 사용하세요." />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/ko" />
@@ -176,6 +177,18 @@
               poster="/assets/screenshots/en/desktop.webp"
               aria-hidden="true"
             ></video>
+            <button
+              type="button"
+              class="stage-playback-btn"
+              data-playback-toggle
+              data-pause-label="미리보기 일시정지"
+              data-play-label="미리보기 재생"
+              aria-label="미리보기 일시정지"
+              hidden
+            >
+              <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+              <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
+            </button>
           </div>
           <figcaption class="stage-caption">NidoOS 0.2.1 — NidoOffice, NidoAI, NidoHub이 바로 준비된 쾌적한 작업 환경</figcaption>
         </figure>

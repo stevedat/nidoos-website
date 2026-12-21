@@ -211,6 +211,7 @@ def render_page(loc: dict, all_locales: list[dict]) -> str:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F3F5F2" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <title>{esc(loc['metaTitle'])}</title>
   <meta name="description" content="{esc(loc['metaDescription'])}" />
   <link rel="canonical" href="{esc(loc['canonical'])}" />
@@ -342,6 +343,18 @@ def render_page(loc: dict, all_locales: list[dict]) -> str:
               poster="{esc(shot_base)}/desktop.webp"
               aria-hidden="true"
             ></video>
+            <button
+              type="button"
+              class="stage-playback-btn"
+              data-playback-toggle
+              data-pause-label="{esc(loc['features']['pauseVideo'])}"
+              data-play-label="{esc(loc['features']['playVideo'])}"
+              aria-label="{esc(loc['features']['pauseVideo'])}"
+              hidden
+            >
+              <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+              <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
+            </button>
           </div>
           <figcaption class="stage-caption">{esc(loc['hero']['heroCaption'])}</figcaption>
         </figure>

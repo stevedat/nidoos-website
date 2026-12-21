@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F3F5F2" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <title>NidoOS — Ein ruhiger Desktop für konzentriertes Arbeiten &amp; Lernen</title>
   <meta name="description" content="NidoOS ist ein kostenloses, werbefreies Desktop-Betriebssystem: NidoOffice für alle Dokumentformate, schnelle Anbindung an Claude, ChatGPT/Codex, Gemini oder lokale KI sowie Sicherheit, Backups und Apps in NidoHub." />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/de" />
@@ -176,6 +177,18 @@
               poster="/assets/screenshots/en/desktop.webp"
               aria-hidden="true"
             ></video>
+            <button
+              type="button"
+              class="stage-playback-btn"
+              data-playback-toggle
+              data-pause-label="Vorschau pausieren"
+              data-play-label="Vorschau abspielen"
+              aria-label="Vorschau pausieren"
+              hidden
+            >
+              <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+              <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
+            </button>
           </div>
           <figcaption class="stage-caption">NidoOS 0.2.1 — aufgeräumter Desktop mit NidoOffice, NidoAI und NidoHub ab dem ersten Start</figcaption>
         </figure>

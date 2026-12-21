@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F3F5F2" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <title>NidoOS — 仕事と学びに集中できる、静かなデスクトップOS</title>
   <meta name="description" content="NidoOSは広告やトラッキングのない無料デスクトップOS。多形式対応のNidoOffice、Claude・ChatGPT/Codex・Gemini・ローカルAIの簡単連携、安全なバックアップとアプリ管理をNidoHubひとつで。" />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/ja" />
@@ -176,6 +177,18 @@
               poster="/assets/screenshots/en/desktop.webp"
               aria-hidden="true"
             ></video>
+            <button
+              type="button"
+              class="stage-playback-btn"
+              data-playback-toggle
+              data-pause-label="プレビューを一時停止"
+              data-play-label="プレビューを再生"
+              aria-label="プレビューを一時停止"
+              hidden
+            >
+              <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+              <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
+            </button>
           </div>
           <figcaption class="stage-caption">NidoOS 0.2.1 — NidoOffice・NidoAI・NidoHubがすぐ使える静かな作業空間</figcaption>
         </figure>
