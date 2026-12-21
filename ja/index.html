@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F3F5F2" />
+  <title>NidoOS — 仕事と学びに集中できる、静かなデスクトップOS</title>
+  <meta name="description" content="NidoOSは広告やトラッキングのない無料デスクトップOS。多形式対応のNidoOffice、Claude・ChatGPT/Codex・Gemini・ローカルAIの簡単連携、安全なバックアップとアプリ管理をNidoHubひとつで。" />
+  <link rel="canonical" href="https://nidoos.nido-holdings.com/ja" />
+  <link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/" />
+  <link rel="alternate" hreflang="vi" href="https://nidoos.nido-holdings.com/vi" />
+  <link rel="alternate" hreflang="ja" href="https://nidoos.nido-holdings.com/ja" />
+  <link rel="alternate" hreflang="ko" href="https://nidoos.nido-holdings.com/ko" />
+  <link rel="alternate" hreflang="zh" href="https://nidoos.nido-holdings.com/zh" />
+  <link rel="alternate" hreflang="de" href="https://nidoos.nido-holdings.com/de" />
+  <link rel="alternate" hreflang="fr" href="https://nidoos.nido-holdings.com/fr" />
+  <link rel="alternate" hreflang="es" href="https://nidoos.nido-holdings.com/es" />
+  <link rel="alternate" hreflang="x-default" href="https://nidoos.nido-holdings.com/" />
+  <link rel="alternate" type="application/rss+xml" title="NidoOS Releases (English)" href="https://nidoos.nido-holdings.com/en/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="NidoOS Releases (Vietnamese)" href="https://nidoos.nido-holdings.com/vi/rss.xml" />
+
+  <meta property="og:site_name" content="NidoOS" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nidoos.nido-holdings.com/ja" />
+  <meta property="og:title" content="NidoOS — 仕事と学びに集中できる、静かなデスクトップOS" />
+  <meta property="og:description" content="NidoOSは広告やトラッキングのない無料デスクトップOS。多形式対応のNidoOffice、Claude・ChatGPT/Codex・Gemini・ローカルAIの簡単連携、安全なバックアップとアプリ管理をNidoHubひとつで。" />
+  <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="vi_VN" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body
+  data-page-lang="ja"
+  data-media-lang="en"
+  data-shot-base="/assets/screenshots/en"
+  data-video-base="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/web-media/v1/en"
+>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/ja" aria-label="NidoOS ホーム">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
+          <defs>
+            <linearGradient id="nidoBgJA" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1E293B" />
+              <stop offset="100%" stop-color="#0B1120" />
+            </linearGradient>
+            <linearGradient id="nidoAmberJA" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FBBF24" />
+              <stop offset="100%" stop-color="#EA580C" />
+            </linearGradient>
+            <linearGradient id="nidoEmeraldJA" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#059669" />
+              <stop offset="100%" stop-color="#34D399" />
+            </linearGradient>
+          </defs>
+          <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#nidoBgJA)" stroke="#334155" stroke-width="4" />
+          <rect x="64" y="64" width="28" height="128" rx="14" fill="url(#nidoEmeraldJA)" />
+          <rect x="164" y="64" width="28" height="128" rx="14" fill="#E2E8F0" />
+          <path d="M78 78 L178 178" stroke="url(#nidoAmberJA)" stroke-width="30" stroke-linecap="round" />
+          <circle cx="178" cy="78" r="11" fill="#FBBF24" />
+        </svg>
+        <span>NidoOS</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">特長</a>
+        <a href="#install">導入方法</a>
+        <a href="#releases">リリース</a>
+        <a href="https://github.com/stevedat/NidoOS">GitHub</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="ライト／ダーク切替" title="ライト／ダーク切替">
+          <svg data-icon-moon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <details class="lang-menu" data-lang-menu>
+          <summary aria-label="言語を選択">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span>JA</span>
+          </summary>
+          <ul class="lang-list" role="menu">
+              <li><a href="/" lang="en"><span>English</span><span class="lang-code">EN</span></a></li>
+              <li><a href="/vi" lang="vi"><span>Tiếng Việt</span><span class="lang-code">VI</span></a></li>
+              <li><a href="/ja" lang="ja" aria-current="page" class="active"><span>日本語</span><span class="lang-code">JA</span></a></li>
+              <li><a href="/ko" lang="ko"><span>한국어</span><span class="lang-code">KO</span></a></li>
+              <li><a href="/zh" lang="zh"><span>简体中文</span><span class="lang-code">ZH</span></a></li>
+              <li><a href="/de" lang="de"><span>Deutsch</span><span class="lang-code">DE</span></a></li>
+              <li><a href="/fr" lang="fr"><span>Français</span><span class="lang-code">FR</span></a></li>
+              <li><a href="/es" lang="es"><span>Español</span><span class="lang-code">ES</span></a></li>
+          </ul>
+        </details>
+
+        <a class="nav-cta" href="#download">ダウンロード</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="download">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="hero-meta">バージョン <strong data-release-version>0.2.1</strong> · 無料デスクトップOS · amd64 & arm64</p>
+          <h1>仕事と学びに集中できる、静かなデスクトップ</h1>
+          <p class="hero-sub">起動した瞬間から作業開始。多形式対応のNidoOffice、普段使っているAI（Claude・ChatGPT・Gemini・ローカルモデル）との簡単連携、そして広告ゼロの清潔なシステムをNidoHubで一元管理。</p>
+
+          <div class="download-dock" role="region" aria-label="ダウンロード">
+            <div class="arch-toggle" role="group" aria-label="Architecture">
+              <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">amd64（PC・ノートPC）</button>
+              <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">arm64（Apple Silicon・ARM）</button>
+            </div>
+            <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
+              <span>ISOをダウンロード</span>
+              <span class="btn-size" data-primary-size>5.25 GiB</span>
+            </a>
+          </div>
+
+          <details class="verify-drawer">
+            <summary>SHA-256チェックサム・パッケージ一覧（.manifest）・リリース情報を確認</summary>
+            <div class="verify-panel">
+              <div class="verify-row">
+                <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
+                <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5" data-copied-label="コピーしました">SHA-256をコピー</button>
+              </div>
+              <div class="verify-row">
+                <span class="mono">sha256sum --ignore-missing -c SHA256SUMS.txt</span>
+                <button type="button" class="copy-btn" data-copy-value="sha256sum --ignore-missing -c SHA256SUMS.txt" data-copied-label="コピーしました">コマンドをコピー</button>
+              </div>
+              <div class="verify-links">
+                <a data-checksums-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/SHA256SUMS.txt">SHA256SUMS.txt</a>
+                <a data-release-manifest-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/release-manifest.json">release-manifest.json</a>
+                <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">パッケージ一覧 (.manifest)</a>
+                <a href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/latest.json">latest.json</a>
+                <a href="https://apt.nido-holdings.com/">公式APTリポジトリ</a>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <figure class="hero-stage">
+          <div class="media-stage" data-media-stage="hero" data-clip="hero">
+            <img
+              class="stage-poster"
+              src="/assets/screenshots/en/desktop.webp"
+              width="1280"
+              height="800"
+              fetchpriority="high"
+              alt="NidoOffice・NidoAI・NidoHubを備えたNidoOSデスクトップ"
+            />
+            <video
+              class="stage-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="/assets/screenshots/en/desktop.webp"
+              aria-hidden="true"
+            ></video>
+          </div>
+          <figcaption class="stage-caption">NidoOS 0.2.1 — NidoOffice・NidoAI・NidoHubがすぐ使える静かな作業空間</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>必要なものはすべて揃い、邪魔なものは何もない</h2>
+          <p>初日から気持ちよく連携する4つのコア体験。</p>
+        </div>
+
+        <div class="feature-showcase">
+          <div class="feature-list" role="tablist" aria-label="主な特長">
+            <button
+              type="button"
+              class="feature-item"
+              role="tab"
+              aria-selected="true"
+              data-feature-btn
+              data-clip="office"
+              data-poster="nidooffice"
+              data-alt="テンプレートとAIを備えたNidoOfficeの文書編集画面"
+            >
+              <span class="feature-item-title">あらゆる文書に対応するNidoOffice</span>
+              <span class="feature-item-desc">DOCX・XLSX・PPTX・PDF・Markdown・HTML・税務書類まで1つのアプリで完結。テンプレート、素材リソース、文書内AIアシスタントも標準搭載。</span>
+            </button>
+            <button
+              type="button"
+              class="feature-item"
+              role="tab"
+              aria-selected="false"
+              data-feature-btn
+              data-clip="ai"
+              data-poster="nidohub-ai"
+              data-alt="Claude・ChatGPT/Codex・Gemini・Ollamaに接続されたNidoAI"
+            >
+              <span class="feature-item-title">今使っているAIをそのまま連携</span>
+              <span class="feature-item-desc">Claude・ChatGPT/Codex・Gemini・ローカルのOllamaモデルを一度つなぐだけで、デスクトップ上のあらゆるアプリやファイルからすぐ活用できます。</span>
+            </button>
+            <button
+              type="button"
+              class="feature-item"
+              role="tab"
+              aria-selected="false"
+              data-feature-btn
+              data-clip="hub"
+              data-poster="about"
+              data-alt="セキュリティ・バックアップ・アプリ一覧を管理するNidoHub"
+            >
+              <span class="feature-item-title">クリーンな保守・セキュリティ・バックアップ</span>
+              <span class="feature-item-desc">NidoHubひとつでシステムの保護、安全なバックアップと復元、安定したアップデート、豊富なアプリのワンクリック導入まで手軽に管理できます。</span>
+            </button>
+            <button
+              type="button"
+              class="feature-item"
+              role="tab"
+              aria-selected="false"
+              data-feature-btn
+              data-clip="desktop"
+              data-poster="desktop"
+              data-alt="広告や通知ノイズのないNidoOSデスクトップ"
+            >
+              <span class="feature-item-title">開いた瞬間から学業・仕事に集中</span>
+              <span class="feature-item-desc">広告ゼロ、トラッキングゼロ、軽快な動作。毎日の学習や実務に必要な環境が最初から整っており、面倒な初期設定は不要です。</span>
+            </button>
+          </div>
+
+          <div class="feature-stage-col">
+            <div class="media-stage feature-stage" data-media-stage="feature" data-clip="office">
+              <img
+                class="stage-poster"
+                data-feature-poster
+                src="/assets/screenshots/en/nidooffice.webp"
+                width="1280"
+                height="800"
+                loading="lazy"
+                alt="テンプレートとAIを備えたNidoOfficeの文書編集画面"
+              />
+              <video
+                class="stage-video"
+                data-feature-video
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="/assets/screenshots/en/nidooffice.webp"
+                aria-hidden="true"
+              ></video>
+              <button
+                type="button"
+                class="stage-playback-btn"
+                data-playback-toggle
+                data-pause-label="プレビューを一時停止"
+                data-play-label="プレビューを再生"
+                aria-label="プレビューを一時停止"
+                hidden
+              >
+                <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+                <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="install">
+      <div class="wrap split">
+        <div>
+          <h2>USBまたは仮想マシンですぐに開始</h2>
+          <ol class="step-list">
+            <li>
+              <span class="step-idx">01</span>
+              <div>
+                <strong>起動USBを作成、またはVMにマウント</strong>
+                <span>8 GB以上のUSBにVentoy・BalenaEtcher・Rufus（DDモード）で書き込みます。QEMU・VirtualBox・VMware・UTMではRAM 6–8 GB、ストレージ25 GB、UEFIを推奨。</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-idx">02</span>
+              <div>
+                <strong>起動して好みの言語を選択</strong>
+                <span>既定では英語で起動し、インストーラー最初の画面で日本語を含むシステム言語とキーボード配列を簡単に選択できます。</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-idx">03</span>
+              <div>
+                <strong>AIを連携、または完全オフラインで利用</strong>
+                <span>手持ちのAIアカウントやローカルモデルを設定することも、AIなしで使うことも自由。更新はNidoHubまたは標準APTで行えます。</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h2>システム概要</h2>
+          <dl class="spec-rows">
+            <div class="spec-row">
+              <dt>ベースOS</dt>
+              <dd>Ubuntu 26.04 LTS (<code>resolute</code>)、標準Linuxカーネル</dd>
+            </div>
+            <div class="spec-row">
+              <dt>対応アーキテクチャ</dt>
+              <dd><code>amd64</code>（Intel第6世代以降 / Ryzen 1000以降）&amp; UEFI <code>arm64</code></dd>
+            </div>
+            <div class="spec-row">
+              <dt>最小要件</dt>
+              <dd>RAM 6 GB、SSD 25 GB（学習・オフィス作業・クラウドAI・オフライン）</dd>
+            </div>
+            <div class="spec-row">
+              <dt>ローカルAI</dt>
+              <dd>オフラインOllamaモデル利用時はRAM 16 GB以上を推奨</dd>
+            </div>
+            <div class="spec-row">
+              <dt>アップデート</dt>
+              <dd>Ubuntu LTSセキュリティ更新 + GPG署名済み <code>apt.nido-holdings.com</code></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="releases">
+      <div class="wrap split">
+        <div>
+          <h2>リリース 0.2.1</h2>
+          <ul class="release-bullets">
+            <li><code>amd64</code> / <code>arm64</code> 両対応ISO、固定ダウンロードURL、<code>SHA256SUMS.txt</code>、Debian <code>.manifest</code> 一覧を提供。</li>
+            <li>テンプレート・リソース・内蔵AIを備えた多形式オフィススイート NidoOffice（<code>DOCX</code> / <code>XLSX</code> / <code>PPTX</code> / <code>PDF</code> / <code>Markdown</code> / <code>HTML</code>）。</li>
+            <li>Claude・ChatGPT/Codex・Gemini・ローカルOllamaをアプリ横断で使えるローカルAIゲートウェイ。</li>
+            <li>安全なバックアップと復元、ワンクリックアプリ導入を備えたNidoHub管理センター。</li>
+          </ul>
+          <div class="inline-links">
+            <a href="https://github.com/stevedat/NidoOS/blob/main/CHANGELOG.md">変更履歴</a>
+            <a href="/en/rss.xml">RSSフィード</a>
+            <a href="https://github.com/stevedat/NidoOS/releases">GitHub Releases</a>
+          </div>
+        </div>
+
+        <div>
+          <h2>透明性の高い2層ライセンス</h2>
+          <p class="prose">NidoOSデスクトップISOは個人・教育・組織を問わず無料でダウンロード、検証、インストール、更新できます。</p>
+          <p class="prose"><code>iso-builder/</code> 配下のOSビルド手順は <strong>Apache License 2.0</strong> で公開されています。自社製コンパイル済みアプリはNido Holdingsの権利に帰属し（NidoOS上で無料提供）、上流OSSパッケージは元のライセンスに従います。</p>
+          <div class="inline-links">
+            <a href="https://github.com/stevedat/NidoOS/blob/main/LICENSE">LICENSE</a>
+            <a href="https://github.com/stevedat/NidoOS/blob/main/THIRD_PARTY_PROVENANCE.md">パッケージ由来</a>
+            <a href="https://github.com/stevedat/NidoOS/blob/main/docs/SECURITY.md">セキュリティ</a>
+            <a href="https://github.com/stevedat/NidoOS/blob/main/CONTRIBUTING.md">貢献ガイド</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand footer-brand-link" href="/ja">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
+          <defs>
+            <linearGradient id="nidoBgJAFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1E293B" />
+              <stop offset="100%" stop-color="#0B1120" />
+            </linearGradient>
+            <linearGradient id="nidoAmberJAFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FBBF24" />
+              <stop offset="100%" stop-color="#EA580C" />
+            </linearGradient>
+            <linearGradient id="nidoEmeraldJAFooter" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#059669" />
+              <stop offset="100%" stop-color="#34D399" />
+            </linearGradient>
+          </defs>
+          <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#nidoBgJAFooter)" stroke="#334155" stroke-width="4" />
+          <rect x="64" y="64" width="28" height="128" rx="14" fill="url(#nidoEmeraldJAFooter)" />
+          <rect x="164" y="64" width="28" height="128" rx="14" fill="#E2E8F0" />
+          <path d="M78 78 L178 178" stroke="url(#nidoAmberJAFooter)" stroke-width="30" stroke-linecap="round" />
+          <circle cx="178" cy="78" r="11" fill="#FBBF24" />
+        </svg>
+            <span>NidoOS</span>
+          </a>
+          <p>現代の学びと仕事のための、広告ゼロで静かなデスクトップOS。</p>
+          <a class="footer-cta" href="#download">NidoOSをダウンロード</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>製品</h3>
+          <a href="#features">特長</a>
+          <a href="#install">導入方法</a>
+          <a href="#releases">リリース</a>
+          <a href="https://apt.nido-holdings.com/">APTリポジトリ</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>リソース</h3>
+          <a href="https://github.com/stevedat/NidoOS">GitHub</a>
+          <a href="https://github.com/stevedat/NidoOS/issues">Issues</a>
+          <a href="https://github.com/stevedat/NidoOS/discussions">Discussions</a>
+          <a href="/en/rss.xml">RSS</a>
+          <a href="mailto:contact@nido-holdings.com">contact@nido-holdings.com</a>
+        </div>
+
+        <div class="footer-col footer-langs">
+          <h3>言語</h3>
+          <div class="footer-lang-grid">
+          <a href="/" lang="en">English</a>
+          <a href="/vi" lang="vi">Tiếng Việt</a>
+          <a href="/ja" lang="ja" aria-current="page" class="active">日本語</a>
+          <a href="/ko" lang="ko">한국어</a>
+          <a href="/zh" lang="zh">简体中文</a>
+          <a href="/de" lang="de">Deutsch</a>
+          <a href="/fr" lang="fr">Français</a>
+          <a href="/es" lang="es">Español</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span>Nido Holdings &middot; <a href="https://nido-holdings.com">nido-holdings.com</a></span>
+        <span>Ubuntu LTSパッケージを基盤とする独立したLinuxディストリビューションです。Canonical Ltd.との提携や公認はありません。UbuntuはCanonical Ltd.の登録商標です。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+{
+  "lang": "es",
+  "locale": "es_ES",
+  "nativeName": "Español",
+  "shortLabel": "ES",
+  "path": "/es",
+  "canonical": "https://nidoos.nido-holdings.com/es",
+  "mediaLang": "en",
+  "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
+  "rssPath": "/en/rss.xml",
+  "metaTitle": "NidoOS — Un escritorio sereno y listo para estudiar y trabajar",
+  "metaDescription": "NidoOS es un sistema de escritorio gratuito y sin anuncios: NidoOffice para todos tus formatos, conexión rápida a Claude, ChatGPT/Codex, Gemini o IA local, y sistema limpio con copias de seguridad y apps en NidoHub.",
+  "nav": {
+    "homeLabel": "Inicio de NidoOS",
+    "features": "Funciones",
+    "install": "Instalar",
+    "releases": "Versiones",
+    "github": "GitHub",
+    "download": "Descargar",
+    "themeLabel": "Cambiar tema claro u oscuro",
+    "langLabel": "Seleccionar idioma"
+  },
+  "hero": {
+    "meta": "Versión {version} · Sistema de escritorio gratuito · amd64 y arm64",
+    "title": "Un escritorio tranquilo para trabajar de verdad",
+    "sub": "Listo desde el primer arranque: NidoOffice todo en uno, conexión directa a la IA que ya usas (Claude, ChatGPT, Gemini o modelos locales) y un sistema limpio sin anuncios gestionado desde NidoHub.",
+    "archAmd64": "amd64 (PC y portátil)",
+    "archArm64": "arm64 (Apple Silicon y ARM)",
+    "downloadBtn": "Descargar ISO",
+    "verifySummary": "Verificar suma SHA-256, lista de paquetes (.manifest) y metadatos",
+    "copySha": "Copiar SHA-256",
+    "copyCmd": "Copiar comando",
+    "copied": "Copiado",
+    "pkgManifestLabel": "Lista de paquetes (.manifest)",
+    "aptLabel": "Repositorio APT",
+    "heroVideoAlt": "Escritorio NidoOS mostrando NidoOffice, NidoAI y NidoHub",
+    "heroCaption": "Escritorio NidoOS 0.2.1 — espacio sereno con NidoOffice, NidoAI y NidoHub listos desde el inicio"
+  },
+  "features": {
+    "title": "Todo lo esencial listo, sin distracciones",
+    "sub": "Cuatro pilares diseñados para funcionar juntos desde el primer día.",
+    "listLabel": "Funciones clave",
+    "pauseVideo": "Pausar vista previa",
+    "playVideo": "Reproducir vista previa",
+    "items": [
+      {
+        "id": "office",
+        "poster": "nidooffice",
+        "title": "NidoOffice para todos tus documentos",
+        "desc": "Abre y edita DOCX, XLSX, PPTX, PDF, Markdown, HTML y documentos fiscales en una sola suite — con plantillas, recursos e IA integrada en cada documento.",
+        "alt": "NidoOffice editando documentos con plantillas e IA integrada"
+      },
+      {
+        "id": "ai",
+        "poster": "nidohub-ai",
+        "title": "Conecta la IA que ya utilizas",
+        "desc": "Vincula Claude, ChatGPT/Codex, Gemini o modelos locales de Ollama una sola vez y usa tu agente de IA en cualquier aplicación y archivo del equipo.",
+        "alt": "NidoAI conectado con Claude, ChatGPT/Codex, Gemini y Ollama local"
+      },
+      {
+        "id": "hub",
+        "poster": "about",
+        "title": "Sistema limpio, seguridad y respaldos",
+        "desc": "NidoHub mantiene tu equipo en forma: seguridad integrada, copias de seguridad y restauración seguras, actualizaciones estables y un catálogo de apps en un clic.",
+        "alt": "NidoHub mostrando seguridad, copias de seguridad y catálogo de apps"
+      },
+      {
+        "id": "desktop",
+        "poster": "desktop",
+        "title": "Enfocado para estudiar y trabajar al instante",
+        "desc": "Cero anuncios, cero rastreo y ligero en memoria. Enciende tu ordenador y empieza a estudiar o trabajar con tus herramientas esenciales ya preparadas.",
+        "alt": "Escritorio limpio de NidoOS sin anuncios ni interrupciones"
+      }
+    ]
+  },
+  "install": {
+    "stepsTitle": "Empieza en USB o máquina virtual",
+    "steps": [
+      {
+        "title": "Crea un USB o móntalo en una VM",
+        "desc": "Graba la ISO en un USB de 8 GB+ con Ventoy, BalenaEtcher o Rufus (modo DD). En QEMU, VirtualBox, VMware o UTM asigna 6–8 GB de RAM, 25 GB de disco y UEFI."
+      },
+      {
+        "title": "Arranca y elige tu idioma",
+        "desc": "El arranque predeterminado es en inglés. En la primera pantalla del instalador puedes seleccionar español y tu distribución de teclado."
+      },
+      {
+        "title": "Conecta tu IA o trabaja 100 % sin conexión",
+        "desc": "Vincula tu proveedor de IA actual, activa modelos locales o prescinde de la IA por completo. Actualiza todo desde NidoHub o mediante APT."
+      }
+    ],
+    "specsTitle": "Perfil del sistema",
+    "specs": [
+      { "dt": "Base", "dd": "Ubuntu 26.04 LTS (<code>resolute</code>), kernel Linux estándar" },
+      { "dt": "Arquitecturas", "dd": "<code>amd64</code> (Intel 6.ª gen.+ / Ryzen 1000+) y UEFI <code>arm64</code>" },
+      { "dt": "Mínimo", "dd": "6 GB RAM, SSD 25 GB (estudio, oficina, IA en la nube o sin conexión)" },
+      { "dt": "IA local", "dd": "Se recomiendan 16 GB+ de RAM para modelos locales de Ollama" },
+      { "dt": "Actualizaciones", "dd": "Parches Ubuntu LTS + repositorio firmado con GPG <code>apt.nido-holdings.com</code>" }
+    ]
+  },
+  "releases": {
+    "title": "Versión 0.2.1",
+    "bullets": [
+      "ISOs duales <code>amd64</code> y <code>arm64</code> con enlaces inmutables, <code>SHA256SUMS.txt</code> y listas de paquetes Debian <code>.manifest</code>.",
+      "Suite NidoOffice multiformato (<code>DOCX</code>, <code>XLSX</code>, <code>PPTX</code>, <code>PDF</code>, <code>Markdown</code>, <code>HTML</code>) con plantillas, recursos e IA integrada.",
+      "Pasarela local unificada para usar Claude, ChatGPT/Codex, Gemini y Ollama sin conexión en cualquier app.",
+      "Centro NidoHub limpio con respaldos y restauración seguros y catálogo de aplicaciones en un clic."
+    ],
+    "changelog": "Registro de cambios",
+    "rss": "Canal RSS",
+    "ghReleases": "GitHub Releases",
+    "licenseTitle": "Licencia transparente de dos capas",
+    "licenseP1": "Las ISO de escritorio de NidoOS son gratuitas para descargar, verificar, instalar y actualizar en uso personal, educativo u organizativo.",
+    "licenseP2": "Las recetas de construcción en <code>iso-builder/</code> son código abierto bajo <strong>Apache License 2.0</strong>. Las apps propias compiladas pertenecen a Nido Holdings (gratuitas en NidoOS) y los paquetes open source conservan sus licencias originales.",
+    "licenseLink": "LICENSE",
+    "provenanceLink": "Procedencia",
+    "securityLink": "Seguridad",
+    "contributingLink": "Contribuir"
+  },
+  "footer": {
+    "tagline": "Un escritorio sereno y sin anuncios para estudiar y trabajar hoy.",
+    "downloadCta": "Descargar NidoOS",
+    "colProduct": "Producto",
+    "colResources": "Recursos",
+    "colLanguages": "Idiomas",
+    "issues": "Incidencias",
+    "discussions": "Debates",
+    "apt": "Repositorio APT",
+    "legal": "Distribución Linux independiente basada en paquetes Ubuntu LTS; no afiliada ni respaldada por Canonical Ltd. Ubuntu es una marca registrada de Canonical Ltd."
+  }
+}

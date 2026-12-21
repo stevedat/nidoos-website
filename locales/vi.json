@@ -1,0 +1,131 @@
+{
+  "lang": "vi",
+  "locale": "vi_VN",
+  "nativeName": "Tiếng Việt",
+  "shortLabel": "VI",
+  "path": "/vi",
+  "canonical": "https://nidoos.nido-holdings.com/vi",
+  "mediaLang": "vi",
+  "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-vi.jpg",
+  "rssPath": "/vi/rss.xml",
+  "metaTitle": "NidoOS — Hệ điều hành tối giản cho học tập, văn phòng và AI của riêng bạn",
+  "metaDescription": "NidoOS là hệ điều hành desktop miễn phí, không quảng cáo, sẵn sàng cho học tập và làm việc: NidoOffice đa định dạng có mẫu và AI tích hợp, kết nối nhanh Claude/ChatGPT/Gemini/Local AI, NidoHub sạch sẽ bảo mật sao lưu và kho ứng dụng một chạm.",
+  "nav": {
+    "homeLabel": "Trang chủ NidoOS",
+    "features": "Tính năng",
+    "install": "Cài đặt",
+    "releases": "Phiên bản",
+    "github": "GitHub",
+    "download": "Tải xuống",
+    "themeLabel": "Chuyển giao diện sáng tối",
+    "langLabel": "Chọn ngôn ngữ"
+  },
+  "hero": {
+    "meta": "Phiên bản {version} · Hệ điều hành miễn phí · amd64 & arm64",
+    "title": "Không gian làm việc tĩnh tại, sẵn sàng mọi việc",
+    "sub": "Mở máy là vào việc ngay: bộ văn phòng đa định dạng NidoOffice, kết nối nhanh chính AI bạn đang dùng (Claude, ChatGPT, Gemini hoặc AI cục bộ) trên một hệ thống sạch sẽ, bảo mật và không quảng cáo.",
+    "archAmd64": "amd64 (PC & Laptop)",
+    "archArm64": "arm64 (Apple Silicon & ARM)",
+    "downloadBtn": "Tải ISO",
+    "verifySummary": "Kiểm tra mã SHA-256, danh sách gói (.manifest) & thông tin phát hành",
+    "copySha": "Sao chép SHA-256",
+    "copyCmd": "Sao chép lệnh",
+    "copied": "Đã sao chép",
+    "pkgManifestLabel": "Danh sách gói (.manifest)",
+    "aptLabel": "Kho APT chính thức",
+    "heroVideoAlt": "Màn hình chính NidoOS với NidoOffice, NidoAI và NidoHub",
+    "heroCaption": "NidoOS 0.2.1 — giao diện tối giản với NidoOffice, NidoAI và NidoHub sẵn sàng ngay sau khi cài"
+  },
+  "features": {
+    "title": "Đủ mọi công cụ cần thiết, không gì làm phiền bạn",
+    "sub": "Bốn giá trị cốt lõi được tinh gọn để hoạt động liền mạch ngay từ ngày đầu.",
+    "listLabel": "Tính năng cốt lõi",
+    "pauseVideo": "Tạm dừng xem trước",
+    "playVideo": "Phát xem trước",
+    "items": [
+      {
+        "id": "office",
+        "poster": "nidooffice",
+        "title": "NidoOffice cho mọi định dạng tài liệu",
+        "desc": "Mở và chỉnh sửa DOCX, XLSX, PPTX, PDF, Markdown, HTML và hồ sơ/tài liệu thuế trong một ứng dụng duy nhất — có sẵn kho mẫu, tài nguyên, ký số USB Token và AI hỗ trợ ngay trong tài liệu.",
+        "alt": "NidoOffice chỉnh sửa tài liệu và bảng tính kèm kho mẫu và trợ lý AI"
+      },
+      {
+        "id": "ai",
+        "poster": "nidohub-ai",
+        "title": "Kết nối nhanh mọi AI bạn đang dùng",
+        "desc": "Gắn ngay Claude, ChatGPT/Codex, Gemini hoặc mô hình chạy cục bộ (Ollama) một lần duy nhất để dùng xuyên suốt mọi ứng dụng và tệp tin trên máy.",
+        "alt": "NidoAI kết nối Claude, ChatGPT/Codex, Gemini và mô hình Ollama cục bộ"
+      },
+      {
+        "id": "hub",
+        "poster": "about",
+        "title": "Hệ thống sạch, bảo mật & sao lưu an toàn",
+        "desc": "NidoHub quản lý trọn vẹn máy tính của bạn: bảo mật sẵn sàng, sao lưu/khôi phục dễ dàng, cập nhật ổn định cùng kho ứng dụng phong phú cài đặt một chạm.",
+        "alt": "NidoHub quản trị hệ thống sạch sẽ, bảo mật, sao lưu và kho ứng dụng"
+      },
+      {
+        "id": "desktop",
+        "poster": "desktop",
+        "title": "Tập trung học tập & làm việc ngay lập tức",
+        "desc": "Không quảng cáo, không theo dõi, nhẹ máy. Cài xong là có sẵn đầy đủ công cụ học tập, văn phòng, trình duyệt và bộ gõ tiếng Việt mượt mà.",
+        "alt": "Màn hình NidoOS gọn gàng tập trung không quảng cáo"
+      }
+    ]
+  },
+  "install": {
+    "stepsTitle": "Cài nhanh trên USB hoặc máy ảo",
+    "steps": [
+      {
+        "title": "Tạo USB cài đặt hoặc gắn vào máy ảo",
+        "desc": "Ghi file ISO vào USB từ 8 GB bằng Ventoy, BalenaEtcher hoặc Rufus (chế độ DD). Trên VMware, VirtualBox, QEMU hoặc UTM, cấp 6–8 GB RAM, ổ 25 GB và bật UEFI."
+      },
+      {
+        "title": "Chọn tiếng Việt ngay khi khởi động",
+        "desc": "Chọn mục tiếng Việt trên menu khởi động GRUB hoặc đổi ngôn ngữ ở bước đầu trình cài đặt để vào thẳng giao diện tiếng Việt đầy đủ."
+      },
+      {
+        "title": "Kết nối AI của bạn hoặc dùng hoàn toàn ngoại tuyến",
+        "desc": "Gắn tài khoản AI sẵn có, bật mô hình cục bộ hoặc không dùng AI. Mọi cập nhật hệ thống đều quản lý gọn trong NidoHub."
+      }
+    ],
+    "specsTitle": "Thông số nền tảng",
+    "specs": [
+      { "dt": "Nền tảng", "dd": "Ubuntu 26.04 LTS (<code>resolute</code>), Linux Kernel tiêu chuẩn" },
+      { "dt": "Kiến trúc", "dd": "<code>amd64</code> (Intel thế hệ 6+ / Ryzen 1000+) &amp; <code>arm64</code> UEFI" },
+      { "dt": "Tối thiểu", "dd": "6 GB RAM, SSD 25 GB (học tập, văn phòng, AI đám mây hoặc ngoại tuyến)" },
+      { "dt": "AI cục bộ", "dd": "Khuyến nghị 16 GB+ RAM khi chạy mô hình Ollama ngay trên máy" },
+      { "dt": "Tiếng Việt", "dd": "Gõ tiếng Việt Telex/VNI không gạch chân, font Be Vietnam Pro, ký số PKCS#11" }
+    ]
+  },
+  "releases": {
+    "title": "Phiên bản 0.2.1",
+    "bullets": [
+      "ISO đa kiến trúc <code>amd64</code> &amp; <code>arm64</code> kèm link tải bất biến, <code>SHA256SUMS.txt</code> và danh sách gói <code>.manifest</code>.",
+      "NidoOffice hỗ trợ đầy đủ <code>DOCX</code>, <code>XLSX</code>, <code>PPTX</code>, <code>PDF</code>, <code>Markdown</code>, <code>HTML</code> cùng kho mẫu, tài nguyên và trợ lý AI.",
+      "Cổng AI cục bộ dùng chung kết nối Claude, ChatGPT/Codex, Gemini và Ollama ngoại tuyến trên mọi ứng dụng.",
+      "Trung tâm NidoHub tối giản tích hợp sao lưu/khôi phục an toàn, kho ứng dụng một chạm và menu khởi động song ngữ Anh/Việt."
+    ],
+    "changelog": "Nhật ký đầy đủ",
+    "rss": "Nguồn cấp RSS",
+    "ghReleases": "GitHub Releases",
+    "licenseTitle": "Giấy phép hai lớp minh bạch",
+    "licenseP1": "NidoOS miễn phí tải xuống, kiểm chứng, cài đặt và cập nhật cho cá nhân, học sinh sinh viên, trường học và doanh nghiệp.",
+    "licenseP2": "Công cụ build ISO trong <code>iso-builder/</code> mã nguồn mở theo <strong>Apache License 2.0</strong>. Các ứng dụng first-party biên dịch sẵn thuộc bản quyền Nido Holdings (miễn phí trên NidoOS), các gói mã nguồn mở bên thứ ba giữ nguyên giấy phép gốc.",
+    "licenseLink": "LICENSE",
+    "provenanceLink": "Nguồn gốc gói",
+    "securityLink": "Bảo mật",
+    "contributingLink": "Đóng góp"
+  },
+  "footer": {
+    "tagline": "Hệ điều hành tối giản, không quảng cáo cho học tập và làm việc hiện đại.",
+    "downloadCta": "Tải NidoOS",
+    "colProduct": "Sản phẩm",
+    "colResources": "Tài nguyên",
+    "colLanguages": "Ngôn ngữ",
+    "issues": "Báo lỗi",
+    "discussions": "Thảo luận",
+    "apt": "Kho APT",
+    "legal": "Bản phân phối Linux độc lập xây dựng trên nền tảng gói Ubuntu LTS; không liên kết hay được bảo chứng bởi Canonical Ltd. Ubuntu là nhãn hiệu đã đăng ký của Canonical Ltd."
+  }
+}

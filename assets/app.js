@@ -5,26 +5,35 @@
 
   const state = {
     arch: "amd64",
-    releaseId: "v0.2.1-20261217-7284aae",
+    releaseId: "v0.2.1",
     version: "0.2.1",
     ubuntuVersion: "26.04",
-    checksumsUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1-20261217-7284aae/SHA256SUMS.txt",
-    manifestUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1-20261217-7284aae/release-manifest.json",
+    checksumsUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/SHA256SUMS.txt",
+    manifestUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/release-manifest.json",
     artifacts: {
       amd64: {
-        url: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1-20261217-7284aae/NidoOS-desktop-amd64.iso",
-        sizeBytes: 5636988928,
-        sha256: "2df3638d7a50f96e6ee7c5bd0a3e6e0e42b74930452653c02ce3f0d6a701abd8",
-        pkgManifestUrl: "",
+        url: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso",
+        sizeBytes: 5637007360,
+        sha256: "0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5",
+        pkgManifestUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest",
       },
       arm64: {
-        url: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1-20261217-7284aae/NidoOS-desktop-arm64.iso",
-        sizeBytes: 3760740352,
-        sha256: "09467cc3076688fa2be702d643e6d63882067d4193b3c24022656beead7f803b",
-        pkgManifestUrl: "",
+        url: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-arm64.iso",
+        sizeBytes: 3760787456,
+        sha256: "e6bd9d59e65cdc18527332b039cabd8f47b551cfc5301687c65094f0508638cc",
+        pkgManifestUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-arm64.manifest",
       },
     },
   };
+
+  function resolveMediaLang() {
+    const raw = (document.body.getAttribute("data-media-lang") || document.documentElement.lang || "en").toLowerCase();
+    return raw === "vi" ? "vi" : "en";
+  }
+
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
 
   function formatGiB(bytes) {
     return bytes ? (bytes / 1024 ** 3).toFixed(2) + " GiB" : "";
@@ -40,9 +49,6 @@
 
     document.querySelectorAll("[data-release-version]").forEach((el) => {
       el.textContent = state.version;
-    });
-    document.querySelectorAll("[data-ubuntu-version]").forEach((el) => {
-      el.textContent = state.ubuntuVersion;
     });
     document.querySelectorAll("[data-checksums-link]").forEach((el) => {
       el.setAttribute("href", state.checksumsUrl);
@@ -80,6 +86,7 @@
   function initThemeToggle() {
     const root = document.documentElement;
     const btn = document.querySelector("[data-theme-toggle]");
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (!btn) return;
 
     const saved = window.localStorage.getItem("nidoos-theme");
@@ -87,45 +94,208 @@
       root.setAttribute("data-theme", saved);
     }
 
-    function syncIcon() {
-      const isLight = root.getAttribute("data-theme") === "light";
-      btn.setAttribute("aria-pressed", String(isLight));
+    function syncThemeChrome() {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-pressed", String(isDark));
+      if (metaTheme) {
+        metaTheme.setAttribute("content", isDark ? "#111615" : "#F3F5F2");
+      }
       const moon = btn.querySelector("[data-icon-moon]");
       const sun = btn.querySelector("[data-icon-sun]");
       if (moon && sun) {
-        moon.hidden = !isLight;
-        sun.hidden = isLight;
+        moon.hidden = isDark;
+        sun.hidden = !isDark;
       }
     }
 
-    syncIcon();
+    syncThemeChrome();
     btn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       window.localStorage.setItem("nidoos-theme", next);
-      syncIcon();
+      syncThemeChrome();
     });
   }
 
-  function initShowcase() {
-    const buttons = document.querySelectorAll(".tab-btn[data-shot]");
-    const img = document.querySelector("[data-real-screenshot]");
-    const noteEl = document.querySelector("[data-showcase-note]");
-    const shotBase = document.body.getAttribute("data-shot-base") || "./assets/screenshots/en";
-    if (!buttons.length || !img) return;
+  function initLangMenu() {
+    const menu = document.querySelector("[data-lang-menu]");
+    if (!menu) return;
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-shot");
-        const caption = btn.getAttribute("data-caption");
-        const alt = btn.getAttribute("data-alt");
-        if (!target) return;
-        buttons.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-        img.setAttribute("src", `${shotBase}/${target}.webp`);
-        if (alt) img.setAttribute("alt", alt);
-        if (noteEl && caption) noteEl.textContent = caption;
-      });
+    document.addEventListener("click", (evt) => {
+      if (menu.open && !menu.contains(evt.target)) {
+        menu.open = false;
+      }
     });
+
+    document.addEventListener("keydown", (evt) => {
+      if (evt.key === "Escape" && menu.open) {
+        menu.open = false;
+      }
+    });
+  }
+
+  /**
+   * Progressively loads looping WebM/MP4 clips from R2 CDN for the resolved
+   * media language (`vi` for Vietnamese, `en` for English & all other locales).
+   * If a clip is not uploaded yet (404) or reduced motion is requested, the
+   * crisp `.webp` screenshot remains cleanly displayed with zero visual errors.
+   */
+  const videoAvailabilityCache = new Map();
+
+  function getVideoBase() {
+    const attr = document.body.getAttribute("data-video-base");
+    if (attr) return attr.replace(/\/$/, "");
+    return `https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/web-media/v1/${resolveMediaLang()}`;
+  }
+
+  function updatePlaybackButton(stage, isPlaying) {
+    const btn = stage.querySelector("[data-playback-toggle]");
+    if (!btn) return;
+    const pauseIcon = btn.querySelector("[data-icon-pause]");
+    const playIcon = btn.querySelector("[data-icon-play]");
+    if (pauseIcon && playIcon) {
+      pauseIcon.hidden = !isPlaying;
+      playIcon.hidden = isPlaying;
+    }
+    btn.setAttribute(
+      "aria-label",
+      isPlaying ? btn.getAttribute("data-pause-label") || "Pause" : btn.getAttribute("data-play-label") || "Play"
+    );
+  }
+
+  function attachClipToStage(stage, clipName, posterUrl) {
+    const video = stage.querySelector("video");
+    const playbackBtn = stage.querySelector("[data-playback-toggle]");
+    if (!video) return;
+
+    video.pause();
+    video.classList.remove("is-playing");
+    video.setAttribute("poster", posterUrl);
+    if (playbackBtn) playbackBtn.hidden = true;
+
+    if (prefersReducedMotion() || !clipName) return;
+
+    const base = getVideoBase();
+    const cacheKey = `${base}/${clipName}`;
+    const reqId = (stage._clipReqId || 0) + 1;
+    stage._clipReqId = reqId;
+    if (videoAvailabilityCache.get(cacheKey) === false) return;
+
+    video.innerHTML = "";
+    const webm = document.createElement("source");
+    webm.src = `${base}/${clipName}.webm`;
+    webm.type = "video/webm";
+    const mp4 = document.createElement("source");
+    mp4.src = `${base}/${clipName}.mp4`;
+    mp4.type = "video/mp4";
+    video.appendChild(webm);
+    video.appendChild(mp4);
+
+    let settled = false;
+    const onPlayable = () => {
+      if (settled || stage._clipReqId !== reqId) return;
+      settled = true;
+      videoAvailabilityCache.set(cacheKey, true);
+      const p = video.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          if (stage._clipReqId !== reqId) return;
+          video.classList.add("is-playing");
+          if (playbackBtn) {
+            playbackBtn.hidden = false;
+            updatePlaybackButton(stage, true);
+          }
+        }).catch(() => {
+          video.classList.remove("is-playing");
+        });
+      } else {
+        video.classList.add("is-playing");
+        if (playbackBtn) {
+          playbackBtn.hidden = false;
+          updatePlaybackButton(stage, true);
+        }
+      }
+    };
+
+    const onUnavailable = () => {
+      if (settled || stage._clipReqId !== reqId) return;
+      settled = true;
+      videoAvailabilityCache.set(cacheKey, false);
+      video.classList.remove("is-playing");
+      if (playbackBtn) playbackBtn.hidden = true;
+    };
+
+    video.addEventListener("canplay", onPlayable, { once: true });
+    mp4.addEventListener("error", onUnavailable, { once: true });
+    video.load();
+  }
+
+  function initMediaStages() {
+    const mediaLang = resolveMediaLang();
+    const shotBase = document.body.getAttribute("data-shot-base") || `/assets/screenshots/${mediaLang}`;
+
+    const heroStage = document.querySelector('[data-media-stage="hero"]');
+    if (heroStage) {
+      const heroClip = heroStage.getAttribute("data-clip") || "hero";
+      attachClipToStage(heroStage, heroClip, `${shotBase}/desktop.webp`);
+    }
+
+    const featureStage = document.querySelector('[data-media-stage="feature"]');
+    const featurePoster = document.querySelector("[data-feature-poster]");
+    const featureButtons = document.querySelectorAll("[data-feature-btn]");
+
+    if (featureStage && featurePoster && featureButtons.length) {
+      const activateFeature = (btn, loadVideo) => {
+        const clip = btn.getAttribute("data-clip") || "";
+        const posterName = btn.getAttribute("data-poster") || "desktop";
+        const alt = btn.getAttribute("data-alt") || "";
+        const posterUrl = `${shotBase}/${posterName}.webp`;
+
+        featureButtons.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        featurePoster.setAttribute("src", posterUrl);
+        if (alt) featurePoster.setAttribute("alt", alt);
+        featureStage.setAttribute("data-clip", clip);
+
+        if (loadVideo) {
+          attachClipToStage(featureStage, clip, posterUrl);
+        }
+      };
+
+      featureButtons.forEach((btn) => {
+        btn.addEventListener("click", () => activateFeature(btn, true));
+      });
+
+      const playbackBtn = featureStage.querySelector("[data-playback-toggle]");
+      const featureVideo = featureStage.querySelector("video");
+      if (playbackBtn && featureVideo) {
+        playbackBtn.addEventListener("click", () => {
+          if (featureVideo.paused) {
+            featureVideo.play().then(() => updatePlaybackButton(featureStage, true)).catch(() => {});
+          } else {
+            featureVideo.pause();
+            updatePlaybackButton(featureStage, false);
+          }
+        });
+      }
+
+      // Lazy-load the first feature clip only when the feature section scrolls near view
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              io.disconnect();
+              const activeBtn =
+                document.querySelector('[data-feature-btn][aria-selected="true"]') || featureButtons[0];
+              activateFeature(activeBtn, true);
+            }
+          },
+          { rootMargin: "240px 0px" }
+        );
+        io.observe(featureStage);
+      } else {
+        activateFeature(featureButtons[0], true);
+      }
+    }
   }
 
   function initCopyButtons() {
@@ -150,8 +320,9 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initThemeToggle();
+    initLangMenu();
     initArchSwitch();
-    initShowcase();
+    initMediaStages();
     initCopyButtons();
     renderDownloadState();
 
@@ -171,7 +342,7 @@
             url: a.url || state.artifacts[arch].url,
             sizeBytes: a.size_bytes || state.artifacts[arch].sizeBytes,
             sha256: a.sha256 || state.artifacts[arch].sha256,
-            pkgManifestUrl: a.package_manifest_url || "",
+            pkgManifestUrl: a.package_manifest_url || state.artifacts[arch].pkgManifestUrl,
           };
         });
         renderDownloadState();
