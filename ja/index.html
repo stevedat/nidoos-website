@@ -78,7 +78,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">特長</a>
-        <a href="#install">導入</a>
+        <a href="/ja/hardware">対応端末</a>
         <a href="#releases">リリース</a>
       </nav>
 
@@ -117,50 +117,23 @@
           </ul>
         </details>
 
-        <a class="nav-cta" href="#download">ダウンロード</a>
+        <a class="nav-cta" href="/ja/hardware">NidoOSを入手</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="download">
+    <section class="hero" id="overview">
       <div class="wrap">
         <div class="hero-copy">
           <p class="hero-meta">NidoOS <strong data-release-version>0.2.1</strong> · 無料デスクトップOS</p>
           <h1>仕事と学びに集中できるデスクトップ</h1>
           <p class="hero-sub">広告も無駄もなし。NidoOfficeといつものAIが、開いた瞬間から使えます。</p>
 
-          <div class="download-dock" role="region" aria-label="ダウンロード">
-            <div class="arch-toggle" role="group" aria-label="Architecture">
-              <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">PC・ノートPC (amd64)</button>
-              <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon・ARM (arm64)</button>
-            </div>
-            <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-              <span>ISOをダウンロード</span>
-              <span class="btn-size" data-primary-size>5.25 GiB</span>
-            </a>
+          <div class="hero-actions">
+            <a class="btn-primary" href="/ja/hardware">対応端末を選ぶ</a>
+            <a class="btn-secondary" href="#features">特長を見る</a>
           </div>
-
-          <details class="verify-drawer">
-            <summary>SHA-256・検証ファイル</summary>
-            <div class="verify-panel">
-              <div class="verify-row">
-                <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
-                <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5" data-copied-label="コピー済">SHA-256をコピー</button>
-              </div>
-              <div class="verify-row">
-                <span class="mono">sha256sum --ignore-missing -c SHA256SUMS.txt</span>
-                <button type="button" class="copy-btn" data-copy-value="sha256sum --ignore-missing -c SHA256SUMS.txt" data-copied-label="コピー済">コマンドをコピー</button>
-              </div>
-              <div class="verify-links">
-                <a data-checksums-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/SHA256SUMS.txt">SHA256SUMS.txt</a>
-                <a data-release-manifest-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/release-manifest.json">release-manifest.json</a>
-                <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">パッケージ一覧 (.manifest)</a>
-                <a href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/latest.json">latest.json</a>
-                <a href="https://apt.nido-holdings.com/">APTリポジトリ</a>
-              </div>
-            </div>
-          </details>
         </div>
 
         <figure class="hero-stage">
@@ -300,59 +273,31 @@
       </div>
     </section>
 
-    <section class="band" id="install">
-      <div class="wrap split">
-        <div>
-          <h2>かんたん導入</h2>
-          <ol class="step-list">
-            <li>
-              <span class="step-idx">01</span>
-              <div>
-                <strong>USBまたはVMを準備</strong>
-                <span>8 GB以上のUSB（Etcher・Rufus・Ventoy）に書き込むか、UEFI有効のVMで起動。</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-idx">02</span>
-              <div>
-                <strong>言語を選択</strong>
-                <span>既定は英語で起動。インストーラー最初の画面で日本語とキーボードを選べます。</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-idx">03</span>
-              <div>
-                <strong>AI連携もオフラインも自由</strong>
-                <span>手持ちのAIやローカルモデルを連携、またはオフで運用。更新はNidoHubで完結。</span>
-              </div>
-            </li>
-          </ol>
+    <section class="band" id="compatibility">
+      <div class="wrap split compat-teaser">
+        <div class="compat-teaser-lead">
+          <h2>今お使いのパソコンで軽快に</h2>
+          <p class="prose">Intel Core 第6世代または AMD Ryzen 1000、RAM 6 GB から対応。</p>
+          <a class="btn-primary compat-cta" href="/ja/hardware">12種類の対応構成を見る</a>
         </div>
 
-        <div>
-          <h2>動作環境</h2>
-          <dl class="spec-rows">
-            <div class="spec-row">
-              <dt>ベース</dt>
-              <dd>Ubuntu 26.04 LTS</dd>
+        <div class="compat-rows">
+            <div class="compat-row">
+              <h3>MacBook</h3>
+              <p>Intel 2015–2020（直接導入） · Apple Silicon M1–M4（VM）。</p>
             </div>
-            <div class="spec-row">
-              <dt>対応端末</dt>
-              <dd>PC・ノートPC (<code>amd64</code>) &middot; Apple Silicon・ARM (<code>arm64</code>)</dd>
+            <div class="compat-row">
+              <h3>Windows ノートPC</h3>
+              <p>Dell・HP・ThinkPad・ASUS・Acer（Intel &amp; Ryzen）。</p>
             </div>
-            <div class="spec-row">
-              <dt>最小構成</dt>
-              <dd>RAM 6 GB &middot; ストレージ 25 GB</dd>
+            <div class="compat-row">
+              <h3>Intel PC・ミニPC</h3>
+              <p>Core 第6〜14世代、Core Ultra、省電力 N100/N200 ミニPC。</p>
             </div>
-            <div class="spec-row">
-              <dt>ローカルAI</dt>
-              <dd>RAM 16 GB以上を推奨</dd>
+            <div class="compat-row">
+              <h3>AMD Ryzen PC</h3>
+              <p>AM4/AM5デスクトップ、Radeon APU、外部GPU搭載AI構成。</p>
             </div>
-            <div class="spec-row">
-              <dt>更新</dt>
-              <dd>NidoHub &amp; Ubuntu標準アップデート</dd>
-            </div>
-          </dl>
         </div>
       </div>
     </section>
@@ -418,13 +363,13 @@
             <span>NidoOS</span>
           </a>
           <p>学びと仕事のための、広告ゼロで静かなデスクトップOS。</p>
-          <a class="footer-cta" href="#download">NidoOSをダウンロード</a>
+          <a class="footer-cta" href="/ja/hardware">対応端末・ダウンロード</a>
         </div>
 
         <div class="footer-col">
           <h3>製品</h3>
           <a href="#features">特長</a>
-          <a href="#install">導入</a>
+          <a href="/ja/hardware">対応端末</a>
           <a href="#releases">リリース</a>
           <a href="https://apt.nido-holdings.com/">APTリポジトリ</a>
         </div>

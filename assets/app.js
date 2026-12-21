@@ -72,15 +72,137 @@
     }
   }
 
+  function normalizeQuery(raw) {
+    return String(raw || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .trim();
+  }
+
+  function setActiveArch(arch) {
+    state.arch = arch === "arm64" ? "arm64" : "amd64";
+    document.querySelectorAll(".arch-btn[data-arch]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-arch") === state.arch));
+    });
+    renderDownloadState();
+  }
+
   function initArchSwitch() {
     const buttons = document.querySelectorAll(".arch-btn[data-arch]");
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.arch = btn.getAttribute("data-arch") || "amd64";
-        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        renderDownloadState();
+        setActiveArch(btn.getAttribute("data-arch") || "amd64");
+        const hintEl = document.querySelector("[data-selected-hint]");
+        if (hintEl && hintEl.hasAttribute("data-default-hint")) {
+          hintEl.textContent = hintEl.getAttribute("data-default-hint") || "";
+          hintEl.classList.remove("is-active");
+        }
+        document.querySelectorAll("[data-hw-row].is-selected").forEach((r) => r.classList.remove("is-selected"));
+        document.querySelectorAll("[data-select-device]").forEach((sb) => {
+          sb.textContent = sb.getAttribute("data-default-label") || sb.textContent;
+          sb.setAttribute("aria-pressed", "false");
+        });
       });
     });
+  }
+
+  function initHardwareMatrix() {
+    const matrix = document.querySelector("[data-hw-matrix]");
+    if (!matrix) return;
+
+    const filterBtns = Array.from(matrix.querySelectorAll("[data-hw-filter]"));
+    const searchInput = matrix.querySelector("[data-hw-search]");
+    const rows = Array.from(matrix.querySelectorAll("[data-hw-row]"));
+    const emptyEl = matrix.querySelector("[data-hw-empty]");
+    const hintEl = document.querySelector("[data-selected-hint]");
+    const downloadSection = document.getElementById("get-iso");
+
+    let activeCat = "all";
+
+    function applyFilters() {
+      const q = normalizeQuery(searchInput ? searchInput.value : "");
+      let visibleCount = 0;
+      rows.forEach((row) => {
+        const cats = (row.getAttribute("data-categories") || "").split(/\s+/).filter(Boolean);
+        const hay = row.getAttribute("data-search-haystack") || "";
+        const catOk = activeCat === "all" || cats.includes(activeCat);
+        const qOk = !q || hay.includes(q);
+        const show = catOk && qOk;
+        row.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+      if (emptyEl) {
+        emptyEl.hidden = visibleCount > 0;
+      }
+    }
+
+    function setCategory(cat) {
+      activeCat = filterBtns.some((b) => b.getAttribute("data-hw-filter") === cat) ? cat : "all";
+      filterBtns.forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-hw-filter") === activeCat));
+      });
+      applyFilters();
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setCategory(btn.getAttribute("data-hw-filter") || "all");
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", applyFilters);
+    }
+
+    matrix.querySelectorAll("[data-select-device]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const row = btn.closest("[data-hw-row]");
+        const arch = btn.getAttribute("data-arch") || "amd64";
+        setActiveArch(arch);
+
+        rows.forEach((r) => r.classList.toggle("is-selected", r === row));
+        matrix.querySelectorAll("[data-select-device]").forEach((sb) => {
+          const isThis = sb === btn;
+          sb.textContent = isThis
+            ? sb.getAttribute("data-selected-label") || sb.textContent
+            : sb.getAttribute("data-default-label") || sb.textContent;
+          sb.setAttribute("aria-pressed", String(isThis));
+        });
+
+        if (hintEl && row) {
+          const tpl = hintEl.getAttribute("data-hint-template") || "";
+          const name = row.getAttribute("data-device-name") || "";
+          const method = row.getAttribute("data-method-label") || "";
+          if (tpl) {
+            hintEl.textContent = tpl
+              .replace("{device}", name)
+              .replace("{arch}", arch)
+              .replace("{method}", method);
+            hintEl.classList.add("is-active");
+          }
+        }
+
+        if (downloadSection) {
+          downloadSection.scrollIntoView({
+            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            block: "start",
+          });
+        }
+      });
+    });
+
+    // Optional URL pre-selection (?cat=macbook&arch=arm64)
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qCat = params.get("cat");
+      const qArch = params.get("arch");
+      if (qCat) setCategory(qCat);
+      if (qArch === "amd64" || qArch === "arm64") setActiveArch(qArch);
+    } catch {
+      // Ignore malformed query
+    }
   }
 
   function initThemeToggle() {
@@ -325,9 +447,13 @@
     initThemeToggle();
     initLangMenu();
     initArchSwitch();
+    initHardwareMatrix();
     initMediaStages();
     initCopyButtons();
     renderDownloadState();
+
+    // Only fetch live release metadata on pages that actually host download controls
+    if (!document.querySelector("[data-primary-download]")) return;
 
     fetch(LATEST_JSON_URL, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))

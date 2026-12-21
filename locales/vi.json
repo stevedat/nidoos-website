@@ -5,6 +5,8 @@
   "shortLabel": "VI",
   "path": "/vi",
   "canonical": "https://nidoos.nido-holdings.com/vi",
+  "hardwarePath": "/vi/hardware",
+  "hardwareCanonical": "https://nidoos.nido-holdings.com/vi/hardware",
   "mediaLang": "vi",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-vi.jpg",
   "rssPath": "/vi/rss.xml",
@@ -13,10 +15,10 @@
   "nav": {
     "homeLabel": "Trang chủ NidoOS",
     "features": "Tính năng",
-    "install": "Cài đặt",
+    "hardware": "Thiết bị",
     "releases": "Phiên bản",
     "github": "GitHub",
-    "download": "Tải về",
+    "cta": "Tải NidoOS",
     "themeLabel": "Chuyển giao diện sáng tối",
     "langLabel": "Chọn ngôn ngữ"
   },
@@ -24,8 +26,10 @@
     "meta": "NidoOS {version} · Miễn phí",
     "title": "Gọn gàng, tĩnh tại để tập trung làm việc",
     "sub": "Không quảng cáo, không rườm rà. Có sẵn NidoOffice và AI bạn đang dùng ngay khi mở máy.",
-    "archAmd64": "PC & Laptop (amd64)",
-    "archArm64": "Apple Silicon & ARM (arm64)",
+    "primaryCta": "Chọn thiết bị & cài đặt",
+    "secondaryCta": "Xem tính năng",
+    "archAmd64": "PC & Mac Intel (amd64)",
+    "archArm64": "Apple Silicon VM & ARM (arm64)",
     "downloadBtn": "Tải ISO",
     "verifySummary": "Mã SHA-256 & tệp kiểm chứng",
     "copySha": "Sao chép SHA-256",
@@ -73,6 +77,29 @@
       }
     ]
   },
+  "compatTeaser": {
+    "title": "Chạy gọn trên máy bạn đang có",
+    "sub": "Từ Intel Core thế hệ 6 hoặc AMD Ryzen 1000, tối thiểu 6 GB RAM.",
+    "cta": "Xem 12 cấu hình hỗ trợ",
+    "families": [
+      {
+        "title": "MacBook",
+        "desc": "Intel 2015–2020 (cài trực tiếp) · Apple Silicon M1–M4 (máy ảo)."
+      },
+      {
+        "title": "Laptop Windows",
+        "desc": "Dell, HP, ThinkPad, ASUS, Acer (chip Intel & Ryzen)."
+      },
+      {
+        "title": "PC & Mini PC Intel",
+        "desc": "Core thế hệ 6–14, Core Ultra và Mini PC N100/N200."
+      },
+      {
+        "title": "PC AMD Ryzen",
+        "desc": "Desktop AM4/AM5, APU Radeon và máy trạm AI có GPU rời."
+      }
+    ]
+  },
   "install": {
     "stepsTitle": "Cài đặt nhanh",
     "steps": [
@@ -82,20 +109,86 @@
       },
       {
         "title": "Chọn tiếng Việt",
-        "desc": "Chọn Tiếng Việt ngay khi khởi động hoặc ở bước đầu trình cài đặt."
+        "desc": "Chọn Tiếng Việt ở bước đầu trình cài đặt; có sẵn Telex/VNI và ký số USB Token."
       },
       {
         "title": "Dùng AI hoặc ngoại tuyến",
         "desc": "Kết nối AI bạn có, chạy ngoại tuyến hoặc bỏ qua. Cập nhật gọn trong NidoHub."
       }
+    ]
+  },
+  "hardwarePage": {
+    "metaTitle": "Thiết bị hỗ trợ & Tải NidoOS",
+    "metaDescription": "Tra cứu 12 cấu hình MacBook, laptop Windows, PC Intel Gen 6+ & AMD Ryzen (từ 6 GB RAM) và tải đúng bộ cài NidoOS amd64 hoặc arm64.",
+    "title": "Thiết bị hỗ trợ & tải về",
+    "lead": "Chọn đúng dòng máy bên dưới để xem lưu ý phần cứng và tải bản cài phù hợp.",
+    "tiers": [
+      {
+        "name": "Tối thiểu",
+        "cpu": "Intel Core thế hệ 6+ · AMD Ryzen 1000+ · ARM64 UEFI",
+        "mem": "6 GB RAM · 25 GB SSD",
+        "note": "Web, NidoOffice và AI đám mây."
+      },
+      {
+        "name": "Khuyến nghị",
+        "cpu": "Intel Core thế hệ 8+ · AMD Ryzen 3000+ · Apple Silicon (VM)",
+        "mem": "8–16 GB RAM · 40 GB+ NVMe",
+        "note": "Đa nhiệm mượt và mở tệp nặng."
+      },
+      {
+        "name": "AI cục bộ",
+        "cpu": "CPU đa nhân + tùy chọn GPU rời AMD / NVIDIA",
+        "mem": "16 GB+ RAM · 50 GB+ SSD",
+        "note": "Chạy mô hình Ollama / Qwen ngoại tuyến."
+      }
     ],
-    "specsTitle": "Yêu cầu cấu hình",
-    "specs": [
-      { "dt": "Nền tảng", "dd": "Ubuntu 26.04 LTS" },
-      { "dt": "Thiết bị", "dd": "PC &amp; Laptop (<code>amd64</code>) &middot; Apple Silicon &amp; ARM (<code>arm64</code>)" },
-      { "dt": "Tối thiểu", "dd": "6 GB RAM &middot; 25 GB ổ cứng" },
-      { "dt": "AI cục bộ", "dd": "Khuyến nghị từ 16 GB RAM" },
-      { "dt": "Tiếng Việt", "dd": "Gõ Telex/VNI mượt sẵn, ký số USB Token" }
+    "downloadTitle": "Bộ cài NidoOS {version}",
+    "selectedHintDefault": "Bấm chọn một cấu hình bên dưới để tự ghép đúng bản cài.",
+    "selectedHintActive": "{device} — {arch} ({method}).",
+    "matrixTitle": "Cấu hình hỗ trợ & kiểm thử",
+    "searchPlaceholder": "Tìm máy hoặc chip (MacBook, HP, Ryzen…)",
+    "emptyState": "Không có cấu hình khớp. Hãy xóa từ khóa hoặc chọn Tất cả.",
+    "reportCta": "Gửi báo cáo kiểm thử trên GitHub",
+    "filters": {
+      "all": "Tất cả",
+      "macbook": "MacBook",
+      "laptop": "Laptop Windows",
+      "desktop-intel": "PC Intel",
+      "ryzen": "AMD Ryzen"
+    },
+    "columns": {
+      "device": "Dòng máy & ghi chú",
+      "platform": "CPU & GPU",
+      "memory": "RAM (tối thiểu → khuyên dùng)",
+      "build": "ISO & cách chạy",
+      "status": "Trạng thái",
+      "action": "Chọn"
+    },
+    "statuses": {
+      "tested": "Đã kiểm thử",
+      "supported": "Hỗ trợ chuẩn",
+      "caution": "Cần lưu ý"
+    },
+    "methods": {
+      "bare-metal": "USB / Dual-boot",
+      "vm": "Chỉ máy ảo"
+    },
+    "useArchBtn": "Dùng {arch}",
+    "usingArchBtn": "Đang chọn",
+    "preflightTitle": "Chuẩn bị trước khi cài",
+    "preflightItems": [
+      {
+        "title": "Sao lưu & tạo USB",
+        "desc": "Dùng USB từ 8 GB với Etcher, Rufus hoặc Ventoy và sao lưu dữ liệu quan trọng trước khi chia ổ."
+      },
+      {
+        "title": "BIOS / UEFI trên máy Windows",
+        "desc": "Tắt BitLocker và Fast Startup trong Windows; đặt chế độ ổ cứng về AHCI (không dùng RAID/RST)."
+      },
+      {
+        "title": "MacBook & card đồ họa rời",
+        "desc": "Tắt Secure Boot trên Mac chip T2; máy Mac M1–M4 chạy qua máy ảo; bật driver NVIDIA trong NidoHub sau khi cài."
+      }
     ]
   },
   "releases": {
@@ -119,7 +212,7 @@
   },
   "footer": {
     "tagline": "Hệ điều hành gọn nhẹ, không quảng cáo cho học tập và công việc.",
-    "downloadCta": "Tải NidoOS",
+    "downloadCta": "Thiết bị & Tải về",
     "colProduct": "Sản phẩm",
     "colResources": "Tài nguyên",
     "colLanguages": "Ngôn ngữ",

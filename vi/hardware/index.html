@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F3F5F2" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <title>Thiết bị hỗ trợ &amp; Tải NidoOS</title>
+  <meta name="description" content="Tra cứu 12 cấu hình MacBook, laptop Windows, PC Intel Gen 6+ &amp; AMD Ryzen (từ 6 GB RAM) và tải đúng bộ cài NidoOS amd64 hoặc arm64." />
+  <link rel="canonical" href="https://nidoos.nido-holdings.com/vi/hardware" />
+  <link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
+  <link rel="alternate" hreflang="vi" href="https://nidoos.nido-holdings.com/vi/hardware" />
+  <link rel="alternate" hreflang="ja" href="https://nidoos.nido-holdings.com/ja/hardware" />
+  <link rel="alternate" hreflang="ko" href="https://nidoos.nido-holdings.com/ko/hardware" />
+  <link rel="alternate" hreflang="zh" href="https://nidoos.nido-holdings.com/zh/hardware" />
+  <link rel="alternate" hreflang="de" href="https://nidoos.nido-holdings.com/de/hardware" />
+  <link rel="alternate" hreflang="fr" href="https://nidoos.nido-holdings.com/fr/hardware" />
+  <link rel="alternate" hreflang="es" href="https://nidoos.nido-holdings.com/es/hardware" />
+  <link rel="alternate" hreflang="x-default" href="https://nidoos.nido-holdings.com/hardware" />
+  <link rel="alternate" type="application/rss+xml" title="NidoOS Releases (English)" href="https://nidoos.nido-holdings.com/en/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="NidoOS Releases (Vietnamese)" href="https://nidoos.nido-holdings.com/vi/rss.xml" />
+
+  <meta property="og:site_name" content="NidoOS" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nidoos.nido-holdings.com/vi/hardware" />
+  <meta property="og:title" content="Thiết bị hỗ trợ &amp; Tải NidoOS" />
+  <meta property="og:description" content="Tra cứu 12 cấu hình MacBook, laptop Windows, PC Intel Gen 6+ &amp; AMD Ryzen (từ 6 GB RAM) và tải đúng bộ cài NidoOS amd64 hoặc arm64." />
+  <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-vi.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body data-page-lang="vi" data-page-kind="hardware">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/vi" aria-label="Trang chủ NidoOS">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
+          <defs>
+            <linearGradient id="nidoBgVIHw" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1E293B" />
+              <stop offset="100%" stop-color="#0B1120" />
+            </linearGradient>
+            <linearGradient id="nidoAmberVIHw" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FBBF24" />
+              <stop offset="100%" stop-color="#EA580C" />
+            </linearGradient>
+            <linearGradient id="nidoEmeraldVIHw" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#059669" />
+              <stop offset="100%" stop-color="#34D399" />
+            </linearGradient>
+          </defs>
+          <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#nidoBgVIHw)" stroke="#334155" stroke-width="4" />
+          <rect x="64" y="64" width="28" height="128" rx="14" fill="url(#nidoEmeraldVIHw)" />
+          <rect x="164" y="64" width="28" height="128" rx="14" fill="#E2E8F0" />
+          <path d="M78 78 L178 178" stroke="url(#nidoAmberVIHw)" stroke-width="30" stroke-linecap="round" />
+          <circle cx="178" cy="78" r="11" fill="#FBBF24" />
+        </svg>
+        <span>NidoOS</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/vi/#features">Tính năng</a>
+        <a href="/vi/hardware" aria-current="page" class="active">Thiết bị</a>
+        <a href="/vi/#releases">Phiên bản</a>
+      </nav>
+
+      <div class="nav-controls">
+        <a class="icon-btn" href="https://github.com/stevedat/NidoOS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
+
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Chuyển giao diện sáng tối" title="Chuyển giao diện sáng tối">
+          <svg data-icon-moon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <details class="lang-menu" data-lang-menu>
+          <summary aria-label="Chọn ngôn ngữ">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span>VI</span>
+          </summary>
+          <ul class="lang-list" role="menu">
+              <li><a href="/hardware" lang="en"><span>English</span><span class="lang-code">EN</span></a></li>
+              <li><a href="/vi/hardware" lang="vi" aria-current="page" class="active"><span>Tiếng Việt</span><span class="lang-code">VI</span></a></li>
+              <li><a href="/ja/hardware" lang="ja"><span>日本語</span><span class="lang-code">JA</span></a></li>
+              <li><a href="/ko/hardware" lang="ko"><span>한국어</span><span class="lang-code">KO</span></a></li>
+              <li><a href="/zh/hardware" lang="zh"><span>简体中文</span><span class="lang-code">ZH</span></a></li>
+              <li><a href="/de/hardware" lang="de"><span>Deutsch</span><span class="lang-code">DE</span></a></li>
+              <li><a href="/fr/hardware" lang="fr"><span>Français</span><span class="lang-code">FR</span></a></li>
+              <li><a href="/es/hardware" lang="es"><span>Español</span><span class="lang-code">ES</span></a></li>
+          </ul>
+        </details>
+
+        <a class="nav-cta" href="#get-iso">Tải ISO</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hw-hero" id="get-iso">
+      <div class="wrap">
+        <div class="hw-hero-head">
+          <h1>Thiết bị hỗ trợ &amp; tải về</h1>
+          <p class="hw-hero-lead">Chọn đúng dòng máy bên dưới để xem lưu ý phần cứng và tải bản cài phù hợp.</p>
+        </div>
+
+        <div class="hw-tiers" aria-label="Requirements">
+          <div class="hw-tier">
+            <div class="hw-tier-name">Tối thiểu</div>
+            <div class="hw-tier-mem mono">6 GB RAM · 25 GB SSD</div>
+            <div class="hw-tier-cpu">Intel Core thế hệ 6+ · AMD Ryzen 1000+ · ARM64 UEFI</div>
+            <p class="hw-tier-note">Web, NidoOffice và AI đám mây.</p>
+          </div>
+          <div class="hw-tier">
+            <div class="hw-tier-name">Khuyến nghị</div>
+            <div class="hw-tier-mem mono">8–16 GB RAM · 40 GB+ NVMe</div>
+            <div class="hw-tier-cpu">Intel Core thế hệ 8+ · AMD Ryzen 3000+ · Apple Silicon (VM)</div>
+            <p class="hw-tier-note">Đa nhiệm mượt và mở tệp nặng.</p>
+          </div>
+          <div class="hw-tier">
+            <div class="hw-tier-name">AI cục bộ</div>
+            <div class="hw-tier-mem mono">16 GB+ RAM · 50 GB+ SSD</div>
+            <div class="hw-tier-cpu">CPU đa nhân + tùy chọn GPU rời AMD / NVIDIA</div>
+            <p class="hw-tier-note">Chạy mô hình Ollama / Qwen ngoại tuyến.</p>
+          </div>
+        </div>
+
+        <div class="hw-download-panel" role="region" aria-label="Tải ISO">
+          <div class="hw-download-top">
+            <div>
+              <h2 class="hw-download-title">Bộ cài NidoOS <span data-release-version>0.2.1</span></h2>
+              <p
+                class="hw-selected-hint"
+                data-selected-hint
+                data-default-hint="Bấm chọn một cấu hình bên dưới để tự ghép đúng bản cài."
+                data-hint-template="{device} — {arch} ({method})."
+              >Bấm chọn một cấu hình bên dưới để tự ghép đúng bản cài.</p>
+            </div>
+
+            <div class="download-dock hw-dock">
+              <div class="arch-toggle" role="group" aria-label="Architecture">
+                <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">PC &amp; Mac Intel (amd64)</button>
+                <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon VM &amp; ARM (arm64)</button>
+              </div>
+              <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
+                <span>Tải ISO</span>
+                <span class="btn-size" data-primary-size>5.25 GiB</span>
+              </a>
+            </div>
+          </div>
+
+          <details class="verify-drawer hw-verify">
+            <summary>Mã SHA-256 &amp; tệp kiểm chứng</summary>
+            <div class="verify-panel">
+              <div class="verify-row">
+                <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
+                <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5" data-copied-label="Đã sao chép">Sao chép SHA-256</button>
+              </div>
+              <div class="verify-row">
+                <span class="mono">sha256sum --ignore-missing -c SHA256SUMS.txt</span>
+                <button type="button" class="copy-btn" data-copy-value="sha256sum --ignore-missing -c SHA256SUMS.txt" data-copied-label="Đã sao chép">Sao chép lệnh</button>
+              </div>
+              <div class="verify-links">
+                <a data-checksums-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/SHA256SUMS.txt">SHA256SUMS.txt</a>
+                <a data-release-manifest-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/release-manifest.json">release-manifest.json</a>
+                <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">Danh sách gói (.manifest)</a>
+                <a href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/latest.json">latest.json</a>
+                <a href="https://apt.nido-holdings.com/">Kho APT</a>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band hw-matrix-band" id="matrix" data-hw-matrix>
+      <div class="wrap">
+        <div class="hw-matrix-head">
+          <h2>Cấu hình hỗ trợ &amp; kiểm thử</h2>
+          <div class="hw-lab-note">
+            <p>Đã kiểm thử trực tiếp trên Apple Silicon (VMware Fusion arm64) và QEMU/KVM (amd64). Các mẫu máy thật theo chuẩn Ubuntu 26.04 LTS (nhân 7.0) và sẽ cập nhật nhãn Đã kiểm thử khi xác minh thực tế.</p>
+            <a href="https://github.com/stevedat/NidoOS/discussions" target="_blank" rel="noopener noreferrer">Gửi báo cáo kiểm thử trên GitHub</a>
+          </div>
+        </div>
+
+        <div class="hw-toolbar">
+          <div class="hw-filters" role="group" aria-label="Cấu hình hỗ trợ &amp; kiểm thử">
+            <button
+              type="button"
+              class="hw-filter-btn"
+              data-hw-filter="all"
+              aria-pressed="true"
+            >
+              <span>Tất cả</span>
+              <span class="hw-filter-count">12</span>
+            </button>
+            <button
+              type="button"
+              class="hw-filter-btn"
+              data-hw-filter="macbook"
+              aria-pressed="false"
+            >
+              <span>MacBook</span>
+              <span class="hw-filter-count">4</span>
+            </button>
+            <button
+              type="button"
+              class="hw-filter-btn"
+              data-hw-filter="laptop"
+              aria-pressed="false"
+            >
+              <span>Laptop Windows</span>
+              <span class="hw-filter-count">4</span>
+            </button>
+            <button
+              type="button"
+              class="hw-filter-btn"
+              data-hw-filter="desktop-intel"
+              aria-pressed="false"
+            >
+              <span>PC Intel</span>
+              <span class="hw-filter-count">3</span>
+            </button>
+            <button
+              type="button"
+              class="hw-filter-btn"
+              data-hw-filter="ryzen"
+              aria-pressed="false"
+            >
+              <span>AMD Ryzen</span>
+              <span class="hw-filter-count">4</span>
+            </button>
+          </div>
+
+          <div class="hw-search-wrap">
+            <input
+              type="search"
+              class="hw-search-input"
+              data-hw-search
+              placeholder="Tìm máy hoặc chip (MacBook, HP, Ryzen…)"
+              aria-label="Tìm máy hoặc chip (MacBook, HP, Ryzen…)"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="hw-table-wrap">
+          <table class="hw-table">
+            <thead>
+              <tr>
+                <th scope="col">Dòng máy &amp; ghi chú</th>
+                <th scope="col">CPU &amp; GPU</th>
+                <th scope="col">RAM (tối thiểu → khuyên dùng)</th>
+                <th scope="col">ISO &amp; cách chạy</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Chọn</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr
+              class="hw-row"
+              data-hw-row
+              data-categories="macbook"
+              data-arch="amd64"
+              data-device-id="macbook-air-2015-2017"
+              data-device-name="MacBook Air (2015–2017 · Intel)"
+              data-method-label="USB / Dual-boot"
+              data-search-haystack="macbook air (2015–2017 · intel) macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 khong chip t2, cai truc tiep qua usb uefi; cam day mang lan dau neu wi-fi broadcom can nap driver. amd64 ho tro chuan usb / dual-boot macbook 6 gb 8 gb"
+            >
+              <td class="hw-cell-device" data-label="Dòng máy &amp; ghi chú">
+                <div class="hw-device-name">MacBook Air (2015–2017 · Intel)</div>
+                <p class="hw-device-note">Không chip T2, cài trực tiếp qua USB UEFI; cắm dây mạng lần đầu nếu Wi-Fi Broadcom cần nạp driver.</p>
+              </td>
+              <td class="hw-cell-platform" data-label="CPU &amp; GPU">
+                <span>Intel Core i5 / i7 (Gen 5–6) · HD 6000</span>
+              </td>
+              <td class="hw-cell-mem" data-label="RAM (tối thiểu → khuyên dùng)">
+                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 8 GB</span>
+              </td>
+              <td class="hw-cell-build" data-label="ISO &amp; cách chạy">
+                <code class="hw-arch-tag">amd64</code>
+                <span class="hw-method-text">USB / Dual-boot</span>
+              </td>
+              <td class="hw-cell-status" data-label="Trạng thái">
+                <span class="hw-status hw-status-supported">Hỗ trợ chuẩn</span>
+              </td>
+              <td class="hw-cell-action" data-label="Chọn">
+                <button
+                  type="button"
+                  class="hw-select-btn"
+                  data-select-device
+                  data-arch="amd64"
+                  data-default-label="Dùng amd64"
+                  data-selected-label="Đang chọn"
+                >Dùng amd64</button>
+              </td>
+            </tr>
+            <tr
+              class="hw-row"
+              data-hw-row
+              data-categories="macbook"
+              data-arch="amd64"
+              data-device-id="macbook-pro-2015-2017"
+              data-device-name="MacBook Pro 13&quot; / 15&quot; (2015–2017 · Intel)"
+              data-method-label="USB / Dual-boot"
+              data-search-haystack="macbook pro 13&quot; / 15&quot; (2015–2017 · intel) macbook pro 13&quot; / 15&quot; (2015–2017 · intel) intel core i5 / i7 (gen 5–7) · iris / iris plus khong chip t2. man hinh retina hidpi sac net tren wayland, trackpad va che do ngu on dinh. amd64 ho tro chuan usb / dual-boot macbook 8 gb 16 gb"
+            >
+              <td class="hw-cell-device" data-label="Dòng máy &amp; ghi chú">
+                <div class="hw-device-name">MacBook Pro 13&quot; / 15&quot; (2015–2017 · Intel)</div>
+                <p class="hw-device-note">Không chip T2. Màn hình Retina HiDPI sắc nét trên Wayland, trackpad và chế độ ngủ ổn định.</p>
+              </td>
+              <td class="hw-cell-platform" data-label="CPU &amp; GPU">
+                <span>Intel Core i5 / i7 (Gen 5–7) · Iris / Iris Plus</span>
+              </td>
+              <td class="hw-cell-mem" data-label="RAM (tối thiểu → khuyên dùng)">
+                <span class="hw-mem-main">8 GB</span><span class="hw-mem-sub">→ 16 GB</span>
+              </td>
+              <td class="hw-cell-build" data-label="ISO &amp; cách chạy">
+                <code class="hw-arch-tag">amd64</code>
+                <span class="hw-method-text">USB / Dual-boot</span>
+              </td>
+              <td class="hw-cell-status" data-label="Trạng thái">
+                <span class="hw-status hw-status-supported">Hỗ trợ chuẩn</span>
+              </td>
+              <td class="hw-cell-action" data-label="Chọn">
+                <button
+                  type="button"
+                  class="hw-select-btn"
+                  data-select-device
+                  data-arch="amd64"
+                  data-default-label="Dùng amd64"
+                  data-selected-label="Đang chọn"
+                >Dùng amd64</button>
+              </td>
+            </tr>
+            <tr
+              class="hw-row"
+              data-hw-row
+              data-categories="macbook"
+              data-arch="amd64"
+              data-device-id="macbook-intel-t2-2018-2020"
+              data-device-name="MacBook Air / Pro (2018–2020 · chip T2)"
+              data-method-label="USB / Dual-boot"
+              data-search-haystack="macbook air / pro (2018–2020 · chip t2) macbook air / pro (2018–2020 · t2) intel core i5 / i7 / i9 (gen 8–10) · apple t2 can tat secure boot tren macos truoc; ban phim, loa va wi-fi co the can thiet lap kernel t2. amd64 can luu y usb / dual-boot macbook 8 gb 16 gb"
+            >
+              <td class="hw-cell-device" data-label="Dòng máy &amp; ghi chú">
+                <div class="hw-device-name">MacBook Air / Pro (2018–2020 · chip T2)</div>
+                <p class="hw-device-note">Cần tắt Secure Boot trên macOS trước; bàn phím, loa và Wi-Fi có thể cần thiết lập kernel T2.</p>
+              </td>
+              <td class="hw-cell-platform" data-label="CPU &amp; GPU">
+                <span>Intel Core i5 / i7 / i9 (Gen 8–10) · Apple T2</span>
+              </td>
+              <td class="hw-cell-mem" data-label="RAM (tối thiểu → khuyên dùng)">
+                <span class="hw-mem-main">8 GB</span><span class="hw-mem-sub">→ 16 GB</span>
+              </td>
+              <td class="hw-cell-build" data-label="ISO &amp; cách chạy">
+                <code class="hw-arch-tag">amd64</code>
+                <span class="hw-method-text">USB / Dual-boot</span>
+              </td>
+              <td class="hw-cell-status" data-label="Trạng thái">
+                <span class="hw-status hw-status-caution">Cần lưu ý</span>
+              </td>
+              <td class="hw-cell-action" data-label="Chọn">
+                <button
+                  type="button"
+                  class="hw-select-btn"
+                  data-select-device
+                  data-arch="amd64"
+                  data-default-label="Dùng amd64"
+                  data-selected-label="Đang chọn"
+                >Dùng amd64</button>
+              </td>
+            </tr>
+            <tr
+              class="hw-row"
+              data-hw-row
+              data-categories="macbook"
+              data-arch="arm64"
+              data-device-id="macbook-apple-silicon-vm"
+              data-device-name="MacBook Air / Pro (Apple Silicon M1–M4)"
+              data-method-label="Chỉ máy ảo"
+              data-search-haystack="macbook air / pro (apple silicon m1–m4) macbook air / pro (apple silicon m1–m4) apple m1 / m2 / m3 / m4 (arm64 uefi vm) da kiem thu tren vmware fusion (wayland, nidooffice, ai cuc bo). chi chay qua may ao (vmware fusion, utm, parallels). arm64 da kiem thu chi may ao macbook 6 gb 8–16 gb"
+            >
+              <td class="hw-cell-device" data-label="Dòng máy &amp; ghi chú">
+                <div class="hw-device-name">MacBook Air / Pro (Apple Silicon M1–M4)</div>
+                <p class="hw-device-note">Đã kiểm thử trên VMware Fusion (Wayland, NidoOffice, AI cục bộ). Chỉ chạy qua máy ảo (VMware Fusion, UTM, Parallels).</p>
+              </td>
+              <td class="hw-cell-platform" data-label="CPU &amp; GPU">
+                <span>Apple M1 / M2 / M3 / M4 (arm64 UEFI VM)</span>
+              </td>
+              <td class="hw-cell-mem" data-label="RAM (tối thiểu → khuyên dùng)">
+                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 8–16 GB</span>
+              </td>
+              <td class="hw-cell-build" data-label="ISO &amp; cách chạy">
+                <code class="hw-arch-tag">arm64</code>
+                <span class="hw-method-text">Chỉ máy ảo</span>
+              </td>
+              <td class="hw-cell-status" data-label="Trạng thái">
+                <span class="hw-status hw-status-tested">Đã kiểm thử</span>
+              </td>
+              <td class="hw-cell-action" data-label="Chọn">
+                <button
+                  type="button"
+                  class="hw-select-btn"
+                  data-select-device
+                  data-arch="arm64"
+                  data-default-label="Dùng arm64"
+                  data-selected-label="Đang chọn"
+                >Dùng arm64</button>
+              </td>
+            </tr>
+            <tr
+              class="hw-row"
+              data-hw-row
+              data-categories="laptop"
+              data-arch="amd64"
+              data-device-id="dell-latitude-xps-intel"
+              data-device-name="Dell Latitude / Inspiron / XPS (Intel)"
+              data-method-label="USB / Dual-boot"
+              data-search-haystack="dell latitude / inspiron / xps (intel) dell latitude / inspiron / xps (intel) intel core i3 / i5 / i7 (gen 6–14) · uhd / iris xe doi o dia trong bios tu raid (intel rst) sang ahci va tat bitlocker truoc khi cai. amd64 ho tro chuan usb / dual-boot laptop 6 gb 8–16 gb"
+            >
+              <td class="hw-cell-device" data-label="Dòng máy &amp; ghi chú">
+                <div class="hw-device-name">Dell Latitude / Inspiron / XPS (Intel)</div>
+                <p class="hw-device-note">Đổi ổ đĩa trong BIOS từ RAID (Intel RST) sang AHCI và tắt BitLocker trước khi cài.</p>
+              </td>
+              <td class="hw-cell-platform" data-label="CPU &amp; GPU">
+                <span>Intel Core i3 / i5 / i7 (Gen 6–14) · UHD / Iris Xe</span>
+              </td>
+              <td class="hw-cell-mem" data-label="RAM (tối thiểu → khuyên dùng)">
+                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 8–16 GB</span>
+              </td>
+              <td class="hw-cell-build" data-label="ISO &amp; cách chạy">
+                <code class="hw-arch-tag">amd64</code>
+                <span class="hw-method-text">USB / Dual-boot</span>
+              </td>
+              <td class="hw-cell-status" data-label="Trạng thái">
+                <span class="hw-status hw-status-supported">Hỗ trợ chuẩn</span>
+              </td>
+              <td class="hw-cell-action" data-label="Chọn">
+                <button
+                  type="button"
+                  class="hw-select-btn"
+                  data-select-device
+                  data-arch="amd64"
+                  data-default-label="Dùng amd64"
+                  data-selected-label="Đang chọn"
+                >Dùng amd64</button>
+              </td>
+            </tr>
+            <tr
+              class="hw-row"
+              data-hw-row
+              data-categories="laptop"
+              data-arch="amd64"
+              data-device-id="hp-probook-elitebook-intel"
+              data-device-name="HP ProBook / EliteBook / Pavilion (Intel)"
+              data-method-label="USB / Dual-boot"
+              data-search-haystack="hp probook / elitebook / pavilion (intel) hp probook / elitebook / pavilion (intel) intel core i3 / i5 / i7 (gen 6+) · core ultra boot uefi chuan; wi-fi intel ax va phim nong do sang, am luong nhan san ngay khi cai. amd64 ho tro chuan usb / dual-boot laptop 6 gb 8–16 gb"
+            >
+              <td class="hw-cell-device" data-label="Dòng máy &amp; ghi chú">
+                <div class="hw-device-name">HP ProBook / EliteBook / Pavilion (Intel)</div>
+                <p class="hw-device-note">Boot UEFI chuẩn; Wi-Fi Intel AX và phím nóng độ sáng, âm lượng nhận sẵn ngay khi cài.</p>
+              </td>
+              <td class="hw-cell-platform" data-label="CPU &amp; GPU">
+                <span>Intel Core i3 / i5 / i7 (Gen 6+) · Core Ultra</span>
+              </td>
+              <td class="hw-cell-mem" data-label="RAM (tối thiểu → khuyên dùng)">
+                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 8–16 GB</span>
+              </td>
+              <td class="hw-cell-build" data-label="ISO &amp; cách chạy">
+                <code class="hw-arch-tag">amd64</code>
+                <span class="hw-method-text">USB / Dual-boot</span>
+              </td>
+              <td class="hw-cell-status" data-label="Trạng thái">
+                <span class="hw-status hw-status-supported">Hỗ trợ chuẩn</span>
+              </td>
+              <td class="hw-cell-action" data-label="Chọn">
+                <button
+                  type="button"
+                  class="hw-select-btn"
+                  data-select-device
+                  data-arch="amd64"
+                  data-default-label="Dùng amd64"
+                  data-selected-label="Đang chọn"
+                >Dùng amd64</button>
+              </td>
+            </tr>
+            <tr
+              class="hw-row"
+              data-hw-row
+              data-categories="laptop ryzen"
+              data-arch="amd64"
+              data-device-id="thinkpad-t-x-l-series"
+              data-device-name="Lenovo ThinkPad dòng T / X / L / E"
+              data-method-label="USB / Dual-boot"
+              data-search-haystack="lenovo thinkpad dong t / x / l / e lenovo thinkpad t / x / l / e series intel core gen 6+ or amd ryzen pro 3000–8000 dong may than thien linux hang dau: trackpoint, ngu s0ix va dock usb-c chay on dinh ngay. amd64 ho tro chuan usb / dual-boot laptop ryzen 6 gb 16 gb"
+            >
+              <td class="hw-cell-device" data-label="Dòng máy &amp; ghi chú">
+                <div class="hw-device-name">Lenovo ThinkPad dòng T / X / L / E</div>
+                <p class="hw-device-note">Dòng máy thân thiện Linux hàng đầu: TrackPoint, ngủ S0ix và dock USB-C chạy ổn định ngay.</p>
+              </td>
+              <td class="hw-cell-platform" data-label="CPU &amp; GPU">
+                <span>Intel Core Gen 6+ or AMD Ryzen Pro 3000–8000</span>
+              </td>
+              <td class="hw-cell-mem" data-label="RAM (tối thiểu → khuyên dùng)">
+                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 16 GB</span>
+              </td>
+              <td class="hw-cell-build" data-label="ISO &amp; cách chạy">
+                <code class="hw-arch-tag">amd64</code>
+                <span class="hw-method-text">USB / Dual-boot</span>
+              </td>
+              <td class="hw-cell-status" data-label="Trạng thái">
+                <span class="hw-status hw-status-supported">Hỗ trợ chuẩn</span>
+              </td>
+              <td class="hw-cell-action" data-label="Chọn">
+                <button
+                  type="button"
+                  class="hw-select-btn"
+                  data-select-device
+                  data-arch="amd64"
+                  data-default-label="Dùng amd64"
+                  data-selected-label="Đang chọn"
+                >Dùng amd64</button>
+              </td>
+            </tr>
+            <tr
+              class="hw-row"
+              data-hw-row
+              data-categories="laptop ryzen"
+              data-arch="amd64"
+              data-device-id="windows-laptop-ryzen"
+              data-device-name="Laptop AMD Ryzen (HP / Dell / ASUS / Acer)"
+              data-method-label="USB / Dual-boot"
+              data-search-haystack="laptop amd ryzen (hp / dell / asus / acer) amd ryzen laptops (hp / dell / asus / acer) amd ryzen 3 / 5 / 7 (3000–8000) · radeon vega / 780m driver nguon mo amdgpu tich hop san trong nhan giup do hoa wayland muot va mat may. amd64 ho tro chuan usb / dual-boot laptop ryzen 6 gb 16 gb"
+            >
+              <td class="hw-cell-device" data-label="Dòng máy &amp; ghi chú">
+                <div class="hw-device-name">Laptop AMD Ryzen (HP / Dell / ASUS / Acer)</div>
+                <p class="hw-device-note">Driver nguồn mở AMDGPU tích hợp sẵn trong nhân giúp đồ họa Wayland mượt và mát máy.</p>
+              </td>
+              <td class="hw-cell-platform" data-label="CPU &amp; GPU">
+                <span>AMD Ryzen 3 / 5 / 7 (3000–8000) · Radeon Vega / 780M</span>
+              </td>
+              <td class="hw-cell-mem" data-label="RAM (tối thiểu → khuyên dùng)">
+                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 16 GB</span>
+              </td>
+              <td class="hw-cell-build" data-label="ISO &amp; cách chạy">
+                <code class="hw-arch-tag">amd64</code>
+                <span class="hw-method-text">USB / Dual-boot</span>
+              </td>
+              <td class="hw-cell-status" data-label="Trạng thái">
+                <span class="hw-status hw-status-supported">Hỗ trợ chuẩn</span>
+              </td>
+              <td class="hw-cell-action" data-label="Chọn">
+                <button
+                  type="button"
+                  class="hw-select-btn"
+                  data-select-device
+                  data-arch="amd64"
+                  data-default-label="Dùng amd64"
+                  data-selected-label="Đang chọn"
+                >Dùng amd64</button>
+              </td>
+            </tr>
+            <tr
+              class="hw-row"
+              data-hw-row
+              data-categories="desktop-intel"
+              data-arch="amd64"
+              data-device-id="pc-intel-office"
+              data-device-name="PC để bàn Intel (Văn phòng &amp; Phòng máy)"
+              data-method-label="USB / Dual-boot"
+              data-search-haystack="pc de ban intel (van phong &amp; phong may) intel desktop pc (office &amp; school lab) intel core i3 / i5 / i7 / i9 (gen 6–14) · uhd / arc cam la chay lan, may in, am thanh usb va da man hinh; gon nhe cho van phong va phong may. amd64 ho tro chuan usb / dual-boot desktop-intel 6 gb 8–16 gb"
+            >
+              <td class="hw-cell-device" data-label="Dòng máy &amp; ghi chú">
+                <div class="hw-device-name">PC để bàn Intel (Văn phòng &amp; Phòng máy)</div>
+                <p class="hw-device-note">Cắm là chạy LAN, máy in, âm thanh USB và đa màn hình; gọn nhẹ cho văn phòng và phòng máy.</p>
+              </td>
+              <td class="hw-cell-platform" data-label="CPU &amp; GPU">
+                <span>Intel Core i3 / i5 / i7 / i9 (Gen 6–14) · UHD / Arc</span>
+              </td>
+              <td class="hw-cell-mem" data-label="RAM (tối thiểu → khuyên dùng)">
+                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 8–16 GB</span>
+              </td>
+              <td class="hw-cell-build" data-label="ISO &amp; cách chạy">
+                <code class="hw-arch-tag">amd64</code>
+                <span class="hw-method-text">USB / Dual-boot</span>
+              </td>
+              <td class="hw-cell-status" data-label="Trạng thái">
+                <span class="hw-status hw-status-supported">Hỗ trợ chuẩn</span>
+              </td>
+              <td class="hw-cell-action" data-label="Chọn">
+                <button
+                  type="button"
+                  class="hw-select-btn"
+                  data-select-device
+                  data-arch="amd64"
+                  data-default-label="Dùng amd64"
+                  data-selected-label="Đang chọn"
+                >Dùng amd64</button>
+              </td>
+            </tr>
+            <tr
+              class="hw-row"
+              data-hw-row
+              data-categories="desktop-intel"
+              data-arch="amd64"
+              data-device-id="minipc-intel-n100"
+              data-device-name="Mini PC Intel (N100 / N200 / Core U)"
+              data-method-label="USB / Dual-boot"
+              data-search-haystack="mini pc intel (n100 / n200 / core u) intel mini pc (n100 / n200 / core u) intel n100 / n200 or core i3 / i5 u · intel uhd em ai, tiet kiem dien, co giai ma video intel va-api; phu hop goc hoc tap va ke toan. amd64 ho tro chuan usb / dual-boot desktop-intel 8 gb 16 gb"
+            >
+              <td class="hw-cell-device" data-label="Dòng máy &amp; ghi chú">
+                <div class="hw-device-name">Mini PC Intel (N100 / N200 / Core U)</div>
+                <p class="hw-device-note">Êm ái, tiết kiệm điện, có giải mã video Intel VA-API; phù hợp góc học tập và kế toán.</p>
+              </td>
+              <td class="hw-cell-platform" data-label="CPU &amp; GPU">
+                <span>Intel N100 / N200 or Core i3 / i5 U · Intel UHD</span>
+              </td>
+              <td class="hw-cell-mem" data-label="RAM (tối thiểu → khuyên dùng)">
+                <span class="hw-mem-main">8 GB</span><span class="hw-mem-sub">→ 16 GB</span>
+              </td>
+              <td class="hw-cell-build" data-label="ISO &amp; cách chạy">
+                <code class="hw-arch-tag">amd64</code>
+                <span class="hw-method-text">USB / Dual-boot</span>
+              </td>
+              <td class="hw-cell-status" data-label="Trạng thái">
+                <span class="hw-status hw-status-supported">Hỗ trợ chuẩn</span>
+              </td>
+              <td class="hw-cell-action" data-label="Chọn">
+                <button
+                  type="button"
+                  class="hw-select-btn"
+                  data-select-device
+                  data-arch="amd64"
+                  data-default-label="Dùng amd64"
+                  data-selected-label="Đang chọn"
+                >Dùng amd64</button>
+              </td>
+            </tr>
+            <tr
+              class="hw-row"
+              data-hw-row
+              data-categories="ryzen"
+              data-arch="amd64"
+              data-device-id="pc-amd-ryzen-desktop"
+              data-device-name="PC để bàn AMD Ryzen &amp; APU (AM4 / AM5)"
+              data-method-label="USB / Dual-boot"
+              data-search-haystack="pc de ban amd ryzen &amp; apu (am4 / am5) amd ryzen desktop pc &amp; apu (am4 / am5) amd ryzen 3 / 5 / 7 (1000–8000g) · radeon vega / rdna nen tang am4/am5 on dinh cao kem amdgpu san; da nhan manh cho bang tinh lon va lap trinh. amd64 ho tro chuan usb / dual-boot ryzen 6 gb 16 gb"
+            >
+              <td class="hw-cell-device" data-label="Dòng máy &amp; ghi chú">
+                <div class="hw-device-name">PC để bàn AMD Ryzen &amp; APU (AM4 / AM5)</div>
+                <p class="hw-device-note">Nền tảng AM4/AM5 ổn định cao kèm AMDGPU sẵn; đa nhân mạnh cho bảng tính lớn và lập trình.</p>
+              </td>
+              <td class="hw-cell-platform" data-label="CPU &amp; GPU">
+                <span>AMD Ryzen 3 / 5 / 7 (1000–8000G) · Radeon Vega / RDNA</span>
+              </td>
+              <td class="hw-cell-mem" data-label="RAM (tối thiểu → khuyên dùng)">
+                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 16 GB</span>
+              </td>
+              <td class="hw-cell-build" data-label="ISO &amp; cách chạy">
+                <code class="hw-arch-tag">amd64</code>
+                <span class="hw-method-text">USB / Dual-boot</span>
+              </td>
+              <td class="hw-cell-status" data-label="Trạng thái">
+                <span class="hw-status hw-status-supported">Hỗ trợ chuẩn</span>
+              </td>
+              <td class="hw-cell-action" data-label="Chọn">
+                <button
+                  type="button"
+                  class="hw-select-btn"
+                  data-select-device
+                  data-arch="amd64"
+                  data-default-label="Dùng amd64"
+                  data-selected-label="Đang chọn"
+                >Dùng amd64</button>
+              </td>
+            </tr>
+            <tr
+              class="hw-row"
+              data-hw-row
+              data-categories="desktop-intel ryzen"
+              data-arch="amd64"
+              data-device-id="pc-workstation-local-ai"
+              data-device-name="PC Workstation Intel / Ryzen + GPU rời"
+              data-method-label="USB / Dual-boot"
+              data-search-haystack="pc workstation intel / ryzen + gpu roi intel / ryzen workstation + discrete gpu intel gen 10+ / ryzen 5000–9000 · radeon rx / nvidia rtx toi uu ai cuc bo (ollama / qwen). amd radeon chay san; card nvidia bat driver ngay trong nidohub. amd64 can luu y usb / dual-boot desktop-intel ryzen 16 gb 32 gb+"
+            >
+              <td class="hw-cell-device" data-label="Dòng máy &amp; ghi chú">
+                <div class="hw-device-name">PC Workstation Intel / Ryzen + GPU rời</div>
+                <p class="hw-device-note">Tối ưu AI cục bộ (Ollama / Qwen). AMD Radeon chạy sẵn; card NVIDIA bật driver ngay trong NidoHub.</p>
+              </td>
+              <td class="hw-cell-platform" data-label="CPU &amp; GPU">
+                <span>Intel Gen 10+ / Ryzen 5000–9000 · Radeon RX / NVIDIA RTX</span>
+              </td>
+              <td class="hw-cell-mem" data-label="RAM (tối thiểu → khuyên dùng)">
+                <span class="hw-mem-main">16 GB</span><span class="hw-mem-sub">→ 32 GB+</span>
+              </td>
+              <td class="hw-cell-build" data-label="ISO &amp; cách chạy">
+                <code class="hw-arch-tag">amd64</code>
+                <span class="hw-method-text">USB / Dual-boot</span>
+              </td>
+              <td class="hw-cell-status" data-label="Trạng thái">
+                <span class="hw-status hw-status-caution">Cần lưu ý</span>
+              </td>
+              <td class="hw-cell-action" data-label="Chọn">
+                <button
+                  type="button"
+                  class="hw-select-btn"
+                  data-select-device
+                  data-arch="amd64"
+                  data-default-label="Dùng amd64"
+                  data-selected-label="Đang chọn"
+                >Dùng amd64</button>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+          <p class="hw-empty" data-hw-empty hidden>Không có cấu hình khớp. Hãy xóa từ khóa hoặc chọn Tất cả.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="guide">
+      <div class="wrap split">
+        <div>
+          <h2>Cài đặt nhanh</h2>
+          <ol class="step-list">
+            <li>
+              <span class="step-idx">01</span>
+              <div>
+                <strong>Tạo USB hoặc máy ảo</strong>
+                <span>Ghi ISO vào USB từ 8 GB (Etcher, Rufus, Ventoy) hoặc chạy trên máy ảo bật UEFI.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-idx">02</span>
+              <div>
+                <strong>Chọn tiếng Việt</strong>
+                <span>Chọn Tiếng Việt ở bước đầu trình cài đặt; có sẵn Telex/VNI và ký số USB Token.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-idx">03</span>
+              <div>
+                <strong>Dùng AI hoặc ngoại tuyến</strong>
+                <span>Kết nối AI bạn có, chạy ngoại tuyến hoặc bỏ qua. Cập nhật gọn trong NidoHub.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h2>Chuẩn bị trước khi cài</h2>
+          <div class="preflight-list">
+            <div class="preflight-item">
+              <h3>Sao lưu &amp; tạo USB</h3>
+              <p>Dùng USB từ 8 GB với Etcher, Rufus hoặc Ventoy và sao lưu dữ liệu quan trọng trước khi chia ổ.</p>
+            </div>
+            <div class="preflight-item">
+              <h3>BIOS / UEFI trên máy Windows</h3>
+              <p>Tắt BitLocker và Fast Startup trong Windows; đặt chế độ ổ cứng về AHCI (không dùng RAID/RST).</p>
+            </div>
+            <div class="preflight-item">
+              <h3>MacBook &amp; card đồ họa rời</h3>
+              <p>Tắt Secure Boot trên Mac chip T2; máy Mac M1–M4 chạy qua máy ảo; bật driver NVIDIA trong NidoHub sau khi cài.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand footer-brand-link" href="/vi">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
+          <defs>
+            <linearGradient id="nidoBgVIHwFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1E293B" />
+              <stop offset="100%" stop-color="#0B1120" />
+            </linearGradient>
+            <linearGradient id="nidoAmberVIHwFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FBBF24" />
+              <stop offset="100%" stop-color="#EA580C" />
+            </linearGradient>
+            <linearGradient id="nidoEmeraldVIHwFooter" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#059669" />
+              <stop offset="100%" stop-color="#34D399" />
+            </linearGradient>
+          </defs>
+          <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#nidoBgVIHwFooter)" stroke="#334155" stroke-width="4" />
+          <rect x="64" y="64" width="28" height="128" rx="14" fill="url(#nidoEmeraldVIHwFooter)" />
+          <rect x="164" y="64" width="28" height="128" rx="14" fill="#E2E8F0" />
+          <path d="M78 78 L178 178" stroke="url(#nidoAmberVIHwFooter)" stroke-width="30" stroke-linecap="round" />
+          <circle cx="178" cy="78" r="11" fill="#FBBF24" />
+        </svg>
+            <span>NidoOS</span>
+          </a>
+          <p>Hệ điều hành gọn nhẹ, không quảng cáo cho học tập và công việc.</p>
+          <a class="footer-cta" href="#get-iso">Thiết bị &amp; Tải về</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Sản phẩm</h3>
+          <a href="/vi/#features">Tính năng</a>
+          <a href="/vi/hardware">Thiết bị</a>
+          <a href="/vi/#releases">Phiên bản</a>
+          <a href="https://apt.nido-holdings.com/">Kho APT</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Tài nguyên</h3>
+          <a href="https://github.com/stevedat/NidoOS">GitHub</a>
+          <a href="https://github.com/stevedat/NidoOS/issues">Báo lỗi</a>
+          <a href="https://github.com/stevedat/NidoOS/discussions">Thảo luận</a>
+          <a href="/vi/rss.xml">RSS</a>
+          <a href="mailto:contact@nido-holdings.com">contact@nido-holdings.com</a>
+        </div>
+
+        <div class="footer-col footer-langs">
+          <h3>Ngôn ngữ</h3>
+          <div class="footer-lang-grid">
+          <a href="/hardware" lang="en">English</a>
+          <a href="/vi/hardware" lang="vi" aria-current="page" class="active">Tiếng Việt</a>
+          <a href="/ja/hardware" lang="ja">日本語</a>
+          <a href="/ko/hardware" lang="ko">한국어</a>
+          <a href="/zh/hardware" lang="zh">简体中文</a>
+          <a href="/de/hardware" lang="de">Deutsch</a>
+          <a href="/fr/hardware" lang="fr">Français</a>
+          <a href="/es/hardware" lang="es">Español</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span>Nido Holdings &middot; <a href="https://nido-holdings.com">nido-holdings.com</a></span>
+        <span>Bản phân phối Linux độc lập dựa trên Ubuntu LTS; không liên kết với Canonical Ltd. Ubuntu là nhãn hiệu của Canonical Ltd.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

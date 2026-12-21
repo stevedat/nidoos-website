@@ -78,7 +78,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">Tính năng</a>
-        <a href="#install">Cài đặt</a>
+        <a href="/vi/hardware">Thiết bị</a>
         <a href="#releases">Phiên bản</a>
       </nav>
 
@@ -117,50 +117,23 @@
           </ul>
         </details>
 
-        <a class="nav-cta" href="#download">Tải về</a>
+        <a class="nav-cta" href="/vi/hardware">Tải NidoOS</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="download">
+    <section class="hero" id="overview">
       <div class="wrap">
         <div class="hero-copy">
           <p class="hero-meta">NidoOS <strong data-release-version>0.2.1</strong> · Miễn phí</p>
           <h1>Gọn gàng, tĩnh tại để tập trung làm việc</h1>
           <p class="hero-sub">Không quảng cáo, không rườm rà. Có sẵn NidoOffice và AI bạn đang dùng ngay khi mở máy.</p>
 
-          <div class="download-dock" role="region" aria-label="Tải về">
-            <div class="arch-toggle" role="group" aria-label="Architecture">
-              <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">PC &amp; Laptop (amd64)</button>
-              <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon &amp; ARM (arm64)</button>
-            </div>
-            <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-              <span>Tải ISO</span>
-              <span class="btn-size" data-primary-size>5.25 GiB</span>
-            </a>
+          <div class="hero-actions">
+            <a class="btn-primary" href="/vi/hardware">Chọn thiết bị &amp; cài đặt</a>
+            <a class="btn-secondary" href="#features">Xem tính năng</a>
           </div>
-
-          <details class="verify-drawer">
-            <summary>Mã SHA-256 &amp; tệp kiểm chứng</summary>
-            <div class="verify-panel">
-              <div class="verify-row">
-                <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
-                <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5" data-copied-label="Đã sao chép">Sao chép SHA-256</button>
-              </div>
-              <div class="verify-row">
-                <span class="mono">sha256sum --ignore-missing -c SHA256SUMS.txt</span>
-                <button type="button" class="copy-btn" data-copy-value="sha256sum --ignore-missing -c SHA256SUMS.txt" data-copied-label="Đã sao chép">Sao chép lệnh</button>
-              </div>
-              <div class="verify-links">
-                <a data-checksums-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/SHA256SUMS.txt">SHA256SUMS.txt</a>
-                <a data-release-manifest-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/release-manifest.json">release-manifest.json</a>
-                <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">Danh sách gói (.manifest)</a>
-                <a href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/latest.json">latest.json</a>
-                <a href="https://apt.nido-holdings.com/">Kho APT</a>
-              </div>
-            </div>
-          </details>
         </div>
 
         <figure class="hero-stage">
@@ -300,59 +273,31 @@
       </div>
     </section>
 
-    <section class="band" id="install">
-      <div class="wrap split">
-        <div>
-          <h2>Cài đặt nhanh</h2>
-          <ol class="step-list">
-            <li>
-              <span class="step-idx">01</span>
-              <div>
-                <strong>Tạo USB hoặc máy ảo</strong>
-                <span>Ghi ISO vào USB từ 8 GB (Etcher, Rufus, Ventoy) hoặc chạy trên máy ảo bật UEFI.</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-idx">02</span>
-              <div>
-                <strong>Chọn tiếng Việt</strong>
-                <span>Chọn Tiếng Việt ngay khi khởi động hoặc ở bước đầu trình cài đặt.</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-idx">03</span>
-              <div>
-                <strong>Dùng AI hoặc ngoại tuyến</strong>
-                <span>Kết nối AI bạn có, chạy ngoại tuyến hoặc bỏ qua. Cập nhật gọn trong NidoHub.</span>
-              </div>
-            </li>
-          </ol>
+    <section class="band" id="compatibility">
+      <div class="wrap split compat-teaser">
+        <div class="compat-teaser-lead">
+          <h2>Chạy gọn trên máy bạn đang có</h2>
+          <p class="prose">Từ Intel Core thế hệ 6 hoặc AMD Ryzen 1000, tối thiểu 6 GB RAM.</p>
+          <a class="btn-primary compat-cta" href="/vi/hardware">Xem 12 cấu hình hỗ trợ</a>
         </div>
 
-        <div>
-          <h2>Yêu cầu cấu hình</h2>
-          <dl class="spec-rows">
-            <div class="spec-row">
-              <dt>Nền tảng</dt>
-              <dd>Ubuntu 26.04 LTS</dd>
+        <div class="compat-rows">
+            <div class="compat-row">
+              <h3>MacBook</h3>
+              <p>Intel 2015–2020 (cài trực tiếp) · Apple Silicon M1–M4 (máy ảo).</p>
             </div>
-            <div class="spec-row">
-              <dt>Thiết bị</dt>
-              <dd>PC &amp; Laptop (<code>amd64</code>) &middot; Apple Silicon &amp; ARM (<code>arm64</code>)</dd>
+            <div class="compat-row">
+              <h3>Laptop Windows</h3>
+              <p>Dell, HP, ThinkPad, ASUS, Acer (chip Intel &amp; Ryzen).</p>
             </div>
-            <div class="spec-row">
-              <dt>Tối thiểu</dt>
-              <dd>6 GB RAM &middot; 25 GB ổ cứng</dd>
+            <div class="compat-row">
+              <h3>PC &amp; Mini PC Intel</h3>
+              <p>Core thế hệ 6–14, Core Ultra và Mini PC N100/N200.</p>
             </div>
-            <div class="spec-row">
-              <dt>AI cục bộ</dt>
-              <dd>Khuyến nghị từ 16 GB RAM</dd>
+            <div class="compat-row">
+              <h3>PC AMD Ryzen</h3>
+              <p>Desktop AM4/AM5, APU Radeon và máy trạm AI có GPU rời.</p>
             </div>
-            <div class="spec-row">
-              <dt>Tiếng Việt</dt>
-              <dd>Gõ Telex/VNI mượt sẵn, ký số USB Token</dd>
-            </div>
-          </dl>
         </div>
       </div>
     </section>
@@ -418,13 +363,13 @@
             <span>NidoOS</span>
           </a>
           <p>Hệ điều hành gọn nhẹ, không quảng cáo cho học tập và công việc.</p>
-          <a class="footer-cta" href="#download">Tải NidoOS</a>
+          <a class="footer-cta" href="/vi/hardware">Thiết bị &amp; Tải về</a>
         </div>
 
         <div class="footer-col">
           <h3>Sản phẩm</h3>
           <a href="#features">Tính năng</a>
-          <a href="#install">Cài đặt</a>
+          <a href="/vi/hardware">Thiết bị</a>
           <a href="#releases">Phiên bản</a>
           <a href="https://apt.nido-holdings.com/">Kho APT</a>
         </div>

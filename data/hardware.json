@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "lastReviewed": "2026-12-21",
+  "labVerifiedNote": {
+    "en": "Lab-verified on Apple Silicon (VMware Fusion arm64) and QEMU/KVM (amd64). Physical profiles follow Ubuntu 26.04 LTS (kernel 7.0) baselines and move to Tested as machines are verified.",
+    "vi": "Đã kiểm thử trực tiếp trên Apple Silicon (VMware Fusion arm64) và QEMU/KVM (amd64). Các mẫu máy thật theo chuẩn Ubuntu 26.04 LTS (nhân 7.0) và sẽ cập nhật nhãn Đã kiểm thử khi xác minh thực tế.",
+    "ja": "Apple Silicon（VMware Fusion arm64）と QEMU/KVM（amd64）で実測検証済。実機構成は Ubuntu 26.04 LTS（カーネル 7.0）基準で、確認次第「検証済」へ更新します。",
+    "ko": "Apple Silicon(VMware Fusion arm64)과 QEMU/KVM(amd64)에서 검증됨. 실기기 구성은 Ubuntu 26.04 LTS(커널 7.0) 기준이며 확인되는 대로 '테스트됨'으로 갱신합니다.",
+    "zh": "已在 Apple Silicon（VMware Fusion arm64）与 QEMU/KVM（amd64）实测通过。实体机配置基于 Ubuntu 26.04 LTS（内核 7.0）规范，真机验证后将更新为“已实测”。",
+    "de": "Im Labor verifiziert auf Apple Silicon (VMware Fusion arm64) und QEMU/KVM (amd64). Physische Profile folgen Ubuntu 26.04 LTS (Kernel 7.0) und werden nach realen Tests als „Getestet“ markiert.",
+    "fr": "Vérifié en laboratoire sur Apple Silicon (VMware Fusion arm64) et QEMU/KVM (amd64). Les profils physiques suivent Ubuntu 26.04 LTS (noyau 7.0) et passent à « Testé » après validation réelle.",
+    "es": "Verificado en laboratorio en Apple Silicon (VMware Fusion arm64) y QEMU/KVM (amd64). Los perfiles físicos siguen Ubuntu 26.04 LTS (kernel 7.0) y pasan a «Probado» al verificarse."
+  },
+  "devices": [
+    {
+      "id": "macbook-air-2015-2017",
+      "categories": ["macbook"],
+      "arch": "amd64",
+      "status": "supported",
+      "method": "bare-metal",
+      "ramMin": "6 GB",
+      "ramRec": "8 GB",
+      "model": {
+        "en": "MacBook Air (2015–2017 · Intel)",
+        "vi": "MacBook Air (2015–2017 · Intel)",
+        "ja": "MacBook Air（2015–2017・Intel）",
+        "ko": "MacBook Air (2015–2017 · Intel)",
+        "zh": "MacBook Air（2015–2017 · Intel）",
+        "de": "MacBook Air (2015–2017 · Intel)",
+        "fr": "MacBook Air (2015–2017 · Intel)",
+        "es": "MacBook Air (2015–2017 · Intel)"
+      },
+      "chip": "Intel Core i5 / i7 (Gen 5–6) · HD 6000",
+      "note": {
+        "en": "Non-T2 Mac. Direct USB UEFI install; use Ethernet or USB tether once if Broadcom Wi-Fi needs firmware.",
+        "vi": "Không chip T2, cài trực tiếp qua USB UEFI; cắm dây mạng lần đầu nếu Wi-Fi Broadcom cần nạp driver.",
+        "ja": "非T2機。USB UEFIで直接導入可。Broadcom Wi-Fiは初回のみ有線／USB接続推奨。",
+        "ko": "비 T2 모델. USB UEFI 직접 설치 가능; Broadcom Wi-Fi는 첫 설정 시 유선/USB 연결 권장.",
+        "zh": "无 T2 芯片，支持 USB UEFI 直装；Broadcom 网卡首次联网建议用有线或 USB 共享。",
+        "de": "Kein T2-Chip, direkter USB-UEFI-Start; bei Broadcom-WLAN beim Erststart kurz per Kabel verbinden.",
+        "fr": "Sans puce T2, installation USB UEFI directe ; câble ou partage USB recommandé au premier démarrage pour Broadcom.",
+        "es": "Sin chip T2, instalación USB UEFI directa; usa cable o USB la primera vez si Broadcom pide firmware."
+      }
+    },
+    {
+      "id": "macbook-pro-2015-2017",
+      "categories": ["macbook"],
+      "arch": "amd64",
+      "status": "supported",
+      "method": "bare-metal",
+      "ramMin": "8 GB",
+      "ramRec": "16 GB",
+      "model": {
+        "en": "MacBook Pro 13\" / 15\" (2015–2017 · Intel)",
+        "vi": "MacBook Pro 13\" / 15\" (2015–2017 · Intel)",
+        "ja": "MacBook Pro 13\" / 15\"（2015–2017・Intel）",
+        "ko": "MacBook Pro 13\" / 15\" (2015–2017 · Intel)",
+        "zh": "MacBook Pro 13\" / 15\"（2015–2017 · Intel）",
+        "de": "MacBook Pro 13\" / 15\" (2015–2017 · Intel)",
+        "fr": "MacBook Pro 13\" / 15\" (2015–2017 · Intel)",
+        "es": "MacBook Pro 13\" / 15\" (2015–2017 · Intel)"
+      },
+      "chip": "Intel Core i5 / i7 (Gen 5–7) · Iris / Iris Plus",
+      "note": {
+        "en": "Non-T2 Retina Mac. Crisp Wayland HiDPI scaling, smooth trackpad gestures, and stable sleep.",
+        "vi": "Không chip T2. Màn hình Retina HiDPI sắc nét trên Wayland, trackpad và chế độ ngủ ổn định.",
+        "ja": "非T2 Retina機。WaylandのHiDPI表示、トラックパッド、スリープ復帰が安定。",
+        "ko": "비 T2 Retina 모델. Wayland HiDPI, 트랙패드 제스처, 절전 복귀가 안정적입니다.",
+        "zh": "无 T2 Retina 机型。Wayland 高分屏缩放清晰，触控板与休眠稳定。",
+        "de": "Retina-Mac ohne T2. Scharfes Wayland-HiDPI, präzises Trackpad, stabiler Ruhezustand.",
+        "fr": "Retina sans T2. Affichage HiDPI net sous Wayland, trackpad fluide et veille stable.",
+        "es": "Retina sin T2. Escalado HiDPI nítido en Wayland, trackpad fluido y suspensión estable."
+      }
+    },
+    {
+      "id": "macbook-intel-t2-2018-2020",
+      "categories": ["macbook"],
+      "arch": "amd64",
+      "status": "caution",
+      "method": "bare-metal",
+      "ramMin": "8 GB",
+      "ramRec": "16 GB",
+      "model": {
+        "en": "MacBook Air / Pro (2018–2020 · T2)",
+        "vi": "MacBook Air / Pro (2018–2020 · chip T2)",
+        "ja": "MacBook Air / Pro（2018–2020・T2）",
+        "ko": "MacBook Air / Pro (2018–2020 · T2)",
+        "zh": "MacBook Air / Pro（2018–2020 · T2）",
+        "de": "MacBook Air / Pro (2018–2020 · T2)",
+        "fr": "MacBook Air / Pro (2018–2020 · T2)",
+        "es": "MacBook Air / Pro (2018–2020 · T2)"
+      },
+      "chip": "Intel Core i5 / i7 / i9 (Gen 8–10) · Apple T2",
+      "note": {
+        "en": "Disable Secure Boot in macOS first; internal keyboard, audio, and Wi-Fi may require T2 kernel setup.",
+        "vi": "Cần tắt Secure Boot trên macOS trước; bàn phím, loa và Wi-Fi có thể cần thiết lập kernel T2.",
+        "ja": "macOS側でセキュアブート無効化が必要。内蔵キーボード・音声・Wi-FiはT2設定が必要な場合あり。",
+        "ko": "macOS에서 보안 부팅 해제 필요. 내장 키보드·오디오·Wi-Fi에 T2 설정이 필요할 수 있음.",
+        "zh": "需先在 macOS 关闭安全启动；内置键盘、音频与 Wi-Fi 可能需要额外 T2 内核配置。",
+        "de": "Secure Boot in macOS deaktivieren; interne Tastatur, Audio und WLAN benötigen ggf. T2-Setup.",
+        "fr": "Désactivez le démarrage sécurisé sous macOS ; clavier, audio et Wi-Fi peuvent demander une config T2.",
+        "es": "Desactiva Arranque Seguro en macOS; teclado, audio y Wi-Fi pueden requerir ajuste T2."
+      }
+    },
+    {
+      "id": "macbook-apple-silicon-vm",
+      "categories": ["macbook"],
+      "arch": "arm64",
+      "status": "tested",
+      "method": "vm",
+      "ramMin": "6 GB",
+      "ramRec": "8–16 GB",
+      "model": {
+        "en": "MacBook Air / Pro (Apple Silicon M1–M4)",
+        "vi": "MacBook Air / Pro (Apple Silicon M1–M4)",
+        "ja": "MacBook Air / Pro（Apple Silicon M1–M4）",
+        "ko": "MacBook Air / Pro (Apple Silicon M1–M4)",
+        "zh": "MacBook Air / Pro（Apple Silicon M1–M4）",
+        "de": "MacBook Air / Pro (Apple Silicon M1–M4)",
+        "fr": "MacBook Air / Pro (Apple Silicon M1–M4)",
+        "es": "MacBook Air / Pro (Apple Silicon M1–M4)"
+      },
+      "chip": "Apple M1 / M2 / M3 / M4 (arm64 UEFI VM)",
+      "note": {
+        "en": "Verified on VMware Fusion (Wayland, NidoOffice, local AI). Runs via VMware Fusion, UTM, or Parallels — no bare-metal install.",
+        "vi": "Đã kiểm thử trên VMware Fusion (Wayland, NidoOffice, AI cục bộ). Chỉ chạy qua máy ảo (VMware Fusion, UTM, Parallels).",
+        "ja": "VMware Fusionで検証済（Wayland・NidoOffice・ローカルAI）。VMware Fusion・UTM・Parallels専用（実機直導入不可）。",
+        "ko": "VMware Fusion에서 검증됨(Wayland, NidoOffice, 로컬 AI). VMware Fusion·UTM·Parallels 전용(직접 설치 미지원).",
+        "zh": "已在 VMware Fusion 实测通过（Wayland、NidoOffice、本地 AI）。仅支持虚拟机运行，暂不支持裸机直装。",
+        "de": "Verifiziert in VMware Fusion (Wayland, NidoOffice, lokale KI). Läuft in VMware Fusion, UTM oder Parallels — kein Bare-Metal.",
+        "fr": "Vérifié sous VMware Fusion (Wayland, NidoOffice, IA locale). Via VMware Fusion, UTM ou Parallels uniquement.",
+        "es": "Verificado en VMware Fusion (Wayland, NidoOffice, IA local). Solo vía VMware Fusion, UTM o Parallels."
+      }
+    },
+    {
+      "id": "dell-latitude-xps-intel",
+      "categories": ["laptop"],
+      "arch": "amd64",
+      "status": "supported",
+      "method": "bare-metal",
+      "ramMin": "6 GB",
+      "ramRec": "8–16 GB",
+      "model": {
+        "en": "Dell Latitude / Inspiron / XPS (Intel)",
+        "vi": "Dell Latitude / Inspiron / XPS (Intel)",
+        "ja": "Dell Latitude / Inspiron / XPS（Intel）",
+        "ko": "Dell Latitude / Inspiron / XPS (Intel)",
+        "zh": "Dell Latitude / Inspiron / XPS（Intel）",
+        "de": "Dell Latitude / Inspiron / XPS (Intel)",
+        "fr": "Dell Latitude / Inspiron / XPS (Intel)",
+        "es": "Dell Latitude / Inspiron / XPS (Intel)"
+      },
+      "chip": "Intel Core i3 / i5 / i7 (Gen 6–14) · UHD / Iris Xe",
+      "note": {
+        "en": "Switch BIOS storage from RAID (Intel RST) to AHCI and suspend BitLocker before installing.",
+        "vi": "Đổi ổ đĩa trong BIOS từ RAID (Intel RST) sang AHCI và tắt BitLocker trước khi cài.",
+        "ja": "導入前にBIOSでRAID（Intel RST）をAHCIへ変更し、BitLockerを無効化してください。",
+        "ko": "설치 전 BIOS에서 RAID(Intel RST)를 AHCI로 바꾸고 BitLocker를 해제하세요.",
+        "zh": "安装前请在 BIOS 将存储模式由 RAID（Intel RST）改为 AHCI，并关闭 BitLocker。",
+        "de": "Vor dem Start im BIOS von RAID (Intel RST) auf AHCI umstellen und BitLocker deaktivieren.",
+        "fr": "Passez le disque de RAID (Intel RST) en AHCI dans le BIOS et désactivez BitLocker.",
+        "es": "Cambia el disco de RAID (Intel RST) a AHCI en BIOS y desactiva BitLocker antes de instalar."
+      }
+    },
+    {
+      "id": "hp-probook-elitebook-intel",
+      "categories": ["laptop"],
+      "arch": "amd64",
+      "status": "supported",
+      "method": "bare-metal",
+      "ramMin": "6 GB",
+      "ramRec": "8–16 GB",
+      "model": {
+        "en": "HP ProBook / EliteBook / Pavilion (Intel)",
+        "vi": "HP ProBook / EliteBook / Pavilion (Intel)",
+        "ja": "HP ProBook / EliteBook / Pavilion（Intel）",
+        "ko": "HP ProBook / EliteBook / Pavilion (Intel)",
+        "zh": "HP ProBook / EliteBook / Pavilion（Intel）",
+        "de": "HP ProBook / EliteBook / Pavilion (Intel)",
+        "fr": "HP ProBook / EliteBook / Pavilion (Intel)",
+        "es": "HP ProBook / EliteBook / Pavilion (Intel)"
+      },
+      "chip": "Intel Core i3 / i5 / i7 (Gen 6+) · Core Ultra",
+      "note": {
+        "en": "Clean UEFI boot with Intel AX Wi-Fi and brightness/audio hotkeys working out of the box.",
+        "vi": "Boot UEFI chuẩn; Wi-Fi Intel AX và phím nóng độ sáng, âm lượng nhận sẵn ngay khi cài.",
+        "ja": "標準UEFI対応。Intel AX Wi-Fiや輝度・音量キーがそのまま動作します。",
+        "ko": "표준 UEFI 부팅과 Intel AX Wi-Fi, 밝기·음량 단축키가 바로 동작합니다.",
+        "zh": "标准 UEFI 启动，Intel AX Wi-Fi 及亮度/音量快捷键开箱即用。",
+        "de": "Sauberer UEFI-Start; Intel-AX-WLAN sowie Helligkeits- und Audiotasten laufen direkt.",
+        "fr": "Démarrage UEFI propre ; Wi-Fi Intel AX et touches de luminosité/volume fonctionnels d'emblée.",
+        "es": "Arranque UEFI limpio; Wi-Fi Intel AX y teclas de brillo/volumen listos desde el inicio."
+      }
+    },
+    {
+      "id": "thinkpad-t-x-l-series",
+      "categories": ["laptop", "ryzen"],
+      "arch": "amd64",
+      "status": "supported",
+      "method": "bare-metal",
+      "ramMin": "6 GB",
+      "ramRec": "16 GB",
+      "model": {
+        "en": "Lenovo ThinkPad T / X / L / E Series",
+        "vi": "Lenovo ThinkPad dòng T / X / L / E",
+        "ja": "Lenovo ThinkPad T / X / L / E シリーズ",
+        "ko": "Lenovo ThinkPad T / X / L / E 시리즈",
+        "zh": "Lenovo ThinkPad T / X / L / E 系列",
+        "de": "Lenovo ThinkPad T / X / L / E Serie",
+        "fr": "Lenovo ThinkPad séries T / X / L / E",
+        "es": "Lenovo ThinkPad series T / X / L / E"
+      },
+      "chip": "Intel Core Gen 6+ or AMD Ryzen Pro 3000–8000",
+      "note": {
+        "en": "First-class Linux support: TrackPoint, S0ix sleep, and USB-C docks work reliably out of the box.",
+        "vi": "Dòng máy thân thiện Linux hàng đầu: TrackPoint, ngủ S0ix và dock USB-C chạy ổn định ngay.",
+        "ja": "Linux親和性が高く、TrackPoint・S0ixスリープ・USB-Cドックが安定動作。",
+        "ko": "Linux 호환성이 뛰어나 TrackPoint, S0ix 절전, USB-C 독이 안정적으로 동작합니다.",
+        "zh": "Linux 兼容性极佳，小红点、S0ix 待机与 USB-C 扩展坞开箱即稳。",
+        "de": "Erstklassiger Linux-Support: TrackPoint, S0ix-Standby und USB-C-Docks laufen zuverlässig.",
+        "fr": "Référence Linux : TrackPoint, veille S0ix et docks USB-C fonctionnent immédiatement.",
+        "es": "Referencia en Linux: TrackPoint, suspensión S0ix y bases USB-C funcionan sin ajustes."
+      }
+    },
+    {
+      "id": "windows-laptop-ryzen",
+      "categories": ["laptop", "ryzen"],
+      "arch": "amd64",
+      "status": "supported",
+      "method": "bare-metal",
+      "ramMin": "6 GB",
+      "ramRec": "16 GB",
+      "model": {
+        "en": "AMD Ryzen Laptops (HP / Dell / ASUS / Acer)",
+        "vi": "Laptop AMD Ryzen (HP / Dell / ASUS / Acer)",
+        "ja": "AMD Ryzen ノートPC（HP・Dell・ASUS・Acer）",
+        "ko": "AMD Ryzen 노트북 (HP / Dell / ASUS / Acer)",
+        "zh": "AMD 锐龙笔记本（HP / Dell / ASUS / Acer）",
+        "de": "AMD-Ryzen-Laptops (HP / Dell / ASUS / Acer)",
+        "fr": "Portables AMD Ryzen (HP / Dell / ASUS / Acer)",
+        "es": "Portátiles AMD Ryzen (HP / Dell / ASUS / Acer)"
+      },
+      "chip": "AMD Ryzen 3 / 5 / 7 (3000–8000) · Radeon Vega / 780M",
+      "note": {
+        "en": "Built-in open-source AMDGPU driver delivers smooth Wayland graphics and cool battery life.",
+        "vi": "Driver nguồn mở AMDGPU tích hợp sẵn trong nhân giúp đồ họa Wayland mượt và mát máy.",
+        "ja": "カーネル標準のAMDGPUドライバにより、Wayland描画が滑らかで低発熱。",
+        "ko": "커널 기본 AMDGPU 드라이버로 Wayland 그래픽이 부드럽고 발열이 적습니다.",
+        "zh": "内核自带开源 AMDGPU 驱动，Wayland 渲染流畅且续航清凉。",
+        "de": "Integrierter AMDGPU-Treiber im Kernel für flüssiges Wayland und kühlen Akkubetrieb.",
+        "fr": "Pilote libre AMDGPU inclus dans le noyau : Wayland fluide et autonomie maîtrisée.",
+        "es": "Controlador libre AMDGPU incluido en el kernel: Wayland fluido y buen rendimiento térmico."
+      }
+    },
+    {
+      "id": "pc-intel-office",
+      "categories": ["desktop-intel"],
+      "arch": "amd64",
+      "status": "supported",
+      "method": "bare-metal",
+      "ramMin": "6 GB",
+      "ramRec": "8–16 GB",
+      "model": {
+        "en": "Intel Desktop PC (Office & School Lab)",
+        "vi": "PC để bàn Intel (Văn phòng & Phòng máy)",
+        "ja": "Intel デスクトップPC（オフィス・教室）",
+        "ko": "Intel 데스크톱 PC (사무실 · 실습실)",
+        "zh": "Intel 台式电脑（办公与机房）",
+        "de": "Intel Desktop-PC (Büro & Schulungsraum)",
+        "fr": "PC de bureau Intel (Bureau & École)",
+        "es": "PC de escritorio Intel (Oficina y Aula)"
+      },
+      "chip": "Intel Core i3 / i5 / i7 / i9 (Gen 6–14) · UHD / Arc",
+      "note": {
+        "en": "Plug-and-play LAN, printers, USB audio, and dual HDMI/DisplayPort — ideal for offices and labs.",
+        "vi": "Cắm là chạy LAN, máy in, âm thanh USB và đa màn hình; gọn nhẹ cho văn phòng và phòng máy.",
+        "ja": "LAN・プリンター・USB音声・デュアル画面が標準動作。オフィスや学校に最適。",
+        "ko": "LAN, 프린터, USB 오디오, 듀얼 모니터가 바로 동작해 사무실과 실습실에 적합합니다.",
+        "zh": "即插即用网口、打印机、USB 音频与双屏显示，适合办公与学校机房。",
+        "de": "Plug-and-Play für LAN, Drucker, USB-Audio und Dual-Monitor — ideal für Büros und Schulen.",
+        "fr": "LAN, imprimantes, audio USB et double écran prêts à l'emploi pour bureaux et salles de classe.",
+        "es": "LAN, impresoras, audio USB y doble monitor al instante; ideal para oficinas y aulas."
+      }
+    },
+    {
+      "id": "minipc-intel-n100",
+      "categories": ["desktop-intel"],
+      "arch": "amd64",
+      "status": "supported",
+      "method": "bare-metal",
+      "ramMin": "8 GB",
+      "ramRec": "16 GB",
+      "model": {
+        "en": "Intel Mini PC (N100 / N200 / Core U)",
+        "vi": "Mini PC Intel (N100 / N200 / Core U)",
+        "ja": "Intel ミニPC（N100 / N200 / Core U）",
+        "ko": "Intel 미니 PC (N100 / N200 / Core U)",
+        "zh": "Intel 迷你主机（N100 / N200 / Core U）",
+        "de": "Intel Mini-PC (N100 / N200 / Core U)",
+        "fr": "Mini-PC Intel (N100 / N200 / Core U)",
+        "es": "Mini PC Intel (N100 / N200 / Core U)"
+      },
+      "chip": "Intel N100 / N200 or Core i3 / i5 U · Intel UHD",
+      "note": {
+        "en": "Quiet, low-power desktop with Intel VA-API video decoding for study desks and accounting.",
+        "vi": "Êm ái, tiết kiệm điện, có giải mã video Intel VA-API; phù hợp góc học tập và kế toán.",
+        "ja": "静音・省電力でIntel VA-API動画再生に対応。学習机や経理端末に好適。",
+        "ko": "저소음·저전력에 Intel VA-API 영상 디코딩 지원으로 학습·회계 업무에 알맞습니다.",
+        "zh": "静音省电且支持 Intel VA-API 视频解码，适合学习桌与财务工位。",
+        "de": "Leise und sparsam mit Intel-VA-API-Dekodierung — ideal für Lern- und Büroplätze.",
+        "fr": "Silencieux et sobre avec décodage vidéo Intel VA-API pour études et comptabilité.",
+        "es": "Silencioso y eficiente con decodificación Intel VA-API para estudio y contabilidad."
+      }
+    },
+    {
+      "id": "pc-amd-ryzen-desktop",
+      "categories": ["ryzen"],
+      "arch": "amd64",
+      "status": "supported",
+      "method": "bare-metal",
+      "ramMin": "6 GB",
+      "ramRec": "16 GB",
+      "model": {
+        "en": "AMD Ryzen Desktop PC & APU (AM4 / AM5)",
+        "vi": "PC để bàn AMD Ryzen & APU (AM4 / AM5)",
+        "ja": "AMD Ryzen デスクトップ・APU（AM4 / AM5）",
+        "ko": "AMD Ryzen 데스크톱 & APU (AM4 / AM5)",
+        "zh": "AMD 锐龙台式机与 APU（AM4 / AM5）",
+        "de": "AMD Ryzen Desktop-PC & APU (AM4 / AM5)",
+        "fr": "PC de bureau AMD Ryzen & APU (AM4 / AM5)",
+        "es": "PC de escritorio AMD Ryzen y APU (AM4 / AM5)"
+      },
+      "chip": "AMD Ryzen 3 / 5 / 7 (1000–8000G) · Radeon Vega / RDNA",
+      "note": {
+        "en": "Mature AM4/AM5 Linux platform with built-in AMDGPU; strong multi-core speed for heavy workloads.",
+        "vi": "Nền tảng AM4/AM5 ổn định cao kèm AMDGPU sẵn; đa nhân mạnh cho bảng tính lớn và lập trình.",
+        "ja": "安定したAM4/AM5対応と標準AMDGPU。表計算や開発の重い作業も快適。",
+        "ko": "안정적인 AM4/AM5 지원과 기본 AMDGPU로 대용량 작업과 개발에 강력합니다.",
+        "zh": "成熟稳定的 AM4/AM5 平台与原生 AMDGPU，多核性能强劲。",
+        "de": "Ausgereifte AM4/AM5-Plattform mit AMDGPU — starke Mehrkernleistung für anspruchsvolle Aufgaben.",
+        "fr": "Plateforme AM4/AM5 éprouvée avec AMDGPU intégré ; solide puissance multicœur.",
+        "es": "Plataforma AM4/AM5 madura con AMDGPU integrado; gran rendimiento multinúcleo."
+      }
+    },
+    {
+      "id": "pc-workstation-local-ai",
+      "categories": ["desktop-intel", "ryzen"],
+      "arch": "amd64",
+      "status": "caution",
+      "method": "bare-metal",
+      "ramMin": "16 GB",
+      "ramRec": "32 GB+",
+      "model": {
+        "en": "Intel / Ryzen Workstation + Discrete GPU",
+        "vi": "PC Workstation Intel / Ryzen + GPU rời",
+        "ja": "Intel / Ryzen ワークステーション + 外部GPU",
+        "ko": "Intel / Ryzen 워크스테이션 + 외장 GPU",
+        "zh": "Intel / 锐龙工作站 + 独立显卡",
+        "de": "Intel / Ryzen Workstation + dedizierte GPU",
+        "fr": "Station Intel / Ryzen + GPU dédié",
+        "es": "Estación Intel / Ryzen + GPU dedicada"
+      },
+      "chip": "Intel Gen 10+ / Ryzen 5000–9000 · Radeon RX / NVIDIA RTX",
+      "note": {
+        "en": "Fast offline local AI (Ollama / Qwen). Radeon RX works immediately; enable NVIDIA driver in NidoHub.",
+        "vi": "Tối ưu AI cục bộ (Ollama / Qwen). AMD Radeon chạy sẵn; card NVIDIA bật driver ngay trong NidoHub.",
+        "ja": "高速なローカルAI向け。Radeon RXは即動作、NVIDIAはNidoHubから公式ドライバを有効化。",
+        "ko": "고속 로컬 AI 최적화. Radeon RX는 바로 동작하며 NVIDIA는 NidoHub에서 드라이버를 켭니다.",
+        "zh": "专为高速本地 AI 打造。Radeon RX 开箱即用；NVIDIA 显卡在 NidoHub 一键启用驱动。",
+        "de": "Für schnelle Offline-KI (Ollama / Qwen). Radeon RX läuft direkt; NVIDIA-Treiber in NidoHub aktivieren.",
+        "fr": "Idéal pour l'IA locale rapide. Radeon RX fonctionne d'emblée ; activez le pilote NVIDIA dans NidoHub.",
+        "es": "Ideal para IA local rápida. Radeon RX funciona al instante; activa NVIDIA en NidoHub."
+      }
+    }
+  ]
+}

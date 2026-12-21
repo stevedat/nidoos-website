@@ -5,6 +5,8 @@
   "shortLabel": "DE",
   "path": "/de",
   "canonical": "https://nidoos.nido-holdings.com/de",
+  "hardwarePath": "/de/hardware",
+  "hardwareCanonical": "https://nidoos.nido-holdings.com/de/hardware",
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
@@ -13,10 +15,10 @@
   "nav": {
     "homeLabel": "NidoOS Startseite",
     "features": "Funktionen",
-    "install": "Installieren",
+    "hardware": "Hardware",
     "releases": "Versionen",
     "github": "GitHub",
-    "download": "Download",
+    "cta": "NidoOS holen",
     "themeLabel": "Helles/dunkles Design",
     "langLabel": "Sprache"
   },
@@ -24,8 +26,10 @@
     "meta": "NidoOS {version} · Kostenloses Desktop-OS",
     "title": "Ein ruhiger Desktop für echte Arbeit",
     "sub": "Keine Werbung. Kein Ballast. NidoOffice und deine gewohnte KI sind sofort startklar.",
-    "archAmd64": "PC & Laptop (amd64)",
-    "archArm64": "Apple Silicon & ARM (arm64)",
+    "primaryCta": "Gerät auswählen",
+    "secondaryCta": "Funktionen ansehen",
+    "archAmd64": "PC & Intel-Mac (amd64)",
+    "archArm64": "Apple Silicon VM & ARM (arm64)",
     "downloadBtn": "ISO herunterladen",
     "verifySummary": "SHA-256 & Prüfsummen",
     "copySha": "SHA-256 kopieren",
@@ -73,6 +77,29 @@
       }
     ]
   },
+  "compatTeaser": {
+    "title": "Läuft ruhig auf deinem Rechner",
+    "sub": "Ab Intel Core Gen 6 oder AMD Ryzen 1000 mit 6 GB RAM.",
+    "cta": "12 Geräteprofile ansehen",
+    "families": [
+      {
+        "title": "MacBook",
+        "desc": "Intel 2015–2020 (direkt) · Apple Silicon M1–M4 (VM)."
+      },
+      {
+        "title": "Windows-Laptops",
+        "desc": "Dell, HP, ThinkPad, ASUS, Acer (Intel & Ryzen)."
+      },
+      {
+        "title": "Intel-PC & Mini-PC",
+        "desc": "Core Gen 6–14, Core Ultra und leise N100/N200 Mini-PCs."
+      },
+      {
+        "title": "AMD-Ryzen-PC",
+        "desc": "AM4/AM5-Desktops, Radeon-APUs und GPU-Systeme für lokale KI."
+      }
+    ]
+  },
   "install": {
     "stepsTitle": "Schnellstart",
     "steps": [
@@ -88,14 +115,80 @@
         "title": "KI verbinden oder offline bleiben",
         "desc": "Bestehende KI verknüpfen, lokale Modelle nutzen oder überspringen. Updates laufen in NidoHub."
       }
+    ]
+  },
+  "hardwarePage": {
+    "metaTitle": "Hardware & Downloads — NidoOS",
+    "metaDescription": "Prüfe 12 NidoOS-Profile für MacBook, Dell, HP, ThinkPad, Intel-PC (ab Gen 6, 6 GB RAM) & AMD Ryzen und lade das passende ISO.",
+    "title": "Hardware & Downloads",
+    "lead": "Wähle unten dein Geräteprofil für Hinweise und das passende Image.",
+    "tiers": [
+      {
+        "name": "Minimum",
+        "cpu": "Intel Core Gen 6+ · AMD Ryzen 1000+ · ARM64 UEFI",
+        "mem": "6 GB RAM · 25 GB SSD",
+        "note": "Web, NidoOffice und Cloud-KI."
+      },
+      {
+        "name": "Empfohlen",
+        "cpu": "Intel Core Gen 8+ · AMD Ryzen 3000+ · Apple Silicon VM",
+        "mem": "8–16 GB RAM · 40 GB+ NVMe",
+        "note": "Flüssiges Multitasking und große Dateien."
+      },
+      {
+        "name": "Lokale KI",
+        "cpu": "Mehrkern-CPU + optionale Radeon-/NVIDIA-GPU",
+        "mem": "16 GB+ RAM · 50 GB+ SSD",
+        "note": "Für Offline-Modelle mit Ollama / Qwen."
+      }
     ],
-    "specsTitle": "Systemanforderungen",
-    "specs": [
-      { "dt": "Basis", "dd": "Ubuntu 26.04 LTS" },
-      { "dt": "Geräte", "dd": "PC &amp; Laptop (<code>amd64</code>) &middot; Apple Silicon &amp; ARM (<code>arm64</code>)" },
-      { "dt": "Minimum", "dd": "6 GB RAM &middot; 25 GB Speicher" },
-      { "dt": "Lokale KI", "dd": "16 GB+ RAM empfohlen" },
-      { "dt": "Updates", "dd": "NidoHub &amp; Standard-Ubuntu-Updates" }
+    "downloadTitle": "NidoOS {version} ISO",
+    "selectedHintDefault": "Klicke unten auf ein Gerät, um das passende Image vorzuwählen.",
+    "selectedHintActive": "{device} — {arch} ({method}).",
+    "matrixTitle": "Unterstützte & getestete Geräte",
+    "searchPlaceholder": "Modell oder Chip suchen (MacBook, HP, Ryzen…)",
+    "emptyState": "Kein passendes Gerät. Suche leeren oder „Alle“ wählen.",
+    "reportCta": "Testbericht auf GitHub teilen",
+    "filters": {
+      "all": "Alle",
+      "macbook": "MacBook",
+      "laptop": "Windows-Laptops",
+      "desktop-intel": "Intel-PC",
+      "ryzen": "AMD Ryzen"
+    },
+    "columns": {
+      "device": "Gerät & Hinweise",
+      "platform": "CPU / GPU",
+      "memory": "RAM (min → empf.)",
+      "build": "ISO & Modus",
+      "status": "Status",
+      "action": "Wahl"
+    },
+    "statuses": {
+      "tested": "Getestet",
+      "supported": "Unterstützt",
+      "caution": "Hinweise"
+    },
+    "methods": {
+      "bare-metal": "USB / Dual-Boot",
+      "vm": "Nur VM"
+    },
+    "useArchBtn": "{arch} wählen",
+    "usingArchBtn": "Gewählt",
+    "preflightTitle": "Vor der Installation",
+    "preflightItems": [
+      {
+        "title": "Backup & USB-Stick",
+        "desc": "8-GB-USB-Stick mit Etcher, Rufus oder Ventoy erstellen und wichtige Daten vorab sichern."
+      },
+      {
+        "title": "Windows BIOS & UEFI",
+        "desc": "BitLocker und Schnellstart deaktivieren; im BIOS den Speichermodus auf AHCI (nicht RAID/RST) stellen."
+      },
+      {
+        "title": "MacBook & dedizierte GPUs",
+        "desc": "Secure Boot auf T2-Macs ausschalten; Apple Silicon in einer VM nutzen; NVIDIA-Treiber in NidoHub aktivieren."
+      }
     ]
   },
   "releases": {
@@ -119,7 +212,7 @@
   },
   "footer": {
     "tagline": "Ein ruhiger, werbefreier Desktop für Lernen und Arbeiten.",
-    "downloadCta": "NidoOS herunterladen",
+    "downloadCta": "Hardware & Downloads",
     "colProduct": "Produkt",
     "colResources": "Ressourcen",
     "colLanguages": "Sprachen",

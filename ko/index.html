@@ -78,7 +78,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">기능</a>
-        <a href="#install">설치</a>
+        <a href="/ko/hardware">지원 기기</a>
         <a href="#releases">릴리스</a>
       </nav>
 
@@ -117,50 +117,23 @@
           </ul>
         </details>
 
-        <a class="nav-cta" href="#download">다운로드</a>
+        <a class="nav-cta" href="/ko/hardware">NidoOS 받기</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="download">
+    <section class="hero" id="overview">
       <div class="wrap">
         <div class="hero-copy">
           <p class="hero-meta">NidoOS <strong data-release-version>0.2.1</strong> · 무료 데스크톱 OS</p>
           <h1>공부와 업무에 집중하는 데스크톱</h1>
           <p class="hero-sub">광고도 번잡함도 없이. NidoOffice와 쓰던 AI를 켜자마자 바로 쓰세요.</p>
 
-          <div class="download-dock" role="region" aria-label="다운로드">
-            <div class="arch-toggle" role="group" aria-label="Architecture">
-              <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">PC &amp; 노트북 (amd64)</button>
-              <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon &amp; ARM (arm64)</button>
-            </div>
-            <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-              <span>ISO 다운로드</span>
-              <span class="btn-size" data-primary-size>5.25 GiB</span>
-            </a>
+          <div class="hero-actions">
+            <a class="btn-primary" href="/ko/hardware">내 기기 확인하기</a>
+            <a class="btn-secondary" href="#features">기능 보기</a>
           </div>
-
-          <details class="verify-drawer">
-            <summary>SHA-256 및 검증 파일</summary>
-            <div class="verify-panel">
-              <div class="verify-row">
-                <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
-                <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5" data-copied-label="복사됨">SHA-256 복사</button>
-              </div>
-              <div class="verify-row">
-                <span class="mono">sha256sum --ignore-missing -c SHA256SUMS.txt</span>
-                <button type="button" class="copy-btn" data-copy-value="sha256sum --ignore-missing -c SHA256SUMS.txt" data-copied-label="복사됨">명령 복사</button>
-              </div>
-              <div class="verify-links">
-                <a data-checksums-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/SHA256SUMS.txt">SHA256SUMS.txt</a>
-                <a data-release-manifest-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/release-manifest.json">release-manifest.json</a>
-                <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">패키지 목록 (.manifest)</a>
-                <a href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/latest.json">latest.json</a>
-                <a href="https://apt.nido-holdings.com/">APT 저장소</a>
-              </div>
-            </div>
-          </details>
         </div>
 
         <figure class="hero-stage">
@@ -300,59 +273,31 @@
       </div>
     </section>
 
-    <section class="band" id="install">
-      <div class="wrap split">
-        <div>
-          <h2>빠른 시작</h2>
-          <ol class="step-list">
-            <li>
-              <span class="step-idx">01</span>
-              <div>
-                <strong>USB 또는 VM 준비</strong>
-                <span>8 GB 이상 USB(Etcher, Rufus, Ventoy)에 기록하거나 UEFI VM으로 실행하세요.</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-idx">02</span>
-              <div>
-                <strong>언어 선택</strong>
-                <span>기본 영어로 부팅되며, 설치 첫 화면에서 한국어와 키보드를 선택할 수 있습니다.</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-idx">03</span>
-              <div>
-                <strong>AI 연결 또는 오프라인 사용</strong>
-                <span>쓰던 AI나 로컬 모델을 연결하거나 건너뛸 수 있습니다. 업데이트는 NidoHub에서.</span>
-              </div>
-            </li>
-          </ol>
+    <section class="band" id="compatibility">
+      <div class="wrap split compat-teaser">
+        <div class="compat-teaser-lead">
+          <h2>지금 쓰는 컴퓨터에서 가볍게</h2>
+          <p class="prose">Intel Core 6세대 또는 AMD Ryzen 1000, 최소 6 GB RAM부터 지원합니다.</p>
+          <a class="btn-primary compat-cta" href="/ko/hardware">12가지 지원 구성 보기</a>
         </div>
 
-        <div>
-          <h2>권장 사양</h2>
-          <dl class="spec-rows">
-            <div class="spec-row">
-              <dt>기반</dt>
-              <dd>Ubuntu 26.04 LTS</dd>
+        <div class="compat-rows">
+            <div class="compat-row">
+              <h3>MacBook</h3>
+              <p>Intel 2015–2020(직접 설치) · Apple Silicon M1–M4(VM).</p>
             </div>
-            <div class="spec-row">
-              <dt>지원 기기</dt>
-              <dd>PC &amp; 노트북 (<code>amd64</code>) &middot; Apple Silicon &amp; ARM (<code>arm64</code>)</dd>
+            <div class="compat-row">
+              <h3>Windows 노트북</h3>
+              <p>Dell, HP, ThinkPad, ASUS, Acer (Intel &amp; Ryzen).</p>
             </div>
-            <div class="spec-row">
-              <dt>최소 사양</dt>
-              <dd>RAM 6 GB &middot; 저장 공간 25 GB</dd>
+            <div class="compat-row">
+              <h3>Intel PC · 미니 PC</h3>
+              <p>Core 6–14세대, Core Ultra 및 N100/N200 미니 PC.</p>
             </div>
-            <div class="spec-row">
-              <dt>로컬 AI</dt>
-              <dd>RAM 16 GB 이상 권장</dd>
+            <div class="compat-row">
+              <h3>AMD Ryzen PC</h3>
+              <p>AM4/AM5 데스크톱, Radeon APU, 외장 GPU 로컬 AI 구성.</p>
             </div>
-            <div class="spec-row">
-              <dt>업데이트</dt>
-              <dd>NidoHub 및 Ubuntu 표준 업데이트</dd>
-            </div>
-          </dl>
         </div>
       </div>
     </section>
@@ -418,13 +363,13 @@
             <span>NidoOS</span>
           </a>
           <p>학습과 업무를 위한 광고 없는 깔끔한 데스크톱 OS.</p>
-          <a class="footer-cta" href="#download">NidoOS 다운로드</a>
+          <a class="footer-cta" href="/ko/hardware">지원 기기 · 다운로드</a>
         </div>
 
         <div class="footer-col">
           <h3>제품</h3>
           <a href="#features">기능</a>
-          <a href="#install">설치</a>
+          <a href="/ko/hardware">지원 기기</a>
           <a href="#releases">릴리스</a>
           <a href="https://apt.nido-holdings.com/">APT 저장소</a>
         </div>

@@ -5,6 +5,8 @@
   "shortLabel": "ZH",
   "path": "/zh",
   "canonical": "https://nidoos.nido-holdings.com/zh",
+  "hardwarePath": "/zh/hardware",
+  "hardwareCanonical": "https://nidoos.nido-holdings.com/zh/hardware",
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
@@ -13,10 +15,10 @@
   "nav": {
     "homeLabel": "NidoOS 首页",
     "features": "特性",
-    "install": "安装",
+    "hardware": "支持设备",
     "releases": "版本",
     "github": "GitHub",
-    "download": "下载",
+    "cta": "获取 NidoOS",
     "themeLabel": "切换浅色/深色主题",
     "langLabel": "语言"
   },
@@ -24,8 +26,10 @@
     "meta": "NidoOS {version} · 免费桌面系统",
     "title": "安静利落，专注真实工作",
     "sub": "零广告，不折腾。开机即用 NidoOffice 与你常用的 AI。",
-    "archAmd64": "PC 与笔记本 (amd64)",
-    "archArm64": "Apple Silicon 与 ARM (arm64)",
+    "primaryCta": "选择你的设备",
+    "secondaryCta": "查看特性",
+    "archAmd64": "PC 与 Intel Mac (amd64)",
+    "archArm64": "Apple Silicon 虚拟机与 ARM (arm64)",
     "downloadBtn": "下载 ISO",
     "verifySummary": "SHA-256 与校验文件",
     "copySha": "复制 SHA-256",
@@ -73,6 +77,29 @@
       }
     ]
   },
+  "compatTeaser": {
+    "title": "在你现有的电脑上流畅运行",
+    "sub": "Intel Core 6 代或 AMD 锐龙 1000 起，最低仅需 6 GB 内存。",
+    "cta": "查看 12 组支持配置",
+    "families": [
+      {
+        "title": "MacBook",
+        "desc": "Intel 2015–2020（直装） · Apple Silicon M1–M4（虚拟机）。"
+      },
+      {
+        "title": "Windows 笔记本",
+        "desc": "Dell、HP、ThinkPad、ASUS、Acer（Intel 与锐龙）。"
+      },
+      {
+        "title": "Intel 台式机与迷你主机",
+        "desc": "Core 6–14 代、酷睿 Ultra 与 N100/N200 迷你主机。"
+      },
+      {
+        "title": "AMD 锐龙主机",
+        "desc": "AM4/AM5 台式机、Radeon APU 与独显本地 AI 工作站。"
+      }
+    ]
+  },
   "install": {
     "stepsTitle": "快速开始",
     "steps": [
@@ -88,14 +115,80 @@
         "title": "连接 AI 或离线使用",
         "desc": "接入已有 AI、启用本地模型或完全跳过。更新都在 NidoHub 中完成。"
       }
+    ]
+  },
+  "hardwarePage": {
+    "metaTitle": "支持设备与下载 — NidoOS",
+    "metaDescription": "查看 12 组 MacBook、Windows 笔记本、Intel 6 代+ 与 AMD 锐龙 PC（6 GB 内存起）兼容配置并下载 amd64 或 arm64 ISO。",
+    "title": "支持设备与下载",
+    "lead": "在下方选择你的机型配置，核对硬件要点后直接下载对应镜像。",
+    "tiers": [
+      {
+        "name": "最低",
+        "cpu": "Intel Core 6 代+ · AMD 锐龙 1000+ · ARM64 UEFI",
+        "mem": "6 GB 内存 · 25 GB SSD",
+        "note": "网页、NidoOffice 与云端 AI。"
+      },
+      {
+        "name": "推荐",
+        "cpu": "Intel Core 8 代+ · AMD 锐龙 3000+ · Apple Silicon 虚拟机",
+        "mem": "8–16 GB 内存 · 40 GB+ NVMe",
+        "note": "多任务办公与大文件流畅运行。"
+      },
+      {
+        "name": "本地 AI",
+        "cpu": "多核 CPU + 可选 Radeon / NVIDIA 独显",
+        "mem": "16 GB+ 内存 · 50 GB+ SSD",
+        "note": "离线运行 Ollama / Qwen 模型。"
+      }
     ],
-    "specsTitle": "配置要求",
-    "specs": [
-      { "dt": "系统基础", "dd": "Ubuntu 26.04 LTS" },
-      { "dt": "支持设备", "dd": "PC 与笔记本 (<code>amd64</code>) &middot; Apple Silicon 与 ARM (<code>arm64</code>)" },
-      { "dt": "最低配置", "dd": "6 GB 内存 &middot; 25 GB 存储" },
-      { "dt": "本地 AI", "dd": "建议 16 GB 及以上内存" },
-      { "dt": "系统更新", "dd": "NidoHub 与 Ubuntu 标准更新" }
+    "downloadTitle": "NidoOS {version} 镜像",
+    "selectedHintDefault": "点击下方机型即可自动匹配对应架构版本。",
+    "selectedHintActive": "{device} — {arch}（{method}）。",
+    "matrixTitle": "支持与已实测配置",
+    "searchPlaceholder": "搜索机型或芯片（MacBook、HP、Ryzen…）",
+    "emptyState": "没有匹配的设备，请清空搜索或选择“全部”。",
+    "reportCta": "在 GitHub 提交真机测试报告",
+    "filters": {
+      "all": "全部",
+      "macbook": "MacBook",
+      "laptop": "Windows 笔记本",
+      "desktop-intel": "Intel 台式机",
+      "ryzen": "AMD 锐龙"
+    },
+    "columns": {
+      "device": "设备与说明",
+      "platform": "CPU / GPU",
+      "memory": "内存（最低 → 推荐）",
+      "build": "ISO 与方式",
+      "status": "状态",
+      "action": "选择"
+    },
+    "statuses": {
+      "tested": "已实测",
+      "supported": "标准支持",
+      "caution": "注意事项"
+    },
+    "methods": {
+      "bare-metal": "U 盘直装 / 双系统",
+      "vm": "仅虚拟机"
+    },
+    "useArchBtn": "选 {arch}",
+    "usingArchBtn": "已选择",
+    "preflightTitle": "安装前准备",
+    "preflightItems": [
+      {
+        "title": "备份与制作启动盘",
+        "desc": "准备 8 GB+ U 盘（Etcher、Rufus 或 Ventoy），分区前先备份重要数据。"
+      },
+      {
+        "title": "Windows BIOS / UEFI",
+        "desc": "在 Windows 中关闭 BitLocker 与快速启动，BIOS 硬盘模式设为 AHCI（非 RAID/RST）。"
+      },
+      {
+        "title": "MacBook 与独立显卡",
+        "desc": "T2 Mac 需关闭安全启动；M1–M4 通过虚拟机运行；NVIDIA 独显安装后在 NidoHub 启用驱动。"
+      }
     ]
   },
   "releases": {
@@ -119,7 +212,7 @@
   },
   "footer": {
     "tagline": "面向学习与办公的纯净无广告桌面系统。",
-    "downloadCta": "下载 NidoOS",
+    "downloadCta": "支持设备与下载",
     "colProduct": "产品",
     "colResources": "资源",
     "colLanguages": "语言",

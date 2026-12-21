@@ -51,10 +51,6 @@
     "operatingSystem": "Linux (Ubuntu 26.04 LTS base)",
     "softwareVersion": "0.2.1",
     "url": "https://nidoos.nido-holdings.com/",
-    "downloadUrl": [
-      "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso",
-      "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-arm64.iso"
-    ],
     "releaseNotes": "https://nidoos.nido-holdings.com/#releases",
     "license": "https://github.com/stevedat/NidoOS/blob/main/LICENSE",
     "offers": {
@@ -106,7 +102,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
-        <a href="#install">Install</a>
+        <a href="/hardware">Hardware</a>
         <a href="#releases">Releases</a>
       </nav>
 
@@ -145,50 +141,23 @@
           </ul>
         </details>
 
-        <a class="nav-cta" href="#download">Download</a>
+        <a class="nav-cta" href="/hardware">Get NidoOS</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="download">
+    <section class="hero" id="overview">
       <div class="wrap">
         <div class="hero-copy">
           <p class="hero-meta">NidoOS <strong data-release-version>0.2.1</strong> · Free Desktop OS</p>
           <h1>A calmer desktop for real work</h1>
           <p class="hero-sub">No ads. No clutter. NidoOffice and the AI you already use, ready from day one.</p>
 
-          <div class="download-dock" role="region" aria-label="Download">
-            <div class="arch-toggle" role="group" aria-label="Architecture">
-              <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">PC &amp; Laptop (amd64)</button>
-              <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon &amp; ARM (arm64)</button>
-            </div>
-            <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-              <span>Download ISO</span>
-              <span class="btn-size" data-primary-size>5.25 GiB</span>
-            </a>
+          <div class="hero-actions">
+            <a class="btn-primary" href="/hardware">Choose your device</a>
+            <a class="btn-secondary" href="#features">Explore features</a>
           </div>
-
-          <details class="verify-drawer">
-            <summary>SHA-256 &amp; release files</summary>
-            <div class="verify-panel">
-              <div class="verify-row">
-                <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
-                <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5" data-copied-label="Copied">Copy SHA-256</button>
-              </div>
-              <div class="verify-row">
-                <span class="mono">sha256sum --ignore-missing -c SHA256SUMS.txt</span>
-                <button type="button" class="copy-btn" data-copy-value="sha256sum --ignore-missing -c SHA256SUMS.txt" data-copied-label="Copied">Copy command</button>
-              </div>
-              <div class="verify-links">
-                <a data-checksums-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/SHA256SUMS.txt">SHA256SUMS.txt</a>
-                <a data-release-manifest-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/release-manifest.json">release-manifest.json</a>
-                <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">Package list (.manifest)</a>
-                <a href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/latest.json">latest.json</a>
-                <a href="https://apt.nido-holdings.com/">APT Repository</a>
-              </div>
-            </div>
-          </details>
         </div>
 
         <figure class="hero-stage">
@@ -328,59 +297,31 @@
       </div>
     </section>
 
-    <section class="band" id="install">
-      <div class="wrap split">
-        <div>
-          <h2>Quick start</h2>
-          <ol class="step-list">
-            <li>
-              <span class="step-idx">01</span>
-              <div>
-                <strong>Create a USB or VM</strong>
-                <span>Write the ISO to an 8 GB+ USB (Etcher, Rufus, Ventoy) or start in a VM with UEFI.</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-idx">02</span>
-              <div>
-                <strong>Pick your language</strong>
-                <span>Starts in English by default. Choose your language and keyboard on screen one.</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-idx">03</span>
-              <div>
-                <strong>Connect AI or stay offline</strong>
-                <span>Sign in to your AI, use offline models, or skip AI. Updates run in NidoHub.</span>
-              </div>
-            </li>
-          </ol>
+    <section class="band" id="compatibility">
+      <div class="wrap split compat-teaser">
+        <div class="compat-teaser-lead">
+          <h2>Runs on the computer you own</h2>
+          <p class="prose">Starts from Intel Core Gen 6 or AMD Ryzen 1000 with 6 GB RAM.</p>
+          <a class="btn-primary compat-cta" href="/hardware">View 12 device profiles</a>
         </div>
 
-        <div>
-          <h2>System requirements</h2>
-          <dl class="spec-rows">
-            <div class="spec-row">
-              <dt>Base</dt>
-              <dd>Ubuntu 26.04 LTS</dd>
+        <div class="compat-rows">
+            <div class="compat-row">
+              <h3>MacBook</h3>
+              <p>Intel 2015–2020 (direct install) · Apple Silicon M1–M4 (VM).</p>
             </div>
-            <div class="spec-row">
-              <dt>Devices</dt>
-              <dd>PC &amp; Laptop (<code>amd64</code>) &middot; Apple Silicon &amp; ARM (<code>arm64</code>)</dd>
+            <div class="compat-row">
+              <h3>Windows laptops</h3>
+              <p>Dell, HP, ThinkPad, ASUS, and Acer (Intel &amp; Ryzen).</p>
             </div>
-            <div class="spec-row">
-              <dt>Minimum</dt>
-              <dd>6 GB RAM &middot; 25 GB storage</dd>
+            <div class="compat-row">
+              <h3>Intel PC &amp; Mini PC</h3>
+              <p>Core Gen 6–14, Core Ultra, and silent N100/N200 Mini PCs.</p>
             </div>
-            <div class="spec-row">
-              <dt>Local AI</dt>
-              <dd>16 GB+ RAM recommended</dd>
+            <div class="compat-row">
+              <h3>AMD Ryzen PC</h3>
+              <p>AM4/AM5 desktops, Radeon APUs, and discrete-GPU AI builds.</p>
             </div>
-            <div class="spec-row">
-              <dt>Updates</dt>
-              <dd>NidoHub &amp; standard Ubuntu updates</dd>
-            </div>
-          </dl>
         </div>
       </div>
     </section>
@@ -446,13 +387,13 @@
             <span>NidoOS</span>
           </a>
           <p>A calmer, ad-free desktop OS for study and work.</p>
-          <a class="footer-cta" href="#download">Download NidoOS</a>
+          <a class="footer-cta" href="/hardware">Hardware &amp; downloads</a>
         </div>
 
         <div class="footer-col">
           <h3>Product</h3>
           <a href="#features">Features</a>
-          <a href="#install">Install</a>
+          <a href="/hardware">Hardware</a>
           <a href="#releases">Releases</a>
           <a href="https://apt.nido-holdings.com/">APT Repository</a>
         </div>

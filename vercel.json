@@ -11,6 +11,16 @@
       "source": "/en/",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/en/hardware",
+      "destination": "/hardware",
+      "permanent": true
+    },
+    {
+      "source": "/en/hardware/",
+      "destination": "/hardware",
+      "permanent": true
     }
   ],
   "rewrites": [
