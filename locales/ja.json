@@ -8,117 +8,117 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — 仕事と学びに集中できる、静かなデスクトップOS",
-  "metaDescription": "NidoOSは広告やトラッキングのない無料デスクトップOS。多形式対応のNidoOffice、Claude・ChatGPT/Codex・Gemini・ローカルAIの簡単連携、安全なバックアップとアプリ管理をNidoHubひとつで。",
+  "metaTitle": "NidoOS — 仕事と学びに集中できる静かなデスクトップOS",
+  "metaDescription": "広告ゼロの無料デスクトップOS。NidoOffice、普段使っているAI（Claude・ChatGPT・Gemini・ローカルAI）、安全なバックアップとアプリ管理を最初から。",
   "nav": {
     "homeLabel": "NidoOS ホーム",
     "features": "特長",
-    "install": "導入方法",
+    "install": "導入",
     "releases": "リリース",
     "github": "GitHub",
     "download": "ダウンロード",
     "themeLabel": "ライト／ダーク切替",
-    "langLabel": "言語を選択"
+    "langLabel": "言語"
   },
   "hero": {
-    "meta": "バージョン {version} · 無料デスクトップOS · amd64 & arm64",
-    "title": "仕事と学びに集中できる、静かなデスクトップ",
-    "sub": "起動した瞬間から作業開始。多形式対応のNidoOffice、普段使っているAI（Claude・ChatGPT・Gemini・ローカルモデル）との簡単連携、そして広告ゼロの清潔なシステムをNidoHubで一元管理。",
-    "archAmd64": "amd64（PC・ノートPC）",
-    "archArm64": "arm64（Apple Silicon・ARM）",
+    "meta": "NidoOS {version} · 無料デスクトップOS",
+    "title": "仕事と学びに集中できるデスクトップ",
+    "sub": "広告も無駄もなし。NidoOfficeといつものAIが、開いた瞬間から使えます。",
+    "archAmd64": "PC・ノートPC (amd64)",
+    "archArm64": "Apple Silicon・ARM (arm64)",
     "downloadBtn": "ISOをダウンロード",
-    "verifySummary": "SHA-256チェックサム・パッケージ一覧（.manifest）・リリース情報を確認",
+    "verifySummary": "SHA-256・検証ファイル",
     "copySha": "SHA-256をコピー",
     "copyCmd": "コマンドをコピー",
-    "copied": "コピーしました",
+    "copied": "コピー済",
     "pkgManifestLabel": "パッケージ一覧 (.manifest)",
-    "aptLabel": "公式APTリポジトリ",
-    "heroVideoAlt": "NidoOffice・NidoAI・NidoHubを備えたNidoOSデスクトップ",
-    "heroCaption": "NidoOS 0.2.1 — NidoOffice・NidoAI・NidoHubがすぐ使える静かな作業空間"
+    "aptLabel": "APTリポジトリ",
+    "heroVideoAlt": "NidoOffice・NidoAI・NidoHubを備えたNidoOS",
+    "heroCaption": ""
   },
   "features": {
-    "title": "必要なものはすべて揃い、邪魔なものは何もない",
-    "sub": "初日から気持ちよく連携する4つのコア体験。",
+    "title": "毎日の作業をシンプルに",
+    "sub": "",
     "listLabel": "主な特長",
-    "pauseVideo": "プレビューを一時停止",
-    "playVideo": "プレビューを再生",
+    "pauseVideo": "一時停止",
+    "playVideo": "再生",
     "items": [
       {
         "id": "office",
         "poster": "nidooffice",
-        "title": "あらゆる文書に対応するNidoOffice",
-        "desc": "DOCX・XLSX・PPTX・PDF・Markdown・HTML・税務書類まで1つのアプリで完結。テンプレート、素材リソース、文書内AIアシスタントも標準搭載。",
-        "alt": "テンプレートとAIを備えたNidoOfficeの文書編集画面"
+        "title": "あらゆる文書をNidoOfficeひとつで",
+        "desc": "Word・Excel・PowerPoint・PDF・Markdown・税務書類まで。テンプレートとAIを内蔵。",
+        "alt": "NidoOfficeの文書・表計算画面"
       },
       {
         "id": "ai",
         "poster": "nidohub-ai",
-        "title": "今使っているAIをそのまま連携",
-        "desc": "Claude・ChatGPT/Codex・Gemini・ローカルのOllamaモデルを一度つなぐだけで、デスクトップ上のあらゆるアプリやファイルからすぐ活用できます。",
-        "alt": "Claude・ChatGPT/Codex・Gemini・Ollamaに接続されたNidoAI"
+        "title": "今使っているAIをそのまま",
+        "desc": "Claude・ChatGPT・Gemini・ローカルAIを一度つなげば、どのアプリでも使えます。",
+        "alt": "各種AIに接続されたNidoAI"
       },
       {
         "id": "hub",
         "poster": "about",
-        "title": "クリーンな保守・セキュリティ・バックアップ",
-        "desc": "NidoHubひとつでシステムの保護、安全なバックアップと復元、安定したアップデート、豊富なアプリのワンクリック導入まで手軽に管理できます。",
+        "title": "清潔・安全・かんたん管理",
+        "desc": "標準セキュリティ、安心バックアップ、安定した更新、定番アプリをワンクリック導入。",
         "alt": "セキュリティ・バックアップ・アプリ一覧を管理するNidoHub"
       },
       {
         "id": "desktop",
         "poster": "desktop",
-        "title": "開いた瞬間から学業・仕事に集中",
-        "desc": "広告ゼロ、トラッキングゼロ、軽快な動作。毎日の学習や実務に必要な環境が最初から整っており、面倒な初期設定は不要です。",
-        "alt": "広告や通知ノイズのないNidoOSデスクトップ"
+        "title": "開いてすぐ学びと仕事へ",
+        "desc": "広告ゼロ、追跡ゼロ、軽快な動作。電源を入れたらそのまま集中できます。",
+        "alt": "広告ゼロのNidoOSデスクトップ"
       }
     ]
   },
   "install": {
-    "stepsTitle": "USBまたは仮想マシンですぐに開始",
+    "stepsTitle": "かんたん導入",
     "steps": [
       {
-        "title": "起動USBを作成、またはVMにマウント",
-        "desc": "8 GB以上のUSBにVentoy・BalenaEtcher・Rufus（DDモード）で書き込みます。QEMU・VirtualBox・VMware・UTMではRAM 6–8 GB、ストレージ25 GB、UEFIを推奨。"
+        "title": "USBまたはVMを準備",
+        "desc": "8 GB以上のUSB（Etcher・Rufus・Ventoy）に書き込むか、UEFI有効のVMで起動。"
       },
       {
-        "title": "起動して好みの言語を選択",
-        "desc": "既定では英語で起動し、インストーラー最初の画面で日本語を含むシステム言語とキーボード配列を簡単に選択できます。"
+        "title": "言語を選択",
+        "desc": "既定は英語で起動。インストーラー最初の画面で日本語とキーボードを選べます。"
       },
       {
-        "title": "AIを連携、または完全オフラインで利用",
-        "desc": "手持ちのAIアカウントやローカルモデルを設定することも、AIなしで使うことも自由。更新はNidoHubまたは標準APTで行えます。"
+        "title": "AI連携もオフラインも自由",
+        "desc": "手持ちのAIやローカルモデルを連携、またはオフで運用。更新はNidoHubで完結。"
       }
     ],
-    "specsTitle": "システム概要",
+    "specsTitle": "動作環境",
     "specs": [
-      { "dt": "ベースOS", "dd": "Ubuntu 26.04 LTS (<code>resolute</code>)、標準Linuxカーネル" },
-      { "dt": "対応アーキテクチャ", "dd": "<code>amd64</code>（Intel第6世代以降 / Ryzen 1000以降）&amp; UEFI <code>arm64</code>" },
-      { "dt": "最小要件", "dd": "RAM 6 GB、SSD 25 GB（学習・オフィス作業・クラウドAI・オフライン）" },
-      { "dt": "ローカルAI", "dd": "オフラインOllamaモデル利用時はRAM 16 GB以上を推奨" },
-      { "dt": "アップデート", "dd": "Ubuntu LTSセキュリティ更新 + GPG署名済み <code>apt.nido-holdings.com</code>" }
+      { "dt": "ベース", "dd": "Ubuntu 26.04 LTS" },
+      { "dt": "対応端末", "dd": "PC・ノートPC (<code>amd64</code>) &middot; Apple Silicon・ARM (<code>arm64</code>)" },
+      { "dt": "最小構成", "dd": "RAM 6 GB &middot; ストレージ 25 GB" },
+      { "dt": "ローカルAI", "dd": "RAM 16 GB以上を推奨" },
+      { "dt": "更新", "dd": "NidoHub &amp; Ubuntu標準アップデート" }
     ]
   },
   "releases": {
     "title": "リリース 0.2.1",
     "bullets": [
-      "<code>amd64</code> / <code>arm64</code> 両対応ISO、固定ダウンロードURL、<code>SHA256SUMS.txt</code>、Debian <code>.manifest</code> 一覧を提供。",
-      "テンプレート・リソース・内蔵AIを備えた多形式オフィススイート NidoOffice（<code>DOCX</code> / <code>XLSX</code> / <code>PPTX</code> / <code>PDF</code> / <code>Markdown</code> / <code>HTML</code>）。",
-      "Claude・ChatGPT/Codex・Gemini・ローカルOllamaをアプリ横断で使えるローカルAIゲートウェイ。",
-      "安全なバックアップと復元、ワンクリックアプリ導入を備えたNidoHub管理センター。"
+      "<code>amd64</code>・<code>arm64</code> インストーラー、SHA-256、パッケージ一覧を提供。",
+      "Word・Excel・PowerPoint・PDF・テンプレート・内蔵AI対応のNidoOffice。",
+      "Claude・ChatGPT・Gemini・ローカルAIをワンステップ接続。",
+      "セキュリティ・バックアップ・ワンクリック導入を備えたNidoHub。"
     ],
     "changelog": "変更履歴",
-    "rss": "RSSフィード",
+    "rss": "RSS",
     "ghReleases": "GitHub Releases",
-    "licenseTitle": "透明性の高い2層ライセンス",
-    "licenseP1": "NidoOSデスクトップISOは個人・教育・組織を問わず無料でダウンロード、検証、インストール、更新できます。",
-    "licenseP2": "<code>iso-builder/</code> 配下のOSビルド手順は <strong>Apache License 2.0</strong> で公開されています。自社製コンパイル済みアプリはNido Holdingsの権利に帰属し（NidoOS上で無料提供）、上流OSSパッケージは元のライセンスに従います。",
+    "licenseTitle": "無料・透明なライセンス",
+    "licenseP1": "個人・学校・企業を問わず無料でダウンロード、インストール、更新できます。",
+    "licenseP2": "ビルド手順はオープンソース（<strong>Apache 2.0</strong>）。NidoアプリはNidoOS上で無料、OSSパッケージは元のライセンスに従います。",
     "licenseLink": "LICENSE",
     "provenanceLink": "パッケージ由来",
     "securityLink": "セキュリティ",
-    "contributingLink": "貢献ガイド"
+    "contributingLink": "貢献"
   },
   "footer": {
-    "tagline": "現代の学びと仕事のための、広告ゼロで静かなデスクトップOS。",
+    "tagline": "学びと仕事のための、広告ゼロで静かなデスクトップOS。",
     "downloadCta": "NidoOSをダウンロード",
     "colProduct": "製品",
     "colResources": "リソース",
@@ -126,6 +126,6 @@
     "issues": "Issues",
     "discussions": "Discussions",
     "apt": "APTリポジトリ",
-    "legal": "Ubuntu LTSパッケージを基盤とする独立したLinuxディストリビューションです。Canonical Ltd.との提携や公認はありません。UbuntuはCanonical Ltd.の登録商標です。"
+    "legal": "Ubuntu LTSを基盤とする独立したLinuxディストリビューションです。Canonical Ltd.とは無関係です。UbuntuはCanonical Ltd.の登録商標です。"
   }
 }

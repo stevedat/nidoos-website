@@ -8,8 +8,8 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — Un bureau calme et prêt à l'emploi pour étudier et travailler",
-  "metaDescription": "NidoOS est un système desktop gratuit et sans publicité : NidoOffice multi-formats, connexion directe à Claude, ChatGPT/Codex, Gemini ou l'IA locale, et un système propre avec sauvegardes et applications dans NidoHub.",
+  "metaTitle": "NidoOS — Un bureau calme pour étudier et travailler",
+  "metaDescription": "Un système desktop gratuit et sans publicité : NidoOffice, connexion directe à Claude, ChatGPT, Gemini ou l'IA locale, sécurité et sauvegardes simples dans NidoHub.",
   "nav": {
     "homeLabel": "Accueil NidoOS",
     "features": "Atouts",
@@ -17,115 +17,115 @@
     "releases": "Versions",
     "github": "GitHub",
     "download": "Télécharger",
-    "themeLabel": "Changer le thème clair/sombre",
-    "langLabel": "Choisir la langue"
+    "themeLabel": "Thème clair/sombre",
+    "langLabel": "Langue"
   },
   "hero": {
-    "meta": "Version {version} · OS Desktop gratuit · amd64 & arm64",
-    "title": "Un bureau apaisé, pensé pour vraiment travailler",
-    "sub": "Opérationnel dès le premier démarrage : suite bureautique NidoOffice tout-en-un, connexion immédiate à l'IA que vous utilisez déjà (Claude, ChatGPT, Gemini ou modèles locaux) et gestion système propre dans NidoHub.",
-    "archAmd64": "amd64 (PC & Portable)",
-    "archArm64": "arm64 (Apple Silicon & ARM)",
+    "meta": "NidoOS {version} · OS Desktop gratuit",
+    "title": "Un bureau calme pour vraiment travailler",
+    "sub": "Sans publicité, sans encombrement. NidoOffice et l'IA que vous utilisez déjà, prêts dès le premier jour.",
+    "archAmd64": "PC & Portable (amd64)",
+    "archArm64": "Apple Silicon & ARM (arm64)",
     "downloadBtn": "Télécharger l'ISO",
-    "verifySummary": "Vérifier le SHA-256, la liste des paquets (.manifest) et les métadonnées",
-    "copySha": "Copier le SHA-256",
-    "copyCmd": "Copier la commande",
+    "verifySummary": "SHA-256 & fichiers de vérification",
+    "copySha": "Copier SHA-256",
+    "copyCmd": "Copier commande",
     "copied": "Copié",
     "pkgManifestLabel": "Liste des paquets (.manifest)",
     "aptLabel": "Dépôt APT",
-    "heroVideoAlt": "Bureau NidoOS présentant NidoOffice, NidoAI et NidoHub",
-    "heroCaption": "Bureau NidoOS 0.2.1 — espace calme avec NidoOffice, NidoAI et NidoHub prêts dès l'installation"
+    "heroVideoAlt": "Bureau NidoOS avec NidoOffice, NidoAI et NidoHub",
+    "heroCaption": ""
   },
   "features": {
-    "title": "Tout ce qu'il faut, rien qui vous distrait",
-    "sub": "Quatre essentiels conçus pour fonctionner ensemble dès le premier jour.",
-    "listLabel": "Fonctionnalités principales",
-    "pauseVideo": "Mettre l'aperçu en pause",
-    "playVideo": "Lire l'aperçu",
+    "title": "Pensé pour le quotidien",
+    "sub": "",
+    "listLabel": "Fonctionnalités",
+    "pauseVideo": "Pause",
+    "playVideo": "Lire",
     "items": [
       {
         "id": "office",
         "poster": "nidooffice",
-        "title": "NidoOffice pour tous vos documents",
-        "desc": "Ouvrez et modifiez DOCX, XLSX, PPTX, PDF, Markdown, HTML et formulaires fiscaux dans une seule suite — avec modèles, ressources et IA intégrée au document.",
-        "alt": "NidoOffice éditant des documents avec modèles et IA intégrée"
+        "title": "Une seule suite pour tous vos fichiers",
+        "desc": "Word, Excel, PowerPoint, PDF, Markdown et documents fiscaux — avec modèles et IA intégrée.",
+        "alt": "NidoOffice avec documents et IA intégrée"
       },
       {
         "id": "ai",
         "poster": "nidohub-ai",
-        "title": "Connectez l'IA que vous utilisez déjà",
-        "desc": "Branchez Claude, ChatGPT/Codex, Gemini ou vos modèles locaux Ollama une seule fois et utilisez votre agent IA dans toutes vos applications et fichiers.",
-        "alt": "NidoAI connecté à Claude, ChatGPT/Codex, Gemini et Ollama local"
+        "title": "Gardez l'IA que vous utilisez déjà",
+        "desc": "Connectez Claude, ChatGPT, Gemini ou une IA locale une fois et utilisez-la partout.",
+        "alt": "NidoAI connecté à Claude, ChatGPT, Gemini et IA locale"
       },
       {
         "id": "hub",
         "poster": "about",
-        "title": "Système propre, sécurité et sauvegardes",
-        "desc": "NidoHub veille sur votre ordinateur : sécurité intégrée, sauvegarde et restauration fiables, mises à jour fluides et catalogue d'applications en un clic.",
-        "alt": "NidoHub affichant sécurité, sauvegardes et catalogue d'applications"
+        "title": "Propre, sûr et facile à gérer",
+        "desc": "Sécurité intégrée, sauvegardes simples, mises à jour fluides et apps populaires en un clic.",
+        "alt": "NidoHub sécurité, sauvegardes et applications"
       },
       {
         "id": "desktop",
         "poster": "desktop",
-        "title": "Prêt à l'emploi pour étudier et créer",
-        "desc": "Zéro publicité, zéro pistage, léger en mémoire. Ouvrez votre ordinateur dans un environnement calme où vos outils quotidiens sont déjà prêts.",
-        "alt": "Bureau NidoOS épuré sans publicité ni distractions"
+        "title": "Prêt pour étudier et travailler",
+        "desc": "Zéro publicité, zéro pistage, léger sur votre machine. Ouvrez l'écran et concentrez-vous.",
+        "alt": "Bureau NidoOS sans publicité"
       }
     ]
   },
   "install": {
-    "stepsTitle": "Démarrer sur clé USB ou machine virtuelle",
+    "stepsTitle": "Démarrage rapide",
     "steps": [
       {
-        "title": "Créez une clé USB ou montez l'ISO en VM",
-        "desc": "Écrivez l'image sur une clé USB de 8 Go+ avec Ventoy, BalenaEtcher ou Rufus (mode DD). Pour QEMU, VirtualBox, VMware ou UTM, allouez 6–8 Go de RAM, 25 Go de disque et activez UEFI."
+        "title": "Créez une clé USB ou une VM",
+        "desc": "Écrivez l'ISO sur une clé 8 Go+ (Etcher, Rufus, Ventoy) ou lancez-la dans une VM avec UEFI."
       },
       {
-        "title": "Démarrez et choisissez votre langue",
-        "desc": "Le démarrage par défaut est en anglais. Dès le premier écran de l'installateur, sélectionnez le français ainsi que votre disposition clavier."
+        "title": "Choisissez votre langue",
+        "desc": "Démarre en anglais par défaut. Sélectionnez le français et votre clavier dès le premier écran."
       },
       {
-        "title": "Connectez votre IA ou restez 100 % hors ligne",
-        "desc": "Reliez votre compte IA existant, activez des modèles locaux ou désactivez totalement l'IA. Les mises à jour se font depuis NidoHub ou via APT."
+        "title": "Connectez l'IA ou restez hors ligne",
+        "desc": "Branchez votre IA, utilisez des modèles locaux ou passez. Les mises à jour se font dans NidoHub."
       }
     ],
-    "specsTitle": "Profil système",
+    "specsTitle": "Configuration",
     "specs": [
-      { "dt": "Base", "dd": "Ubuntu 26.04 LTS (<code>resolute</code>), noyau Linux standard" },
-      { "dt": "Architectures", "dd": "<code>amd64</code> (Intel 6e gén.+ / Ryzen 1000+) &amp; UEFI <code>arm64</code>" },
-      { "dt": "Minimum", "dd": "6 Go RAM, SSD 25 Go (études, bureautique, IA cloud ou hors ligne)" },
-      { "dt": "IA locale", "dd": "16 Go+ de RAM recommandés pour les modèles Ollama hors ligne" },
-      { "dt": "Mises à jour", "dd": "Correctifs Ubuntu LTS + dépôt signé GPG <code>apt.nido-holdings.com</code>" }
+      { "dt": "Base", "dd": "Ubuntu 26.04 LTS" },
+      { "dt": "Appareils", "dd": "PC &amp; Portable (<code>amd64</code>) &middot; Apple Silicon &amp; ARM (<code>arm64</code>)" },
+      { "dt": "Minimum", "dd": "6 Go RAM &middot; 25 Go stockage" },
+      { "dt": "IA locale", "dd": "16 Go+ RAM recommandés" },
+      { "dt": "Mises à jour", "dd": "NidoHub &amp; mises à jour Ubuntu" }
     ]
   },
   "releases": {
     "title": "Version 0.2.1",
     "bullets": [
-      "Images ISO <code>amd64</code> et <code>arm64</code> avec liens immuables, <code>SHA256SUMS.txt</code> et listes de paquets Debian <code>.manifest</code>.",
-      "Suite NidoOffice multi-formats (<code>DOCX</code>, <code>XLSX</code>, <code>PPTX</code>, <code>PDF</code>, <code>Markdown</code>, <code>HTML</code>) avec modèles, ressources et IA intégrée.",
-      "Passerelle IA locale unifiée prenant en charge Claude, ChatGPT/Codex, Gemini et Ollama hors ligne dans toutes les apps.",
-      "Centre de contrôle NidoHub épuré avec sauvegardes/restauration sûres et catalogue d'applications en un clic."
+      "Installateurs <code>amd64</code> &amp; <code>arm64</code> avec SHA-256 et listes de paquets.",
+      "NidoOffice pour Word, Excel, PowerPoint, PDF, Markdown et modèles.",
+      "Connexion en une étape à Claude, ChatGPT, Gemini et l'IA hors ligne.",
+      "NidoHub épuré pour la sécurité, les sauvegardes et les apps en un clic."
     ],
-    "changelog": "Journal complet",
-    "rss": "Flux RSS",
+    "changelog": "Journal",
+    "rss": "RSS",
     "ghReleases": "GitHub Releases",
-    "licenseTitle": "Licence transparente à deux niveaux",
-    "licenseP1": "Les ISO NidoOS sont gratuites à télécharger, vérifier, installer et mettre à jour pour un usage personnel, scolaire ou professionnel.",
-    "licenseP2": "Les recettes de construction sous <code>iso-builder/</code> sont open source sous <strong>Apache License 2.0</strong>. Les applications compilées propriétaires restent la propriété de Nido Holdings (gratuites sur NidoOS) et les paquets open source amont conservent leurs licences d'origine.",
+    "licenseTitle": "Gratuit & transparent",
+    "licenseP1": "Gratuit à télécharger, installer et mettre à jour pour un usage personnel, scolaire ou professionnel.",
+    "licenseP2": "Les scripts de construction sont open source (<strong>Apache 2.0</strong>). Les apps Nido sont gratuites sur NidoOS ; les paquets open source gardent leur licence d'origine.",
     "licenseLink": "LICENSE",
     "provenanceLink": "Provenance",
     "securityLink": "Sécurité",
     "contributingLink": "Contribuer"
   },
   "footer": {
-    "tagline": "Un bureau calme et sans publicité pour étudier et travailler sereinement.",
+    "tagline": "Un bureau calme et sans publicité pour étudier et travailler.",
     "downloadCta": "Télécharger NidoOS",
     "colProduct": "Produit",
     "colResources": "Ressources",
     "colLanguages": "Langues",
-    "issues": "Signaler un bug",
+    "issues": "Issues",
     "discussions": "Discussions",
     "apt": "Dépôt APT",
-    "legal": "Distribution Linux indépendante basée sur les paquets Ubuntu LTS ; non affiliée ni approuvée par Canonical Ltd. Ubuntu est une marque déposée de Canonical Ltd."
+    "legal": "Distribution Linux indépendante basée sur Ubuntu LTS ; non affiliée à Canonical Ltd. Ubuntu est une marque déposée de Canonical Ltd."
   }
 }

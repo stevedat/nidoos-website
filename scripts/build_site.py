@@ -173,6 +173,17 @@ def render_page(loc: dict, all_locales: list[dict]) -> str:
         "{version}", f'<strong data-release-version>{RELEASE["version"]}</strong>'
     )
 
+    caption_html = (
+        f'\n          <figcaption class="stage-caption">{esc(loc["hero"]["heroCaption"])}</figcaption>'
+        if loc["hero"].get("heroCaption")
+        else ""
+    )
+    feat_sub_html = (
+        f'\n          <p>{esc(loc["features"]["sub"])}</p>'
+        if loc["features"].get("sub")
+        else ""
+    )
+
     json_ld = ""
     if lang == "en":
         json_ld = f"""
@@ -355,8 +366,7 @@ def render_page(loc: dict, all_locales: list[dict]) -> str:
               <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
               <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
             </button>
-          </div>
-          <figcaption class="stage-caption">{esc(loc['hero']['heroCaption'])}</figcaption>
+          </div>{caption_html}
         </figure>
       </div>
     </section>
@@ -364,8 +374,7 @@ def render_page(loc: dict, all_locales: list[dict]) -> str:
     <section class="band" id="features">
       <div class="wrap">
         <div class="section-head">
-          <h2>{esc(loc['features']['title'])}</h2>
-          <p>{esc(loc['features']['sub'])}</p>
+          <h2>{esc(loc['features']['title'])}</h2>{feat_sub_html}
         </div>
 
         <div class="feature-showcase">

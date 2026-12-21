@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F3F5F2" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <title>NidoOS — 专注学习与高效办公的静谧桌面操作系统</title>
-  <meta name="description" content="NidoOS 是一款免费、无广告、开箱即用的桌面操作系统：内置全格式 NidoOffice，一键接入 Claude、ChatGPT/Codex、Gemini 或本地 AI，并通过 NidoHub 轻松管理安全、备份与常用应用。" />
+  <title>NidoOS — 专注学习与办公的纯净桌面系统</title>
+  <meta name="description" content="免费、无广告的桌面操作系统：内置全格式 NidoOffice、一键接入常用 AI（Claude、ChatGPT、Gemini 或本地 AI），安全备份与常用应用开箱即用。" />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/zh" />
   <link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/" />
   <link rel="alternate" hreflang="vi" href="https://nidoos.nido-holdings.com/vi" />
@@ -23,8 +23,8 @@
   <meta property="og:site_name" content="NidoOS" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nidoos.nido-holdings.com/zh" />
-  <meta property="og:title" content="NidoOS — 专注学习与高效办公的静谧桌面操作系统" />
-  <meta property="og:description" content="NidoOS 是一款免费、无广告、开箱即用的桌面操作系统：内置全格式 NidoOffice，一键接入 Claude、ChatGPT/Codex、Gemini 或本地 AI，并通过 NidoHub 轻松管理安全、备份与常用应用。" />
+  <meta property="og:title" content="NidoOS — 专注学习与办公的纯净桌面系统" />
+  <meta property="og:description" content="免费、无广告的桌面操作系统：内置全格式 NidoOffice、一键接入常用 AI（Claude、ChatGPT、Gemini 或本地 AI），安全备份与常用应用开箱即用。" />
   <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -77,14 +77,14 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#features">核心特性</a>
-        <a href="#install">安装指南</a>
-        <a href="#releases">版本发布</a>
+        <a href="#features">特性</a>
+        <a href="#install">安装</a>
+        <a href="#releases">版本</a>
         <a href="https://github.com/stevedat/NidoOS">GitHub</a>
       </nav>
 
       <div class="nav-controls">
-        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色/深色主题" title="切换浅色/深色主题">
           <svg data-icon-moon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
@@ -94,7 +94,7 @@
         </button>
 
         <details class="lang-menu" data-lang-menu>
-          <summary aria-label="选择语言">
+          <summary aria-label="语言">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
             </svg>
@@ -121,14 +121,14 @@
     <section class="hero" id="download">
       <div class="wrap">
         <div class="hero-copy">
-          <p class="hero-meta">版本 <strong data-release-version>0.2.1</strong> · 免费桌面系统 · amd64 & arm64</p>
-          <h1>为真实工作与学习打造的静谧桌面</h1>
-          <p class="hero-sub">开机即可投入专注：全格式办公套件 NidoOffice、一键接入你正在使用的 AI（Claude、ChatGPT、Gemini 或本地模型），以及由 NidoHub 守护的纯净无广告系统。</p>
+          <p class="hero-meta">NidoOS <strong data-release-version>0.2.1</strong> · 免费桌面系统</p>
+          <h1>安静利落，专注真实工作</h1>
+          <p class="hero-sub">零广告，不折腾。开机即用 NidoOffice 与你常用的 AI。</p>
 
           <div class="download-dock" role="region" aria-label="下载">
             <div class="arch-toggle" role="group" aria-label="Architecture">
-              <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">amd64（PC 与笔记本）</button>
-              <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">arm64（Apple Silicon 与 ARM）</button>
+              <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">PC 与笔记本 (amd64)</button>
+              <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon 与 ARM (arm64)</button>
             </div>
             <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
               <span>下载 ISO</span>
@@ -137,7 +137,7 @@
           </div>
 
           <details class="verify-drawer">
-            <summary>校验 SHA-256、软件包清单（.manifest）与发布元数据</summary>
+            <summary>SHA-256 与校验文件</summary>
             <div class="verify-panel">
               <div class="verify-row">
                 <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
@@ -152,7 +152,7 @@
                 <a data-release-manifest-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/release-manifest.json">release-manifest.json</a>
                 <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">软件包清单 (.manifest)</a>
                 <a href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/latest.json">latest.json</a>
-                <a href="https://apt.nido-holdings.com/">官方 APT 仓库</a>
+                <a href="https://apt.nido-holdings.com/">APT 仓库</a>
               </div>
             </div>
           </details>
@@ -166,7 +166,7 @@
               width="1280"
               height="800"
               fetchpriority="high"
-              alt="展示 NidoOffice、NidoAI 与 NidoHub 的 NidoOS 桌面工作区"
+              alt="展示 NidoOffice、NidoAI 与 NidoHub 的 NidoOS 桌面"
             />
             <video
               class="stage-video"
@@ -181,16 +181,15 @@
               type="button"
               class="stage-playback-btn"
               data-playback-toggle
-              data-pause-label="暂停预览"
-              data-play-label="播放预览"
-              aria-label="暂停预览"
+              data-pause-label="暂停"
+              data-play-label="播放"
+              aria-label="暂停"
               hidden
             >
               <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
               <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
             </button>
           </div>
-          <figcaption class="stage-caption">NidoOS 0.2.1 桌面 — 开箱即用的 NidoOffice、NidoAI 与 NidoHub 纯净工作空间</figcaption>
         </figure>
       </div>
     </section>
@@ -198,8 +197,7 @@
     <section class="band" id="features">
       <div class="wrap">
         <div class="section-head">
-          <h2>所需一切皆已就绪，毫无干扰</h2>
-          <p>四项核心体验从第一天起自然协同。</p>
+          <h2>为日常学习与工作而生</h2>
         </div>
 
         <div class="feature-showcase">
@@ -212,10 +210,10 @@
               data-feature-btn
               data-clip="office"
               data-poster="nidooffice"
-              data-alt="支持模板与内置 AI 的 NidoOffice 文档编辑界面"
+              data-alt="内置模板与 AI 的 NidoOffice 编辑界面"
             >
-              <span class="feature-item-title">全格式一体化的 NidoOffice</span>
-              <span class="feature-item-desc">在一个本地应用中打开并编辑 DOCX、XLSX、PPTX、PDF、Markdown、HTML 及税务单据 — 内置丰富模板、素材资源与文档内 AI 助手。</span>
+              <span class="feature-item-title">全格式文档，NidoOffice 一站搞定</span>
+              <span class="feature-item-desc">支持 Word、Excel、PowerPoint、PDF、Markdown 及税务单据，内置模板与 AI 助手。</span>
             </button>
             <button
               type="button"
@@ -225,10 +223,10 @@
               data-feature-btn
               data-clip="ai"
               data-poster="nidohub-ai"
-              data-alt="已接入 Claude、ChatGPT/Codex、Gemini 与本地 Ollama 的 NidoAI"
+              data-alt="连接 Claude、ChatGPT、Gemini 与本地 AI 的 NidoAI"
             >
               <span class="feature-item-title">直接接入你已有的 AI</span>
-              <span class="feature-item-desc">只需配置一次即可连接 Claude、ChatGPT/Codex、Gemini 或本地 Ollama 模型，在桌面上的任意应用与文件中流畅调用你的 AI 助手。</span>
+              <span class="feature-item-desc">一次连接 Claude、ChatGPT、Gemini 或本地 AI，跨所有应用随时调用。</span>
             </button>
             <button
               type="button"
@@ -238,10 +236,10 @@
               data-feature-btn
               data-clip="hub"
               data-poster="about"
-              data-alt="展示系统安全、备份还原与应用商店的 NidoHub"
+              data-alt="管理安全、备份与应用的 NidoHub"
             >
-              <span class="feature-item-title">纯净系统、安全防护与可靠备份</span>
-              <span class="feature-item-desc">NidoHub 帮你保持系统清爽：内置安全防护、安全备份与还原、稳定更新以及丰富的一键应用商店。</span>
+              <span class="feature-item-title">纯净、安全、轻松管理</span>
+              <span class="feature-item-desc">自带安全防护、简单备份、稳定更新，常用软件一键安装。</span>
             </button>
             <button
               type="button"
@@ -251,10 +249,10 @@
               data-feature-btn
               data-clip="desktop"
               data-poster="desktop"
-              data-alt="零广告无打扰的 NidoOS 静谧桌面"
+              data-alt="零广告纯净 NidoOS 桌面"
             >
-              <span class="feature-item-title">开箱即用，专注学习与工作</span>
-              <span class="feature-item-desc">零广告、零追踪、轻快省内存。打开电脑即可直接进入整洁的工作与学习环境，告别繁琐折腾。</span>
+              <span class="feature-item-title">开机即专注学习与办公</span>
+              <span class="feature-item-desc">零广告、零追踪、轻快省内存，打开电脑立刻进入状态。</span>
             </button>
           </div>
 
@@ -267,7 +265,7 @@
                 width="1280"
                 height="800"
                 loading="lazy"
-                alt="支持模板与内置 AI 的 NidoOffice 文档编辑界面"
+                alt="内置模板与 AI 的 NidoOffice 编辑界面"
               />
               <video
                 class="stage-video"
@@ -283,9 +281,9 @@
                 type="button"
                 class="stage-playback-btn"
                 data-playback-toggle
-                data-pause-label="暂停预览"
-                data-play-label="播放预览"
-                aria-label="暂停预览"
+                data-pause-label="暂停"
+                data-play-label="播放"
+                aria-label="暂停"
                 hidden
               >
                 <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
@@ -300,54 +298,54 @@
     <section class="band" id="install">
       <div class="wrap split">
         <div>
-          <h2>通过 U 盘或虚拟机快速上手</h2>
+          <h2>快速开始</h2>
           <ol class="step-list">
             <li>
               <span class="step-idx">01</span>
               <div>
-                <strong>制作启动 U 盘或挂载至虚拟机</strong>
-                <span>使用 Ventoy、BalenaEtcher 或 Rufus（DD 模式）将 ISO 写入 8 GB 及以上 U 盘。QEMU、VirtualBox、VMware 或 UTM 建议分配 6–8 GB 内存、25 GB 硬盘并启用 UEFI。</span>
+                <strong>制作启动 U 盘或虚拟机</strong>
+                <span>用 Etcher、Rufus 或 Ventoy 写入 8 GB+ U 盘，或在开启 UEFI 的虚拟机中启动。</span>
               </div>
             </li>
             <li>
               <span class="step-idx">02</span>
               <div>
-                <strong>启动后选择你的语言</strong>
-                <span>默认以英文启动适配全球设备与虚拟机，安装程序第一步即可选择简体中文等系统语言与键盘布局。</span>
+                <strong>选择你的语言</strong>
+                <span>默认英文启动，安装第一步即可选择简体中文与键盘布局。</span>
               </div>
             </li>
             <li>
               <span class="step-idx">03</span>
               <div>
-                <strong>连接你的 AI 或保持完全离线</strong>
-                <span>自由连接已有 AI 账号、启用本地模型或完全关闭 AI。所有系统更新均可在 NidoHub 或标准 APT 中完成。</span>
+                <strong>连接 AI 或离线使用</strong>
+                <span>接入已有 AI、启用本地模型或完全跳过。更新都在 NidoHub 中完成。</span>
               </div>
             </li>
           </ol>
         </div>
 
         <div>
-          <h2>系统规格</h2>
+          <h2>配置要求</h2>
           <dl class="spec-rows">
             <div class="spec-row">
               <dt>系统基础</dt>
-              <dd>Ubuntu 26.04 LTS (<code>resolute</code>)，标准 Linux 内核</dd>
+              <dd>Ubuntu 26.04 LTS</dd>
             </div>
             <div class="spec-row">
-              <dt>支持架构</dt>
-              <dd><code>amd64</code>（Intel 第 6 代+ / Ryzen 1000+）与 UEFI <code>arm64</code></dd>
+              <dt>支持设备</dt>
+              <dd>PC 与笔记本 (<code>amd64</code>) &middot; Apple Silicon 与 ARM (<code>arm64</code>)</dd>
             </div>
             <div class="spec-row">
               <dt>最低配置</dt>
-              <dd>6 GB 内存、25 GB SSD（学习、办公、云端 AI 或离线使用）</dd>
+              <dd>6 GB 内存 &middot; 25 GB 存储</dd>
             </div>
             <div class="spec-row">
               <dt>本地 AI</dt>
-              <dd>运行本地 Ollama 模型建议 16 GB 及以上内存</dd>
+              <dd>建议 16 GB 及以上内存</dd>
             </div>
             <div class="spec-row">
               <dt>系统更新</dt>
-              <dd>Ubuntu LTS 安全更新 + GPG 签名 <code>apt.nido-holdings.com</code></dd>
+              <dd>NidoHub 与 Ubuntu 标准更新</dd>
             </div>
           </dl>
         </div>
@@ -359,27 +357,27 @@
         <div>
           <h2>版本 0.2.1</h2>
           <ul class="release-bullets">
-            <li>提供 <code>amd64</code> 与 <code>arm64</code> 双架构 ISO、固定下载地址、<code>SHA256SUMS.txt</code> 及 Debian <code>.manifest</code> 软件包清单。</li>
-            <li>全格式办公套件 NidoOffice（<code>DOCX</code>、<code>XLSX</code>、<code>PPTX</code>、<code>PDF</code>、<code>Markdown</code>、<code>HTML</code>），附带模板、资源库与内置 AI。</li>
-            <li>统一本地 AI 网关，跨桌面应用与 MCP 工具连接 Claude、ChatGPT/Codex、Gemini 与离线 Ollama 模型。</li>
-            <li>简洁的 NidoHub 管理中心，集成安全备份还原与一键应用目录。</li>
+            <li><code>amd64</code> 与 <code>arm64</code> 双架构镜像，附带 SHA-256 与软件包清单。</li>
+            <li>NidoOffice 支持 Word、Excel、PowerPoint、PDF、模板与内置 AI。</li>
+            <li>一步连接 Claude、ChatGPT、Gemini 与离线本地 AI。</li>
+            <li>简洁 NidoHub，集成安全、备份与一键应用安装。</li>
           </ul>
           <div class="inline-links">
-            <a href="https://github.com/stevedat/NidoOS/blob/main/CHANGELOG.md">完整更新日志</a>
-            <a href="/en/rss.xml">RSS 订阅</a>
+            <a href="https://github.com/stevedat/NidoOS/blob/main/CHANGELOG.md">更新日志</a>
+            <a href="/en/rss.xml">RSS</a>
             <a href="https://github.com/stevedat/NidoOS/releases">GitHub Releases</a>
           </div>
         </div>
 
         <div>
-          <h2>透明的双层许可协议</h2>
-          <p class="prose">NidoOS 桌面 ISO 面向个人、学校及组织免费提供下载、校验、安装与更新。</p>
-          <p class="prose"><code>iso-builder/</code> 下的系统构建脚本基于 <strong>Apache License 2.0</strong> 开源。第一方预编译应用归 Nido Holdings 所有（在 NidoOS 中免费使用），上游开源软件包均保留原有许可证。</p>
+          <h2>免费且透明</h2>
+          <p class="prose">面向个人、学校和企业免费下载、安装与更新。</p>
+          <p class="prose">系统构建脚本开源（<strong>Apache 2.0</strong>）。Nido 应用在 NidoOS 上免费使用；开源软件包保留各自原许可证。</p>
           <div class="inline-links">
             <a href="https://github.com/stevedat/NidoOS/blob/main/LICENSE">LICENSE</a>
-            <a href="https://github.com/stevedat/NidoOS/blob/main/THIRD_PARTY_PROVENANCE.md">软件包来源</a>
-            <a href="https://github.com/stevedat/NidoOS/blob/main/docs/SECURITY.md">安全说明</a>
-            <a href="https://github.com/stevedat/NidoOS/blob/main/CONTRIBUTING.md">参与贡献</a>
+            <a href="https://github.com/stevedat/NidoOS/blob/main/THIRD_PARTY_PROVENANCE.md">软件来源</a>
+            <a href="https://github.com/stevedat/NidoOS/blob/main/docs/SECURITY.md">安全</a>
+            <a href="https://github.com/stevedat/NidoOS/blob/main/CONTRIBUTING.md">贡献</a>
           </div>
         </div>
       </div>
@@ -414,23 +412,23 @@
         </svg>
             <span>NidoOS</span>
           </a>
-          <p>面向现代学习与工作的静谧无广告桌面操作系统。</p>
+          <p>面向学习与办公的纯净无广告桌面系统。</p>
           <a class="footer-cta" href="#download">下载 NidoOS</a>
         </div>
 
         <div class="footer-col">
           <h3>产品</h3>
-          <a href="#features">核心特性</a>
-          <a href="#install">安装指南</a>
-          <a href="#releases">版本发布</a>
+          <a href="#features">特性</a>
+          <a href="#install">安装</a>
+          <a href="#releases">版本</a>
           <a href="https://apt.nido-holdings.com/">APT 仓库</a>
         </div>
 
         <div class="footer-col">
           <h3>资源</h3>
           <a href="https://github.com/stevedat/NidoOS">GitHub</a>
-          <a href="https://github.com/stevedat/NidoOS/issues">问题反馈</a>
-          <a href="https://github.com/stevedat/NidoOS/discussions">社区讨论</a>
+          <a href="https://github.com/stevedat/NidoOS/issues">反馈</a>
+          <a href="https://github.com/stevedat/NidoOS/discussions">讨论</a>
           <a href="/en/rss.xml">RSS</a>
           <a href="mailto:contact@nido-holdings.com">contact@nido-holdings.com</a>
         </div>
@@ -452,7 +450,7 @@
 
       <div class="footer-legal">
         <span>Nido Holdings &middot; <a href="https://nido-holdings.com">nido-holdings.com</a></span>
-        <span>基于 Ubuntu LTS 软件包构建的独立 Linux 发行版，与 Canonical Ltd. 无关亦未获其背书。Ubuntu 是 Canonical Ltd. 的注册商标。</span>
+        <span>基于 Ubuntu LTS 的独立 Linux 发行版，与 Canonical Ltd. 无关。Ubuntu 为 Canonical Ltd. 注册商标。</span>
       </div>
     </div>
   </footer>
