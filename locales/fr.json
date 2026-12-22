@@ -10,215 +10,164 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — Un bureau calme pour étudier et travailler",
-  "metaDescription": "Un système desktop gratuit et sans publicité : NidoOffice, connexion directe à Claude, ChatGPT, Gemini ou l'IA locale, sécurité et sauvegardes simples dans NidoHub.",
+  "metaTitle": "NidoOS — Bureau calme",
+  "metaDescription": "Un système desktop gratuit et sans publicité, avec NidoOffice et votre IA habituelle.",
   "nav": {
     "homeLabel": "Accueil NidoOS",
-    "features": "Atouts",
     "hardware": "Matériel",
-    "releases": "Versions",
-    "github": "GitHub",
-    "cta": "Obtenir NidoOS",
-    "themeLabel": "Thème clair/sombre",
+    "themeLabel": "Changer de thème",
     "langLabel": "Langue"
   },
   "hero": {
-    "meta": "NidoOS {version} · OS Desktop gratuit",
-    "title": "Un bureau calme pour vraiment travailler",
-    "sub": "Sans publicité, sans encombrement. NidoOffice et l'IA que vous utilisez déjà, prêts dès le premier jour.",
-    "primaryCta": "Choisir votre appareil",
-    "secondaryCta": "Voir les atouts",
-    "archAmd64": "PC & Mac Intel (amd64)",
-    "archArm64": "VM Apple Silicon & ARM (arm64)",
-    "downloadBtn": "Télécharger l'ISO",
-    "verifySummary": "SHA-256 & fichiers de vérification",
-    "copySha": "Copier SHA-256",
-    "copyCmd": "Copier commande",
-    "copied": "Copié",
-    "pkgManifestLabel": "Liste des paquets (.manifest)",
-    "aptLabel": "Dépôt APT",
-    "heroVideoAlt": "Bureau NidoOS avec NidoOffice, NidoAI et NidoHub",
-    "heroCaption": ""
+    "title": "Le calme pour travailler.",
+    "sub": "Bureautique et IA, sans le bruit.",
+    "primaryCta": "Obtenir NidoOS",
+    "secondaryCta": "Aperçu",
+    "heroVideoAlt": "Bureau NidoOS"
   },
-  "features": {
-    "title": "Pensé pour le quotidien",
-    "sub": "",
-    "listLabel": "Fonctionnalités",
+  "touch": {
+    "title": "Touchez pour explorer.",
+    "listLabel": "Aperçu",
     "pauseVideo": "Pause",
     "playVideo": "Lire",
     "items": [
       {
+        "id": "desktop",
+        "poster": "desktop",
+        "label": "Bureau",
+        "desc": "Zéro pub. Zéro pistage. Ouvrez et concentrez-vous.",
+        "alt": "Bureau NidoOS apaisé"
+      },
+      {
         "id": "office",
         "poster": "nidooffice",
-        "title": "Une seule suite pour tous vos fichiers",
-        "desc": "Word, Excel, PowerPoint, PDF, Markdown et documents fiscaux — avec modèles et IA intégrée.",
-        "alt": "NidoOffice avec documents et IA intégrée"
+        "label": "NidoOffice",
+        "desc": "Textes, tableaux, diapos, PDF et IA dans une seule fenêtre.",
+        "alt": "NidoOffice avec IA intégrée"
       },
       {
         "id": "ai",
         "poster": "nidohub-ai",
-        "title": "Gardez l'IA que vous utilisez déjà",
-        "desc": "Connectez Claude, ChatGPT, Gemini ou une IA locale une fois et utilisez-la partout.",
-        "alt": "NidoAI connecté à Claude, ChatGPT, Gemini et IA locale"
+        "label": "NidoAI",
+        "desc": "Claude, ChatGPT, Gemini ou IA locale dans chaque app.",
+        "alt": "NidoAI connecté au cloud et en local"
       },
       {
         "id": "hub",
         "poster": "about",
-        "title": "Propre, sûr et facile à gérer",
-        "desc": "Sécurité intégrée, sauvegardes simples, mises à jour fluides et apps populaires en un clic.",
-        "alt": "NidoHub sécurité, sauvegardes et applications"
-      },
-      {
-        "id": "desktop",
-        "poster": "desktop",
-        "title": "Prêt pour étudier et travailler",
-        "desc": "Zéro publicité, zéro pistage, léger sur votre machine. Ouvrez l'écran et concentrez-vous.",
-        "alt": "Bureau NidoOS sans publicité"
+        "label": "NidoHub",
+        "desc": "Sécurité, sauvegardes, mises à jour et apps réunies.",
+        "alt": "NidoHub contrôle système et apps"
       }
     ]
   },
-  "compatTeaser": {
-    "title": "Fluide sur l'ordinateur que vous avez déjà",
-    "sub": "Dès Intel Core 6e gén. ou AMD Ryzen 1000, à partir de 6 Go de RAM.",
-    "cta": "Voir les 12 profils",
-    "families": [
-      {
-        "title": "MacBook",
-        "desc": "Intel 2015–2020 (direct) · Apple Silicon M1–M4 (VM)."
-      },
-      {
-        "title": "Portables Windows",
-        "desc": "Dell, HP, ThinkPad, ASUS, Acer (Intel & Ryzen)."
-      },
-      {
-        "title": "PC & Mini-PC Intel",
-        "desc": "Core 6e–14e gén., Core Ultra et Mini-PC N100/N200."
-      },
-      {
-        "title": "PC AMD Ryzen",
-        "desc": "Tours AM4/AM5, APU Radeon et stations GPU pour l'IA locale."
-      }
-    ]
-  },
-  "install": {
-    "stepsTitle": "Démarrage rapide",
-    "steps": [
-      {
-        "title": "Créez une clé USB ou une VM",
-        "desc": "Écrivez l'ISO sur une clé 8 Go+ (Etcher, Rufus, Ventoy) ou lancez-la dans une VM avec UEFI."
-      },
-      {
-        "title": "Choisissez votre langue",
-        "desc": "Démarre en anglais par défaut. Sélectionnez le français et votre clavier dès le premier écran."
-      },
-      {
-        "title": "Connectez l'IA ou restez hors ligne",
-        "desc": "Branchez votre IA, utilisez des modèles locaux ou passez. Les mises à jour se font dans NidoHub."
-      }
-    ]
+  "ready": {
+    "title": "Prêt pour votre ordinateur.",
+    "sub": "Mac Intel, portable Windows, PC ou VM ARM — dès 6 Go de RAM.",
+    "cta": "Choisir l'appareil & télécharger"
   },
   "hardwarePage": {
     "metaTitle": "Matériel & téléchargements — NidoOS",
-    "metaDescription": "Consultez 12 profils NidoOS (MacBook, Dell, HP, ThinkPad, PC Intel 6e gén.+ & AMD Ryzen dès 6 Go RAM) et téléchargez l'ISO adaptée.",
+    "metaDescription": "Vérifiez 12 profils Mac, PC et ARM et téléchargez l'ISO NidoOS.",
     "title": "Matériel & téléchargements",
-    "lead": "Sélectionnez votre profil ci-dessous pour vérifier les notes et obtenir la bonne image.",
+    "lead": "Choisissez un appareil ou téléchargez l'ISO directement.",
+    "downloadTitle": "NidoOS {version}",
+    "selectedHintDefault": "Gratuit · Base Ubuntu 26.04 LTS · Choisir ci-dessous.",
+    "selectedHintActive": "{device} — {arch} ({method})",
+    "archAmd64": "PC & Mac Intel (amd64)",
+    "archArm64": "VM Apple Silicon & ARM (arm64)",
+    "downloadBtn": "Télécharger",
+    "verifySummary": "SHA-256 & vérification",
+    "copySha": "Copier SHA-256",
+    "copyCmd": "Copier commande",
+    "copied": "Copié",
+    "pkgManifestLabel": "Liste paquets",
+    "aptLabel": "Dépôt APT",
     "tiers": [
       {
         "name": "Minimum",
-        "cpu": "Intel Core 6e gén.+ · AMD Ryzen 1000+ · ARM64 UEFI",
-        "mem": "6 Go RAM · 25 Go SSD",
-        "note": "Web, NidoOffice et IA cloud."
+        "spec": "6 Go RAM · 25 Go SSD",
+        "note": "Core 6e gén.+, Ryzen 1000+, ARM64 UEFI"
       },
       {
         "name": "Recommandé",
-        "cpu": "Intel Core 8e gén.+ · AMD Ryzen 3000+ · VM Apple Silicon",
-        "mem": "8–16 Go RAM · 40 Go+ NVMe",
-        "note": "Multitâche fluide et gros fichiers."
+        "spec": "8–16 Go RAM · 40 Go NVMe",
+        "note": "Core 8e gén.+, Ryzen 3000+, VM Apple Silicon"
       },
       {
         "name": "IA locale",
-        "cpu": "CPU multicœur + GPU Radeon / NVIDIA en option",
-        "mem": "16 Go+ RAM · 50 Go+ SSD",
-        "note": "Modèles hors ligne Ollama / Qwen."
+        "spec": "16 Go+ RAM · 50 Go SSD",
+        "note": "Ollama / Qwen hors ligne (GPU optionnel)"
       }
     ],
-    "downloadTitle": "ISO NidoOS {version}",
-    "selectedHintDefault": "Cliquez sur un appareil ci-dessous pour présélectionner l'image.",
-    "selectedHintActive": "{device} — {arch} ({method}).",
-    "matrixTitle": "Appareils pris en charge & testés",
-    "searchPlaceholder": "Modèle ou puce (MacBook, HP, Ryzen…)",
-    "emptyState": "Aucun appareil correspondant. Effacez la recherche ou choisissez Tous.",
-    "reportCta": "Partager un test sur GitHub",
+    "matrixTitle": "Appareils pris en charge",
+    "searchPlaceholder": "Rechercher un appareil…",
+    "emptyState": "Aucun appareil correspondant.",
+    "reportCta": "Signaler sur GitHub",
     "filters": {
       "all": "Tous",
       "macbook": "MacBook",
-      "laptop": "Portables Windows",
+      "laptop": "Portables",
       "desktop-intel": "PC Intel",
       "ryzen": "AMD Ryzen"
     },
     "columns": {
-      "device": "Appareil & notes",
-      "platform": "CPU / GPU",
-      "memory": "RAM (min → rec)",
-      "build": "ISO & mode",
+      "device": "Appareil",
+      "platform": "Puce",
+      "memory": "RAM",
+      "build": "ISO",
       "status": "Statut",
-      "action": "Choix"
+      "action": ""
     },
     "statuses": {
       "tested": "Testé",
-      "supported": "Compatible",
-      "caution": "À noter"
+      "supported": "Prêt",
+      "caution": "Note"
     },
     "methods": {
       "bare-metal": "USB / Dual-boot",
-      "vm": "VM uniquement"
+      "vm": "VM"
     },
-    "useArchBtn": "Choisir {arch}",
-    "usingArchBtn": "Sélectionné",
-    "preflightTitle": "Préparation",
-    "preflightItems": [
+    "useArchBtn": "{arch}",
+    "usingArchBtn": "Choisi",
+    "stepsTitle": "Trois étapes",
+    "steps": [
       {
-        "title": "Sauvegarde & clé USB",
-        "desc": "Préparez une clé USB 8 Go+ (Etcher, Rufus, Ventoy) et sauvegardez vos fichiers avant de partitionner."
+        "title": "Clé USB ou VM",
+        "desc": "Clé 8 Go+ (Etcher, Rufus, Ventoy) ou VM UEFI."
       },
       {
-        "title": "BIOS / UEFI sous Windows",
-        "desc": "Désactivez BitLocker et le démarrage rapide ; réglez le stockage BIOS sur AHCI (pas RAID/RST)."
+        "title": "Choisir la langue",
+        "desc": "Français et clavier dès le premier écran."
       },
       {
-        "title": "MacBook & GPU dédiés",
-        "desc": "Désactivez Secure Boot sur Mac T2 ; utilisez une VM sur Apple Silicon ; activez NVIDIA dans NidoHub."
+        "title": "Commencer",
+        "desc": "Branchez votre IA ou restez hors ligne. Mises à jour dans NidoHub."
+      }
+    ],
+    "notesSummary": "Notes BIOS, Windows & Mac T2",
+    "notes": [
+      {
+        "title": "Windows",
+        "desc": "Désactivez BitLocker et le démarrage rapide ; mode AHCI dans le BIOS."
+      },
+      {
+        "title": "MacBook",
+        "desc": "Désactivez Secure Boot sur T2 ; utilisez une VM sur M1–M4."
+      },
+      {
+        "title": "NVIDIA",
+        "desc": "Activez le pilote dans NidoHub après le démarrage."
       }
     ]
   },
-  "releases": {
-    "title": "Version 0.2.1",
-    "bullets": [
-      "Installateurs <code>amd64</code> &amp; <code>arm64</code> avec SHA-256 et listes de paquets.",
-      "NidoOffice pour Word, Excel, PowerPoint, PDF, Markdown et modèles.",
-      "Connexion en une étape à Claude, ChatGPT, Gemini et l'IA hors ligne.",
-      "NidoHub épuré pour la sécurité, les sauvegardes et les apps en un clic."
-    ],
-    "changelog": "Journal",
-    "rss": "RSS",
-    "ghReleases": "GitHub Releases",
-    "licenseTitle": "Gratuit & transparent",
-    "licenseP1": "Gratuit à télécharger, installer et mettre à jour pour un usage personnel, scolaire ou professionnel.",
-    "licenseP2": "Les scripts de construction sont open source (<strong>Apache 2.0</strong>). Les apps Nido sont gratuites sur NidoOS ; les paquets open source gardent leur licence d'origine.",
-    "licenseLink": "LICENSE",
-    "provenanceLink": "Provenance",
-    "securityLink": "Sécurité",
-    "contributingLink": "Contribuer"
-  },
   "footer": {
-    "tagline": "Un bureau calme et sans publicité pour étudier et travailler.",
-    "downloadCta": "Matériel & téléchargements",
-    "colProduct": "Produit",
-    "colResources": "Ressources",
-    "colLanguages": "Langues",
-    "issues": "Issues",
-    "discussions": "Discussions",
-    "apt": "Dépôt APT",
-    "legal": "Distribution Linux indépendante basée sur Ubuntu LTS ; non affiliée à Canonical Ltd. Ubuntu est une marque déposée de Canonical Ltd."
+    "hardware": "Matériel",
+    "changelog": "Journal",
+    "apt": "APT",
+    "license": "Apache 2.0",
+    "security": "Sécurité",
+    "rss": "RSS",
+    "legal": "Distribution Linux indépendante basée sur Ubuntu LTS ; non affiliée à Canonical Ltd."
   }
 }

@@ -10,215 +10,164 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — 공부와 업무에 집중하는 깔끔한 데스크톱 OS",
-  "metaDescription": "광고 없는 무료 데스크톱 OS. NidoOffice, 쓰던 AI(Claude·ChatGPT·Gemini·로컬 AI) 간편 연결, 보안과 백업까지 바로 사용하세요.",
+  "metaTitle": "NidoOS — 고요한 데스크톱 OS",
+  "metaDescription": "광고 없는 무료 데스크톱 OS. NidoOffice와 쓰던 AI를 방해 없이.",
   "nav": {
     "homeLabel": "NidoOS 홈",
-    "features": "기능",
     "hardware": "지원 기기",
-    "releases": "릴리스",
-    "github": "GitHub",
-    "cta": "NidoOS 받기",
-    "themeLabel": "라이트/다크 전환",
+    "themeLabel": "테마 전환",
     "langLabel": "언어"
   },
   "hero": {
-    "meta": "NidoOS {version} · 무료 데스크톱 OS",
-    "title": "공부와 업무에 집중하는 데스크톱",
-    "sub": "광고도 번잡함도 없이. NidoOffice와 쓰던 AI를 켜자마자 바로 쓰세요.",
-    "primaryCta": "내 기기 확인하기",
-    "secondaryCta": "기능 보기",
-    "archAmd64": "PC & Intel Mac (amd64)",
-    "archArm64": "Apple Silicon VM & ARM (arm64)",
-    "downloadBtn": "ISO 다운로드",
-    "verifySummary": "SHA-256 및 검증 파일",
-    "copySha": "SHA-256 복사",
-    "copyCmd": "명령 복사",
-    "copied": "복사됨",
-    "pkgManifestLabel": "패키지 목록 (.manifest)",
-    "aptLabel": "APT 저장소",
-    "heroVideoAlt": "NidoOffice, NidoAI, NidoHub이 실행된 NidoOS",
-    "heroCaption": ""
+    "title": "고요하게, 일에 집중.",
+    "sub": "오피스와 AI, 불필요한 소음 없이.",
+    "primaryCta": "NidoOS 받기",
+    "secondaryCta": "둘러보기",
+    "heroVideoAlt": "NidoOS 데스크톱 화면"
   },
-  "features": {
-    "title": "매일의 작업을 가볍게",
-    "sub": "",
-    "listLabel": "핵심 기능",
+  "touch": {
+    "title": "눌러서 살펴보기.",
+    "listLabel": "화면 미리보기",
     "pauseVideo": "일시정지",
     "playVideo": "재생",
     "items": [
       {
+        "id": "desktop",
+        "poster": "desktop",
+        "label": "데스크톱",
+        "desc": "광고 없음. 추적 없음. 열면 바로 집중.",
+        "alt": "깔끔한 NidoOS 데스크톱"
+      },
+      {
         "id": "office",
         "poster": "nidooffice",
-        "title": "모든 문서를 NidoOffice 하나로",
-        "desc": "Word, Excel, PowerPoint, PDF, Markdown, 세무 서식까지 — 템플릿과 AI 기본 포함.",
-        "alt": "NidoOffice 문서 및 스프레드시트 화면"
+        "label": "NidoOffice",
+        "desc": "문서, 시트, 슬라이드, PDF와 AI를 한 창에서.",
+        "alt": "NidoOffice 문서 편집 화면"
       },
       {
         "id": "ai",
         "poster": "nidohub-ai",
-        "title": "쓰던 AI를 그대로 연결",
-        "desc": "Claude, ChatGPT, Gemini 또는 로컬 AI를 한 번 연결해 모든 앱에서 사용하세요.",
-        "alt": "Claude, ChatGPT, Gemini, 로컬 AI가 연결된 NidoAI"
+        "label": "NidoAI",
+        "desc": "Claude, ChatGPT, Gemini, 로컬 AI를 모든 앱에서.",
+        "alt": "클라우드 및 로컬 AI가 연결된 NidoAI"
       },
       {
         "id": "hub",
         "poster": "about",
-        "title": "깔끔한 보안, 백업 및 앱 관리",
-        "desc": "기본 보안, 간편 백업, 안정적인 업데이트, 인기 앱 원클릭 설치를 한곳에서.",
-        "alt": "보안, 백업, 앱 카탈로그를 관리하는 NidoHub"
-      },
-      {
-        "id": "desktop",
-        "poster": "desktop",
-        "title": "켜는 순간 학습과 업무 시작",
-        "desc": "광고 없음, 추적 없음, 가벼운 속도. 노트북을 열면 바로 집중할 수 있습니다.",
-        "alt": "광고 없는 깔끔한 NidoOS 데스크톱"
+        "label": "NidoHub",
+        "desc": "보안, 백업, 업데이트와 앱 설치를 한곳에서.",
+        "alt": "NidoHub 시스템 관리 화면"
       }
     ]
   },
-  "compatTeaser": {
-    "title": "지금 쓰는 컴퓨터에서 가볍게",
-    "sub": "Intel Core 6세대 또는 AMD Ryzen 1000, 최소 6 GB RAM부터 지원합니다.",
-    "cta": "12가지 지원 구성 보기",
-    "families": [
-      {
-        "title": "MacBook",
-        "desc": "Intel 2015–2020(직접 설치) · Apple Silicon M1–M4(VM)."
-      },
-      {
-        "title": "Windows 노트북",
-        "desc": "Dell, HP, ThinkPad, ASUS, Acer (Intel & Ryzen)."
-      },
-      {
-        "title": "Intel PC · 미니 PC",
-        "desc": "Core 6–14세대, Core Ultra 및 N100/N200 미니 PC."
-      },
-      {
-        "title": "AMD Ryzen PC",
-        "desc": "AM4/AM5 데스크톱, Radeon APU, 외장 GPU 로컬 AI 구성."
-      }
-    ]
-  },
-  "install": {
-    "stepsTitle": "빠른 시작",
-    "steps": [
-      {
-        "title": "USB 또는 VM 준비",
-        "desc": "8 GB 이상 USB(Etcher, Rufus, Ventoy)에 기록하거나 UEFI VM으로 실행하세요."
-      },
-      {
-        "title": "언어 선택",
-        "desc": "기본 영어로 부팅되며, 설치 첫 화면에서 한국어와 키보드를 선택할 수 있습니다."
-      },
-      {
-        "title": "AI 연결 또는 오프라인 사용",
-        "desc": "쓰던 AI나 로컬 모델을 연결하거나 건너뛸 수 있습니다. 업데이트는 NidoHub에서."
-      }
-    ]
+  "ready": {
+    "title": "지금 쓰는 컴퓨터에서.",
+    "sub": "Intel Mac, Windows 노트북, PC, ARM VM — 6 GB RAM부터.",
+    "cta": "기기 선택 및 다운로드"
   },
   "hardwarePage": {
     "metaTitle": "지원 기기 및 다운로드 — NidoOS",
-    "metaDescription": "MacBook, Dell·HP·ThinkPad, Intel 6세대+ 및 AMD Ryzen PC(6 GB RAM+) 12가지 구성과 amd64/arm64 ISO를 확인하세요.",
+    "metaDescription": "Mac, 노트북, PC, ARM 12개 구성을 확인하고 NidoOS ISO를 받으세요.",
     "title": "지원 기기 및 다운로드",
-    "lead": "아래에서 기기 구성을 선택해 안내 사항을 확인하고 알맞은 빌드를 받으세요.",
+    "lead": "기기를 고르거나 바로 ISO를 내려받으세요.",
+    "downloadTitle": "NidoOS {version}",
+    "selectedHintDefault": "무료 · Ubuntu 26.04 LTS 기반 · 아래에서 기기 선택.",
+    "selectedHintActive": "{device} — {arch} ({method})",
+    "archAmd64": "PC & Intel Mac (amd64)",
+    "archArm64": "Apple Silicon VM & ARM (arm64)",
+    "downloadBtn": "ISO 받기",
+    "verifySummary": "SHA-256 및 검증",
+    "copySha": "SHA-256 복사",
+    "copyCmd": "명령 복사",
+    "copied": "복사됨",
+    "pkgManifestLabel": "패키지 목록",
+    "aptLabel": "APT",
     "tiers": [
       {
         "name": "최소",
-        "cpu": "Intel Core 6세대+ · AMD Ryzen 1000+ · ARM64 UEFI",
-        "mem": "6 GB RAM · 25 GB SSD",
-        "note": "웹, NidoOffice, 클라우드 AI."
+        "spec": "6 GB RAM · 25 GB SSD",
+        "note": "Core 6세대+ · Ryzen 1000+ · ARM64"
       },
       {
         "name": "권장",
-        "cpu": "Intel Core 8세대+ · AMD Ryzen 3000+ · Apple Silicon VM",
-        "mem": "8–16 GB RAM · 40 GB+ NVMe",
-        "note": "멀티태스킹과 대용량 문서 작업."
+        "spec": "8–16 GB RAM · 40 GB NVMe",
+        "note": "Core 8세대+ · Ryzen 3000+ · Apple Silicon VM"
       },
       {
         "name": "로컬 AI",
-        "cpu": "멀티코어 CPU + Radeon / NVIDIA 외장 GPU(선택)",
-        "mem": "16 GB+ RAM · 50 GB+ SSD",
-        "note": "오프라인 Ollama / Qwen 모델 실행."
+        "spec": "16 GB+ RAM · 50 GB SSD",
+        "note": "오프라인 Ollama / Qwen (GPU 선택)"
       }
     ],
-    "downloadTitle": "NidoOS {version} ISO",
-    "selectedHintDefault": "아래 표에서 기기를 고르면 알맞은 빌드가 자동 선택됩니다.",
-    "selectedHintActive": "{device} — {arch} ({method}).",
-    "matrixTitle": "지원 및 테스트된 구성",
-    "searchPlaceholder": "모델·칩 검색 (MacBook, HP, Ryzen…)",
-    "emptyState": "일치하는 구성이 없습니다. 검색어를 지우거나 전체를 선택하세요.",
-    "reportCta": "GitHub에 테스트 결과 공유",
+    "matrixTitle": "지원 구성",
+    "searchPlaceholder": "모델 또는 칩 검색…",
+    "emptyState": "일치하는 기기가 없습니다.",
+    "reportCta": "GitHub에 보고",
     "filters": {
       "all": "전체",
       "macbook": "MacBook",
-      "laptop": "Windows 노트북",
+      "laptop": "노트북",
       "desktop-intel": "Intel PC",
       "ryzen": "AMD Ryzen"
     },
     "columns": {
-      "device": "기기 및 참고",
-      "platform": "CPU / GPU",
-      "memory": "RAM (최소 → 권장)",
-      "build": "ISO · 방식",
+      "device": "기기",
+      "platform": "칩",
+      "memory": "RAM",
+      "build": "ISO",
       "status": "상태",
-      "action": "선택"
+      "action": ""
     },
     "statuses": {
-      "tested": "테스트됨",
-      "supported": "표준 지원",
-      "caution": "참고 필요"
+      "tested": "검증됨",
+      "supported": "지원",
+      "caution": "참고"
     },
     "methods": {
-      "bare-metal": "USB / 듀얼 부팅",
+      "bare-metal": "USB / 듀얼",
       "vm": "VM 전용"
     },
-    "useArchBtn": "{arch} 선택",
+    "useArchBtn": "{arch}",
     "usingArchBtn": "선택됨",
-    "preflightTitle": "설치 전 준비",
-    "preflightItems": [
+    "stepsTitle": "세 단계",
+    "steps": [
       {
-        "title": "백업 및 부팅 USB",
-        "desc": "8 GB 이상 USB(Etcher, Rufus, Ventoy)를 준비하고 파티션 분할 전 주요 파일을 백업하세요."
+        "title": "USB 또는 VM",
+        "desc": "8 GB+ USB(Etcher, Rufus, Ventoy) 또는 UEFI VM."
       },
       {
-        "title": "Windows BIOS / UEFI",
-        "desc": "Windows에서 BitLocker와 빠른 시작을 끄고 BIOS 디스크 모드를 AHCI(RAID/RST 제외)로 두세요."
+        "title": "언어 선택",
+        "desc": "첫 화면에서 한국어와 키보드 선택."
       },
       {
-        "title": "MacBook 및 외장 GPU",
-        "desc": "T2 Mac은 보안 부팅 해제, Apple Silicon은 VM 실행, NVIDIA GPU는 설치 후 NidoHub에서 드라이버를 켭니다."
+        "title": "바로 시작",
+        "desc": "AI 연결 또는 오프라인 사용. 업데이트는 NidoHub에서."
+      }
+    ],
+    "notesSummary": "BIOS, Windows 및 Mac T2 참고",
+    "notes": [
+      {
+        "title": "Windows",
+        "desc": "BitLocker·빠른 시작 끄기, BIOS 디스크 AHCI 설정."
+      },
+      {
+        "title": "MacBook",
+        "desc": "T2 Mac 보안 부팅 해제, M1–M4는 VM 실행."
+      },
+      {
+        "title": "NVIDIA",
+        "desc": "설치 후 NidoHub에서 드라이버 활성화."
       }
     ]
   },
-  "releases": {
-    "title": "릴리스 0.2.1",
-    "bullets": [
-      "<code>amd64</code>·<code>arm64</code> 설치 이미지, SHA-256 및 패키지 목록.",
-      "Word, Excel, PowerPoint, PDF, 템플릿 및 AI를 품은 NidoOffice.",
-      "Claude, ChatGPT, Gemini 및 로컬 AI 간편 연결.",
-      "보안, 백업, 원클릭 앱 설치를 지원하는 NidoHub."
-    ],
-    "changelog": "변경 내역",
-    "rss": "RSS",
-    "ghReleases": "GitHub Releases",
-    "licenseTitle": "무료 & 투명한 라이선스",
-    "licenseP1": "개인, 학교, 기업 모두 무료로 다운로드, 설치 및 업데이트할 수 있습니다.",
-    "licenseP2": "시스템 빌드 스크립트는 오픈소스(<strong>Apache 2.0</strong>)입니다. Nido 앱은 NidoOS에서 무료이며 오픈소스 패키지는 원래 라이선스를 따릅니다.",
-    "licenseLink": "LICENSE",
-    "provenanceLink": "출처",
-    "securityLink": "보안",
-    "contributingLink": "기여"
-  },
   "footer": {
-    "tagline": "학습과 업무를 위한 광고 없는 깔끔한 데스크톱 OS.",
-    "downloadCta": "지원 기기 · 다운로드",
-    "colProduct": "제품",
-    "colResources": "리소스",
-    "colLanguages": "언어",
-    "issues": "이슈",
-    "discussions": "토론",
-    "apt": "APT 저장소",
-    "legal": "Ubuntu LTS 기반 독립 Linux 배포판이며 Canonical Ltd.와 무관합니다. Ubuntu는 Canonical Ltd.의 등록 상표입니다."
+    "hardware": "지원 기기",
+    "changelog": "변경 내역",
+    "apt": "APT",
+    "license": "Apache 2.0",
+    "security": "보안",
+    "rss": "RSS",
+    "legal": "Ubuntu LTS 기반 독립 Linux 배포판(Canonical Ltd.와 무관)."
   }
 }

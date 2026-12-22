@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#F3F5F2" />
+  <meta name="theme-color" content="#F6F7F5" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <title>NidoOS — Un bureau calme pour étudier et travailler</title>
-  <meta name="description" content="Un système desktop gratuit et sans publicité : NidoOffice, connexion directe à Claude, ChatGPT, Gemini ou l&#x27;IA locale, sécurité et sauvegardes simples dans NidoHub." />
+  <title>NidoOS — Bureau calme</title>
+  <meta name="description" content="Un système desktop gratuit et sans publicité, avec NidoOffice et votre IA habituelle." />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/fr" />
   <link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/" />
   <link rel="alternate" hreflang="vi" href="https://nidoos.nido-holdings.com/vi" />
@@ -23,8 +23,8 @@
   <meta property="og:site_name" content="NidoOS" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nidoos.nido-holdings.com/fr" />
-  <meta property="og:title" content="NidoOS — Un bureau calme pour étudier et travailler" />
-  <meta property="og:description" content="Un système desktop gratuit et sans publicité : NidoOffice, connexion directe à Claude, ChatGPT, Gemini ou l&#x27;IA locale, sécurité et sauvegardes simples dans NidoHub." />
+  <meta property="og:title" content="NidoOS — Bureau calme" />
+  <meta property="og:description" content="Un système desktop gratuit et sans publicité, avec NidoOffice et votre IA habituelle." />
   <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -76,33 +76,26 @@
         <span>NidoOS</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#features">Atouts</a>
-        <a href="/fr/hardware">Matériel</a>
-        <a href="#releases">Versions</a>
-      </nav>
-
       <div class="nav-controls">
-        <a class="icon-btn" href="https://github.com/stevedat/NidoOS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <a href="/fr/hardware" class="nav-link">Matériel</a>
+
+        <a class="icon-btn" href="https://github.com/stevedat/Nido_OS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
           </svg>
         </a>
 
-        <button type="button" class="icon-btn" data-theme-toggle aria-label="Thème clair/sombre" title="Thème clair/sombre">
-          <svg data-icon-moon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Changer de thème" title="Changer de thème">
+          <svg data-icon-moon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
-          <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
             <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
         </button>
 
         <details class="lang-menu" data-lang-menu>
           <summary aria-label="Langue">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
             <span>FR</span>
           </summary>
           <ul class="lang-list" role="menu">
@@ -116,38 +109,32 @@
               <li><a href="/es" lang="es"><span>Español</span><span class="lang-code">ES</span></a></li>
           </ul>
         </details>
-
-        <a class="nav-cta" href="/fr/hardware">Obtenir NidoOS</a>
       </div>
     </div>
   </header>
 
   <main>
     <section class="hero" id="overview">
-      <div class="wrap">
+      <div class="wrap hero-wrap">
         <div class="hero-copy">
-          <p class="hero-meta">NidoOS <strong data-release-version>0.2.1</strong> · OS Desktop gratuit</p>
-          <h1>Un bureau calme pour vraiment travailler</h1>
-          <p class="hero-sub">Sans publicité, sans encombrement. NidoOffice et l&#x27;IA que vous utilisez déjà, prêts dès le premier jour.</p>
-
-          <div class="hero-actions">
-            <a class="btn-primary" href="/fr/hardware">Choisir votre appareil</a>
-            <a class="btn-secondary" href="#features">Voir les atouts</a>
-          </div>
+          <h1>Le calme pour travailler.</h1>
+          <p class="hero-sub">Bureautique et IA, sans le bruit.</p>
         </div>
 
-        <figure class="hero-stage">
-          <div class="media-stage" data-media-stage="hero" data-clip="hero">
+        <div class="stage-wrap">
+          <div class="media-stage" data-media-stage="feature" data-clip="desktop">
             <img
               class="stage-poster"
+              data-feature-poster
               src="/assets/screenshots/en/desktop.webp"
               width="1280"
               height="800"
               fetchpriority="high"
-              alt="Bureau NidoOS avec NidoOffice, NidoAI et NidoHub"
+              alt="Bureau NidoOS apaisé"
             />
             <video
               class="stage-video"
+              data-feature-video
               muted
               loop
               playsinline
@@ -164,244 +151,92 @@
               aria-label="Pause"
               hidden
             >
-              <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
-              <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
+              <svg data-icon-pause width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+              <svg data-icon-play width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
             </button>
           </div>
-        </figure>
-      </div>
-    </section>
 
-    <section class="band" id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Pensé pour le quotidien</h2>
-        </div>
-
-        <div class="feature-showcase">
-          <div class="feature-list" role="tablist" aria-label="Fonctionnalités">
+          <div class="touch-dock-wrap" id="touch">
+            <div class="capsule-dock" role="tablist" aria-label="Aperçu">
             <button
               type="button"
-              class="feature-item"
+              class="capsule-tab"
               role="tab"
               aria-selected="true"
-              data-feature-btn
-              data-clip="office"
-              data-poster="nidooffice"
-              data-alt="NidoOffice avec documents et IA intégrée"
-            >
-              <span class="feature-item-title">Une seule suite pour tous vos fichiers</span>
-              <span class="feature-item-desc">Word, Excel, PowerPoint, PDF, Markdown et documents fiscaux — avec modèles et IA intégrée.</span>
-            </button>
-            <button
-              type="button"
-              class="feature-item"
-              role="tab"
-              aria-selected="false"
-              data-feature-btn
-              data-clip="ai"
-              data-poster="nidohub-ai"
-              data-alt="NidoAI connecté à Claude, ChatGPT, Gemini et IA locale"
-            >
-              <span class="feature-item-title">Gardez l&#x27;IA que vous utilisez déjà</span>
-              <span class="feature-item-desc">Connectez Claude, ChatGPT, Gemini ou une IA locale une fois et utilisez-la partout.</span>
-            </button>
-            <button
-              type="button"
-              class="feature-item"
-              role="tab"
-              aria-selected="false"
-              data-feature-btn
-              data-clip="hub"
-              data-poster="about"
-              data-alt="NidoHub sécurité, sauvegardes et applications"
-            >
-              <span class="feature-item-title">Propre, sûr et facile à gérer</span>
-              <span class="feature-item-desc">Sécurité intégrée, sauvegardes simples, mises à jour fluides et apps populaires en un clic.</span>
-            </button>
-            <button
-              type="button"
-              class="feature-item"
-              role="tab"
-              aria-selected="false"
+              tabindex="0"
               data-feature-btn
               data-clip="desktop"
               data-poster="desktop"
-              data-alt="Bureau NidoOS sans publicité"
-            >
-              <span class="feature-item-title">Prêt pour étudier et travailler</span>
-              <span class="feature-item-desc">Zéro publicité, zéro pistage, léger sur votre machine. Ouvrez l&#x27;écran et concentrez-vous.</span>
-            </button>
-          </div>
-
-          <div class="feature-stage-col">
-            <div class="media-stage feature-stage" data-media-stage="feature" data-clip="office">
-              <img
-                class="stage-poster"
-                data-feature-poster
-                src="/assets/screenshots/en/nidooffice.webp"
-                width="1280"
-                height="800"
-                loading="lazy"
-                alt="NidoOffice avec documents et IA intégrée"
-              />
-              <video
-                class="stage-video"
-                data-feature-video
-                muted
-                loop
-                playsinline
-                preload="none"
-                poster="/assets/screenshots/en/nidooffice.webp"
-                aria-hidden="true"
-              ></video>
-              <button
-                type="button"
-                class="stage-playback-btn"
-                data-playback-toggle
-                data-pause-label="Pause"
-                data-play-label="Lire"
-                aria-label="Pause"
-                hidden
-              >
-                <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
-                <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
-              </button>
+              data-desc="Zéro pub. Zéro pistage. Ouvrez et concentrez-vous."
+              data-alt="Bureau NidoOS apaisé"
+            >Bureau</button>
+            <button
+              type="button"
+              class="capsule-tab"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-feature-btn
+              data-clip="office"
+              data-poster="nidooffice"
+              data-desc="Textes, tableaux, diapos, PDF et IA dans une seule fenêtre."
+              data-alt="NidoOffice avec IA intégrée"
+            >NidoOffice</button>
+            <button
+              type="button"
+              class="capsule-tab"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-feature-btn
+              data-clip="ai"
+              data-poster="nidohub-ai"
+              data-desc="Claude, ChatGPT, Gemini ou IA locale dans chaque app."
+              data-alt="NidoAI connecté au cloud et en local"
+            >NidoAI</button>
+            <button
+              type="button"
+              class="capsule-tab"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-feature-btn
+              data-clip="hub"
+              data-poster="about"
+              data-desc="Sécurité, sauvegardes, mises à jour et apps réunies."
+              data-alt="NidoHub contrôle système et apps"
+            >NidoHub</button>
             </div>
+            <p class="touch-caption" data-feature-caption aria-live="polite">Zéro pub. Zéro pistage. Ouvrez et concentrez-vous.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band" id="compatibility">
-      <div class="wrap split compat-teaser">
-        <div class="compat-teaser-lead">
-          <h2>Fluide sur l&#x27;ordinateur que vous avez déjà</h2>
-          <p class="prose">Dès Intel Core 6e gén. ou AMD Ryzen 1000, à partir de 6 Go de RAM.</p>
-          <a class="btn-primary compat-cta" href="/fr/hardware">Voir les 12 profils</a>
-        </div>
-
-        <div class="compat-rows">
-            <div class="compat-row">
-              <h3>MacBook</h3>
-              <p>Intel 2015–2020 (direct) · Apple Silicon M1–M4 (VM).</p>
-            </div>
-            <div class="compat-row">
-              <h3>Portables Windows</h3>
-              <p>Dell, HP, ThinkPad, ASUS, Acer (Intel &amp; Ryzen).</p>
-            </div>
-            <div class="compat-row">
-              <h3>PC &amp; Mini-PC Intel</h3>
-              <p>Core 6e–14e gén., Core Ultra et Mini-PC N100/N200.</p>
-            </div>
-            <div class="compat-row">
-              <h3>PC AMD Ryzen</h3>
-              <p>Tours AM4/AM5, APU Radeon et stations GPU pour l&#x27;IA locale.</p>
-            </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="releases">
-      <div class="wrap split">
-        <div>
-          <h2>Version 0.2.1</h2>
-          <ul class="release-bullets">
-            <li>Installateurs <code>amd64</code> &amp; <code>arm64</code> avec SHA-256 et listes de paquets.</li>
-            <li>NidoOffice pour Word, Excel, PowerPoint, PDF, Markdown et modèles.</li>
-            <li>Connexion en une étape à Claude, ChatGPT, Gemini et l'IA hors ligne.</li>
-            <li>NidoHub épuré pour la sécurité, les sauvegardes et les apps en un clic.</li>
-          </ul>
-          <div class="inline-links">
-            <a href="https://github.com/stevedat/NidoOS/blob/main/CHANGELOG.md">Journal</a>
-            <a href="/en/rss.xml">RSS</a>
-            <a href="https://github.com/stevedat/NidoOS/releases">GitHub Releases</a>
-          </div>
-        </div>
-
-        <div>
-          <h2>Gratuit &amp; transparent</h2>
-          <p class="prose">Gratuit à télécharger, installer et mettre à jour pour un usage personnel, scolaire ou professionnel.</p>
-          <p class="prose">Les scripts de construction sont open source (<strong>Apache 2.0</strong>). Les apps Nido sont gratuites sur NidoOS ; les paquets open source gardent leur licence d'origine.</p>
-          <div class="inline-links">
-            <a href="https://github.com/stevedat/NidoOS/blob/main/LICENSE">LICENSE</a>
-            <a href="https://github.com/stevedat/NidoOS/blob/main/THIRD_PARTY_PROVENANCE.md">Provenance</a>
-            <a href="https://github.com/stevedat/NidoOS/blob/main/docs/SECURITY.md">Sécurité</a>
-            <a href="https://github.com/stevedat/NidoOS/blob/main/CONTRIBUTING.md">Contribuer</a>
-          </div>
-        </div>
+    <section class="ready-section" id="ready">
+      <div class="wrap ready-inner">
+        <h2 class="quiet-heading">Prêt pour votre ordinateur.</h2>
+        <p class="ready-sub">Mac Intel, portable Windows, PC ou VM ARM — dès 6 Go de RAM.</p>
+        <a class="btn-primary" href="/fr/hardware">Obtenir NidoOS</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand footer-brand-link" href="/fr">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
-          <defs>
-            <linearGradient id="nidoBgFRFooter" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1E293B" />
-              <stop offset="100%" stop-color="#0B1120" />
-            </linearGradient>
-            <linearGradient id="nidoAmberFRFooter" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FBBF24" />
-              <stop offset="100%" stop-color="#EA580C" />
-            </linearGradient>
-            <linearGradient id="nidoEmeraldFRFooter" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#059669" />
-              <stop offset="100%" stop-color="#34D399" />
-            </linearGradient>
-          </defs>
-          <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#nidoBgFRFooter)" stroke="#334155" stroke-width="4" />
-          <rect x="64" y="64" width="28" height="128" rx="14" fill="url(#nidoEmeraldFRFooter)" />
-          <rect x="164" y="64" width="28" height="128" rx="14" fill="#E2E8F0" />
-          <path d="M78 78 L178 178" stroke="url(#nidoAmberFRFooter)" stroke-width="30" stroke-linecap="round" />
-          <circle cx="178" cy="78" r="11" fill="#FBBF24" />
-        </svg>
-            <span>NidoOS</span>
-          </a>
-          <p>Un bureau calme et sans publicité pour étudier et travailler.</p>
-          <a class="footer-cta" href="/fr/hardware">Matériel &amp; téléchargements</a>
-        </div>
-
-        <div class="footer-col">
-          <h3>Produit</h3>
-          <a href="#features">Atouts</a>
+      <div class="footer-row">
+        <span class="footer-version">NidoOS <span data-release-version>0.2.1</span></span>
+        <nav class="footer-links" aria-label="Footer">
           <a href="/fr/hardware">Matériel</a>
-          <a href="#releases">Versions</a>
-          <a href="https://apt.nido-holdings.com/">Dépôt APT</a>
-        </div>
-
-        <div class="footer-col">
-          <h3>Ressources</h3>
-          <a href="https://github.com/stevedat/NidoOS">GitHub</a>
-          <a href="https://github.com/stevedat/NidoOS/issues">Issues</a>
-          <a href="https://github.com/stevedat/NidoOS/discussions">Discussions</a>
+          <a href="https://github.com/stevedat/Nido_OS" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/stevedat/Nido_OS/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Journal</a>
+          <a href="https://apt.nido-holdings.com/" target="_blank" rel="noopener noreferrer">APT</a>
+          <a href="https://github.com/stevedat/Nido_OS/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a>
+          <a href="https://github.com/stevedat/Nido_OS/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Sécurité</a>
           <a href="/en/rss.xml">RSS</a>
-          <a href="mailto:contact@nido-holdings.com">contact@nido-holdings.com</a>
-        </div>
-
-        <div class="footer-col footer-langs">
-          <h3>Langues</h3>
-          <div class="footer-lang-grid">
-          <a href="/" lang="en">English</a>
-          <a href="/vi" lang="vi">Tiếng Việt</a>
-          <a href="/ja" lang="ja">日本語</a>
-          <a href="/ko" lang="ko">한국어</a>
-          <a href="/zh" lang="zh">简体中文</a>
-          <a href="/de" lang="de">Deutsch</a>
-          <a href="/fr" lang="fr" aria-current="page" class="active">Français</a>
-          <a href="/es" lang="es">Español</a>
-          </div>
-        </div>
+        </nav>
       </div>
-
-      <div class="footer-legal">
-        <span>Nido Holdings &middot; <a href="https://nido-holdings.com">nido-holdings.com</a></span>
-        <span>Distribution Linux indépendante basée sur Ubuntu LTS ; non affiliée à Canonical Ltd. Ubuntu est une marque déposée de Canonical Ltd.</span>
-      </div>
+      <p class="footer-legal">Nido Holdings &mdash; Distribution Linux indépendante basée sur Ubuntu LTS ; non affiliée à Canonical Ltd.</p>
     </div>
   </footer>
 

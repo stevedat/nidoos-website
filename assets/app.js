@@ -90,8 +90,7 @@
   }
 
   function initArchSwitch() {
-    const buttons = document.querySelectorAll(".arch-btn[data-arch]");
-    buttons.forEach((btn) => {
+    document.querySelectorAll(".arch-btn[data-arch]").forEach((btn) => {
       btn.addEventListener("click", () => {
         setActiveArch(btn.getAttribute("data-arch") || "amd64");
         const hintEl = document.querySelector("[data-selected-hint]");
@@ -133,9 +132,7 @@
         row.hidden = !show;
         if (show) visibleCount += 1;
       });
-      if (emptyEl) {
-        emptyEl.hidden = visibleCount > 0;
-      }
+      if (emptyEl) emptyEl.hidden = visibleCount > 0;
     }
 
     function setCategory(cat) {
@@ -146,54 +143,57 @@
       applyFilters();
     }
 
-    filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setCategory(btn.getAttribute("data-hw-filter") || "all");
+    function selectRow(row) {
+      if (!row) return;
+      const btn = row.querySelector("[data-select-device]");
+      const arch = row.getAttribute("data-arch") || "amd64";
+      setActiveArch(arch);
+
+      rows.forEach((r) => r.classList.toggle("is-selected", r === row));
+      matrix.querySelectorAll("[data-select-device]").forEach((sb) => {
+        const isThis = sb === btn;
+        sb.textContent = isThis
+          ? sb.getAttribute("data-selected-label") || sb.textContent
+          : sb.getAttribute("data-default-label") || sb.textContent;
+        sb.setAttribute("aria-pressed", String(isThis));
       });
+
+      if (hintEl) {
+        const tpl = hintEl.getAttribute("data-hint-template") || "";
+        const name = row.getAttribute("data-device-name") || "";
+        const method = row.getAttribute("data-method-label") || "";
+        if (tpl) {
+          hintEl.textContent = tpl
+            .replace("{device}", name)
+            .replace("{arch}", arch)
+            .replace("{method}", method);
+          hintEl.classList.add("is-active");
+        }
+      }
+
+      if (downloadSection) {
+        downloadSection.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setCategory(btn.getAttribute("data-hw-filter") || "all"));
     });
 
     if (searchInput) {
       searchInput.addEventListener("input", applyFilters);
     }
 
-    matrix.querySelectorAll("[data-select-device]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const row = btn.closest("[data-hw-row]");
-        const arch = btn.getAttribute("data-arch") || "amd64";
-        setActiveArch(arch);
-
-        rows.forEach((r) => r.classList.toggle("is-selected", r === row));
-        matrix.querySelectorAll("[data-select-device]").forEach((sb) => {
-          const isThis = sb === btn;
-          sb.textContent = isThis
-            ? sb.getAttribute("data-selected-label") || sb.textContent
-            : sb.getAttribute("data-default-label") || sb.textContent;
-          sb.setAttribute("aria-pressed", String(isThis));
-        });
-
-        if (hintEl && row) {
-          const tpl = hintEl.getAttribute("data-hint-template") || "";
-          const name = row.getAttribute("data-device-name") || "";
-          const method = row.getAttribute("data-method-label") || "";
-          if (tpl) {
-            hintEl.textContent = tpl
-              .replace("{device}", name)
-              .replace("{arch}", arch)
-              .replace("{method}", method);
-            hintEl.classList.add("is-active");
-          }
-        }
-
-        if (downloadSection) {
-          downloadSection.scrollIntoView({
-            behavior: prefersReducedMotion() ? "auto" : "smooth",
-            block: "start",
-          });
-        }
+    rows.forEach((row) => {
+      row.addEventListener("click", (evt) => {
+        if (evt.target && evt.target.closest("a")) return;
+        selectRow(row);
       });
     });
 
-    // Optional URL pre-selection (?cat=macbook&arch=arm64)
     try {
       const params = new URLSearchParams(window.location.search);
       const qCat = params.get("cat");
@@ -219,9 +219,7 @@
     function syncThemeChrome() {
       const isDark = root.getAttribute("data-theme") === "dark";
       btn.setAttribute("aria-pressed", String(isDark));
-      if (metaTheme) {
-        metaTheme.setAttribute("content", isDark ? "#111615" : "#F3F5F2");
-      }
+      if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0D1211" : "#F6F7F5");
       const moon = btn.querySelector("[data-icon-moon]");
       const sun = btn.querySelector("[data-icon-sun]");
       if (moon && sun) {
@@ -244,24 +242,14 @@
     if (!menu) return;
 
     document.addEventListener("click", (evt) => {
-      if (menu.open && !menu.contains(evt.target)) {
-        menu.open = false;
-      }
+      if (menu.open && !menu.contains(evt.target)) menu.open = false;
     });
 
     document.addEventListener("keydown", (evt) => {
-      if (evt.key === "Escape" && menu.open) {
-        menu.open = false;
-      }
+      if (evt.key === "Escape" && menu.open) menu.open = false;
     });
   }
 
-  /**
-   * Progressively loads looping WebM/MP4 clips from R2 CDN for the resolved
-   * media language (`vi` for Vietnamese, `en` for English & all other locales).
-   * If a clip is not uploaded yet (404) or reduced motion is requested, the
-   * crisp `.webp` screenshot remains cleanly displayed with zero visual errors.
-   */
   const videoAvailabilityCache = new Map();
 
   function getVideoBase() {
@@ -279,6 +267,7 @@
       pauseIcon.hidden = !isPlaying;
       playIcon.hidden = isPlaying;
     }
+    btn.classList.toggle("is-paused", !isPlaying);
     btn.setAttribute(
       "aria-label",
       isPlaying ? btn.getAttribute("data-pause-label") || "Pause" : btn.getAttribute("data-play-label") || "Play"
@@ -379,19 +368,28 @@
 
     const featureStage = document.querySelector('[data-media-stage="feature"]');
     const featurePoster = document.querySelector("[data-feature-poster]");
-    const featureButtons = document.querySelectorAll("[data-feature-btn]");
+    const featureCaption = document.querySelector("[data-feature-caption]");
+    const featureButtons = Array.from(document.querySelectorAll("[data-feature-btn]"));
 
     if (featureStage && featurePoster && featureButtons.length) {
       wirePlaybackToggle(featureStage);
+
       const activateFeature = (btn, loadVideo) => {
         const clip = btn.getAttribute("data-clip") || "";
         const posterName = btn.getAttribute("data-poster") || "desktop";
+        const desc = btn.getAttribute("data-desc") || "";
         const alt = btn.getAttribute("data-alt") || "";
         const posterUrl = `${shotBase}/${posterName}.webp`;
 
-        featureButtons.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        featureButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-selected", String(active));
+          b.setAttribute("tabindex", active ? "0" : "-1");
+        });
+
         featurePoster.setAttribute("src", posterUrl);
         if (alt) featurePoster.setAttribute("alt", alt);
+        if (featureCaption && desc) featureCaption.textContent = desc;
         featureStage.setAttribute("data-clip", clip);
 
         if (loadVideo) {
@@ -399,27 +397,23 @@
         }
       };
 
-      featureButtons.forEach((btn) => {
+      featureButtons.forEach((btn, idx) => {
         btn.addEventListener("click", () => activateFeature(btn, true));
+        btn.addEventListener("keydown", (evt) => {
+          if (evt.key !== "ArrowRight" && evt.key !== "ArrowLeft") return;
+          evt.preventDefault();
+          const nextIdx =
+            evt.key === "ArrowRight"
+              ? (idx + 1) % featureButtons.length
+              : (idx - 1 + featureButtons.length) % featureButtons.length;
+          featureButtons[nextIdx].focus();
+          activateFeature(featureButtons[nextIdx], true);
+        });
       });
 
-      // Lazy-load the first feature clip only when the feature section scrolls near view
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((e) => e.isIntersecting)) {
-              io.disconnect();
-              const activeBtn =
-                document.querySelector('[data-feature-btn][aria-selected="true"]') || featureButtons[0];
-              activateFeature(activeBtn, true);
-            }
-          },
-          { rootMargin: "240px 0px" }
-        );
-        io.observe(featureStage);
-      } else {
-        activateFeature(featureButtons[0], true);
-      }
+      const activeBtn =
+        document.querySelector('[data-feature-btn][aria-selected="true"]') || featureButtons[0];
+      activateFeature(activeBtn, true);
     }
   }
 
@@ -452,7 +446,6 @@
     initCopyButtons();
     renderDownloadState();
 
-    // Only fetch live release metadata on pages that actually host download controls
     if (!document.querySelector("[data-primary-download]")) return;
 
     fetch(LATEST_JSON_URL, { cache: "no-store" })

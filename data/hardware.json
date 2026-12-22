@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "lastReviewed": "2026-12-21",
+  "lastReviewed": "2026-12-22",
   "labVerifiedNote": {
-    "en": "Lab-verified on Apple Silicon (VMware Fusion arm64) and QEMU/KVM (amd64). Physical profiles follow Ubuntu 26.04 LTS (kernel 7.0) baselines and move to Tested as machines are verified.",
-    "vi": "Đã kiểm thử trực tiếp trên Apple Silicon (VMware Fusion arm64) và QEMU/KVM (amd64). Các mẫu máy thật theo chuẩn Ubuntu 26.04 LTS (nhân 7.0) và sẽ cập nhật nhãn Đã kiểm thử khi xác minh thực tế.",
-    "ja": "Apple Silicon（VMware Fusion arm64）と QEMU/KVM（amd64）で実測検証済。実機構成は Ubuntu 26.04 LTS（カーネル 7.0）基準で、確認次第「検証済」へ更新します。",
-    "ko": "Apple Silicon(VMware Fusion arm64)과 QEMU/KVM(amd64)에서 검증됨. 실기기 구성은 Ubuntu 26.04 LTS(커널 7.0) 기준이며 확인되는 대로 '테스트됨'으로 갱신합니다.",
-    "zh": "已在 Apple Silicon（VMware Fusion arm64）与 QEMU/KVM（amd64）实测通过。实体机配置基于 Ubuntu 26.04 LTS（内核 7.0）规范，真机验证后将更新为“已实测”。",
-    "de": "Im Labor verifiziert auf Apple Silicon (VMware Fusion arm64) und QEMU/KVM (amd64). Physische Profile folgen Ubuntu 26.04 LTS (Kernel 7.0) und werden nach realen Tests als „Getestet“ markiert.",
-    "fr": "Vérifié en laboratoire sur Apple Silicon (VMware Fusion arm64) et QEMU/KVM (amd64). Les profils physiques suivent Ubuntu 26.04 LTS (noyau 7.0) et passent à « Testé » après validation réelle.",
-    "es": "Verificado en laboratorio en Apple Silicon (VMware Fusion arm64) y QEMU/KVM (amd64). Los perfiles físicos siguen Ubuntu 26.04 LTS (kernel 7.0) y pasan a «Probado» al verificarse."
+    "en": "Verified on Apple Silicon VM (arm64) and KVM (amd64); physical baselines follow Ubuntu 26.04 LTS.",
+    "vi": "Đã kiểm thử trên Apple Silicon VM (arm64) và KVM (amd64); máy thật theo chuẩn Ubuntu 26.04 LTS.",
+    "ja": "Apple Silicon VM（arm64）と KVM（amd64）で検証済。実機は Ubuntu 26.04 LTS 基準。",
+    "ko": "Apple Silicon VM(arm64)과 KVM(amd64) 검증됨. 실기기는 Ubuntu 26.04 LTS 기준.",
+    "zh": "已在 Apple Silicon 虚拟机（arm64）与 KVM（amd64）验证；实机遵循 Ubuntu 26.04 LTS。",
+    "de": "Verifiziert auf Apple Silicon VM (arm64) und KVM (amd64); Basis Ubuntu 26.04 LTS.",
+    "fr": "Vérifié sur VM Apple Silicon (arm64) et KVM (amd64) ; base Ubuntu 26.04 LTS.",
+    "es": "Verificado en VM Apple Silicon (arm64) y KVM (amd64); base Ubuntu 26.04 LTS."
   },
   "devices": [
     {
@@ -32,14 +32,14 @@
       },
       "chip": "Intel Core i5 / i7 (Gen 5–6) · HD 6000",
       "note": {
-        "en": "Non-T2 Mac. Direct USB UEFI install; use Ethernet or USB tether once if Broadcom Wi-Fi needs firmware.",
-        "vi": "Không chip T2, cài trực tiếp qua USB UEFI; cắm dây mạng lần đầu nếu Wi-Fi Broadcom cần nạp driver.",
-        "ja": "非T2機。USB UEFIで直接導入可。Broadcom Wi-Fiは初回のみ有線／USB接続推奨。",
-        "ko": "비 T2 모델. USB UEFI 직접 설치 가능; Broadcom Wi-Fi는 첫 설정 시 유선/USB 연결 권장.",
-        "zh": "无 T2 芯片，支持 USB UEFI 直装；Broadcom 网卡首次联网建议用有线或 USB 共享。",
-        "de": "Kein T2-Chip, direkter USB-UEFI-Start; bei Broadcom-WLAN beim Erststart kurz per Kabel verbinden.",
-        "fr": "Sans puce T2, installation USB UEFI directe ; câble ou partage USB recommandé au premier démarrage pour Broadcom.",
-        "es": "Sin chip T2, instalación USB UEFI directa; usa cable o USB la primera vez si Broadcom pide firmware."
+        "en": "Non-T2 Mac. Direct USB UEFI install with Broadcom Wi-Fi & fan control built in.",
+        "vi": "Không chip T2. Cài trực tiếp USB UEFI; đã tích hợp sẵn Wi-Fi Broadcom & quản lý quạt.",
+        "ja": "非T2機。USB UEFI直導入対応（Broadcom Wi-Fi・ファン制御内蔵）。",
+        "ko": "비 T2 모델. USB UEFI 직접 설치(Broadcom Wi-Fi·팬 제어 내장).",
+        "zh": "无 T2 芯片，USB UEFI 直装（内置 Broadcom Wi-Fi 与风扇控制）。",
+        "de": "Ohne T2. Direkte USB-UEFI-Installation inkl. Broadcom-WLAN & Lüftersteuerung.",
+        "fr": "Sans puce T2. Installation USB UEFI directe avec Wi-Fi Broadcom et ventilation intégrés.",
+        "es": "Sin T2. Instalación USB UEFI directa con Wi-Fi Broadcom y control de ventilador incluidos."
       }
     },
     {

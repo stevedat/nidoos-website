@@ -5,7 +5,7 @@ Static multilingual website for **NidoOS** deployed at [https://nidoos.nido-hold
 - **Default (English):** `/` (`hreflang="x-default"`) · RSS: `/en/rss.xml`
 - **Supported Locales:** `/` (`en`), `/vi` (`vi`), `/ja` (`ja`), `/ko` (`ko`), `/zh` (`zh`), `/de` (`de`), `/fr` (`fr`), `/es` (`es`)
 - **Video & Media Language Rule:** `/vi` serves Vietnamese NidoOS clips & screenshots (`web-media/v1/vi/`); English and all other locales serve English NidoOS clips & screenshots (`web-media/v1/en/`), gracefully falling back to `.webp` screenshots when clips are unavailable or reduced motion is active.
-- **OS Source & Issue Tracker:** [github.com/stevedat/NidoOS](https://github.com/stevedat/NidoOS)
+- **OS Source & Issue Tracker:** [github.com/stevedat/Nido_OS](https://github.com/stevedat/Nido_OS)
 
 ## Regenerating Pages
 

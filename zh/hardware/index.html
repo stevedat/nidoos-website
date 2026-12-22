@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#F3F5F2" />
+  <meta name="theme-color" content="#F6F7F5" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <title>支持设备与下载 — NidoOS</title>
-  <meta name="description" content="查看 12 组 MacBook、Windows 笔记本、Intel 6 代+ 与 AMD 锐龙 PC（6 GB 内存起）兼容配置并下载 amd64 或 arm64 ISO。" />
+  <title>设备与下载 — NidoOS</title>
+  <meta name="description" content="查看 12 组 Mac、笔记本、台式机与 ARM 配置并下载 NidoOS。" />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/zh/hardware" />
   <link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
   <link rel="alternate" hreflang="vi" href="https://nidoos.nido-holdings.com/vi/hardware" />
@@ -23,8 +23,8 @@
   <meta property="og:site_name" content="NidoOS" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nidoos.nido-holdings.com/zh/hardware" />
-  <meta property="og:title" content="支持设备与下载 — NidoOS" />
-  <meta property="og:description" content="查看 12 组 MacBook、Windows 笔记本、Intel 6 代+ 与 AMD 锐龙 PC（6 GB 内存起）兼容配置并下载 amd64 或 arm64 ISO。" />
+  <meta property="og:title" content="设备与下载 — NidoOS" />
+  <meta property="og:description" content="查看 12 组 Mac、笔记本、台式机与 ARM 配置并下载 NidoOS。" />
   <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -71,33 +71,26 @@
         <span>NidoOS</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/zh/#features">特性</a>
-        <a href="/zh/hardware" aria-current="page" class="active">支持设备</a>
-        <a href="/zh/#releases">版本</a>
-      </nav>
-
       <div class="nav-controls">
-        <a class="icon-btn" href="https://github.com/stevedat/NidoOS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <a href="/zh/hardware" aria-current="page" class="nav-link active">设备</a>
+
+        <a class="icon-btn" href="https://github.com/stevedat/Nido_OS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
           </svg>
         </a>
 
-        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色/深色主题" title="切换浅色/深色主题">
-          <svg data-icon-moon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换主题" title="切换主题">
+          <svg data-icon-moon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
-          <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
             <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
         </button>
 
         <details class="lang-menu" data-lang-menu>
           <summary aria-label="语言">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
             <span>ZH</span>
           </summary>
           <ul class="lang-list" role="menu">
@@ -111,8 +104,6 @@
               <li><a href="/es/hardware" lang="es"><span>Español</span><span class="lang-code">ES</span></a></li>
           </ul>
         </details>
-
-        <a class="nav-cta" href="#get-iso">下载 ISO</a>
       </div>
     </div>
   </header>
@@ -121,44 +112,23 @@
     <section class="hw-hero" id="get-iso">
       <div class="wrap">
         <div class="hw-hero-head">
-          <h1>支持设备与下载</h1>
-          <p class="hw-hero-lead">在下方选择你的机型配置，核对硬件要点后直接下载对应镜像。</p>
-        </div>
-
-        <div class="hw-tiers" aria-label="Requirements">
-          <div class="hw-tier">
-            <div class="hw-tier-name">最低</div>
-            <div class="hw-tier-mem mono">6 GB 内存 · 25 GB SSD</div>
-            <div class="hw-tier-cpu">Intel Core 6 代+ · AMD 锐龙 1000+ · ARM64 UEFI</div>
-            <p class="hw-tier-note">网页、NidoOffice 与云端 AI。</p>
-          </div>
-          <div class="hw-tier">
-            <div class="hw-tier-name">推荐</div>
-            <div class="hw-tier-mem mono">8–16 GB 内存 · 40 GB+ NVMe</div>
-            <div class="hw-tier-cpu">Intel Core 8 代+ · AMD 锐龙 3000+ · Apple Silicon 虚拟机</div>
-            <p class="hw-tier-note">多任务办公与大文件流畅运行。</p>
-          </div>
-          <div class="hw-tier">
-            <div class="hw-tier-name">本地 AI</div>
-            <div class="hw-tier-mem mono">16 GB+ 内存 · 50 GB+ SSD</div>
-            <div class="hw-tier-cpu">多核 CPU + 可选 Radeon / NVIDIA 独显</div>
-            <p class="hw-tier-note">离线运行 Ollama / Qwen 模型。</p>
-          </div>
+          <h1>设备与下载</h1>
+          <p class="hw-hero-lead">选择下方设备，或直接下载镜像。</p>
         </div>
 
         <div class="hw-download-panel" role="region" aria-label="下载 ISO">
           <div class="hw-download-top">
             <div>
-              <h2 class="hw-download-title">NidoOS <span data-release-version>0.2.1</span> 镜像</h2>
+              <h2 class="hw-download-title">NidoOS <span data-release-version>0.2.1</span></h2>
               <p
                 class="hw-selected-hint"
                 data-selected-hint
-                data-default-hint="点击下方机型即可自动匹配对应架构版本。"
-                data-hint-template="{device} — {arch}（{method}）。"
-              >点击下方机型即可自动匹配对应架构版本。</p>
+                data-default-hint="免费 · 基于 Ubuntu 26.04 LTS · 点击下方机型匹配。"
+                data-hint-template="{device} — {arch}（{method}）"
+              >免费 · 基于 Ubuntu 26.04 LTS · 点击下方机型匹配。</p>
             </div>
 
-            <div class="download-dock hw-dock">
+            <div class="download-dock">
               <div class="arch-toggle" role="group" aria-label="Architecture">
                 <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">PC 与 Intel Mac (amd64)</button>
                 <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon 虚拟机与 ARM (arm64)</button>
@@ -170,8 +140,8 @@
             </div>
           </div>
 
-          <details class="verify-drawer hw-verify">
-            <summary>SHA-256 与校验文件</summary>
+          <details class="verify-drawer">
+            <summary>SHA-256 与校验</summary>
             <div class="verify-panel">
               <div class="verify-row">
                 <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
@@ -184,28 +154,46 @@
               <div class="verify-links">
                 <a data-checksums-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/SHA256SUMS.txt">SHA256SUMS.txt</a>
                 <a data-release-manifest-link href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/release-manifest.json">release-manifest.json</a>
-                <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">软件包清单 (.manifest)</a>
+                <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">软件包清单</a>
                 <a href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/latest.json">latest.json</a>
                 <a href="https://apt.nido-holdings.com/">APT 仓库</a>
               </div>
             </div>
           </details>
         </div>
+
+        <div class="hw-tiers" aria-label="Requirements">
+          <div class="hw-tier">
+            <span class="hw-tier-name">最低</span>
+            <strong class="hw-tier-spec">6 GB 内存 · 25 GB SSD</strong>
+            <span class="hw-tier-note">Core 6 代+ · 锐龙 1000+ · ARM64</span>
+          </div>
+          <div class="hw-tier">
+            <span class="hw-tier-name">推荐</span>
+            <strong class="hw-tier-spec">8–16 GB 内存 · 40 GB NVMe</strong>
+            <span class="hw-tier-note">Core 8 代+ · 锐龙 3000+ · Apple Silicon VM</span>
+          </div>
+          <div class="hw-tier">
+            <span class="hw-tier-name">本地 AI</span>
+            <strong class="hw-tier-spec">16 GB+ 内存 · 50 GB SSD</strong>
+            <span class="hw-tier-note">离线 Ollama / Qwen（可选独显）</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="band hw-matrix-band" id="matrix" data-hw-matrix>
+    <section class="hw-matrix-band" id="matrix" data-hw-matrix>
       <div class="wrap">
         <div class="hw-matrix-head">
-          <h2>支持与已实测配置</h2>
-          <div class="hw-lab-note">
-            <p>已在 Apple Silicon（VMware Fusion arm64）与 QEMU/KVM（amd64）实测通过。实体机配置基于 Ubuntu 26.04 LTS（内核 7.0）规范，真机验证后将更新为“已实测”。</p>
-            <a href="https://github.com/stevedat/NidoOS/discussions" target="_blank" rel="noopener noreferrer">在 GitHub 提交真机测试报告</a>
-          </div>
+          <h2>支持配置</h2>
+          <p class="hw-lab-line">
+            <span>已在 Apple Silicon 虚拟机（arm64）与 KVM（amd64）验证；实机遵循 Ubuntu 26.04 LTS。</span>
+            <a href="https://github.com/stevedat/Nido_OS/discussions" target="_blank" rel="noopener noreferrer">在 GitHub 反馈设备</a>
+          </p>
         </div>
 
         <div class="hw-toolbar">
-          <div class="hw-filters" role="group" aria-label="支持与已实测配置">
+          <div class="hw-filters" role="group" aria-label="支持配置">
             <button
               type="button"
               class="hw-filter-btn"
@@ -230,7 +218,7 @@
               data-hw-filter="laptop"
               aria-pressed="false"
             >
-              <span>Windows 笔记本</span>
+              <span>笔记本</span>
               <span class="hw-filter-count">4</span>
             </button>
             <button
@@ -239,7 +227,7 @@
               data-hw-filter="desktop-intel"
               aria-pressed="false"
             >
-              <span>Intel 台式机</span>
+              <span>Intel PC</span>
               <span class="hw-filter-count">3</span>
             </button>
             <button
@@ -258,8 +246,8 @@
               type="search"
               class="hw-search-input"
               data-hw-search
-              placeholder="搜索机型或芯片（MacBook、HP、Ryzen…）"
-              aria-label="搜索机型或芯片（MacBook、HP、Ryzen…）"
+              placeholder="搜索机型或芯片…"
+              aria-label="搜索机型或芯片…"
               autocomplete="off"
             />
           </div>
@@ -269,12 +257,12 @@
           <table class="hw-table">
             <thead>
               <tr>
-                <th scope="col">设备与说明</th>
-                <th scope="col">CPU / GPU</th>
-                <th scope="col">内存（最低 → 推荐）</th>
-                <th scope="col">ISO 与方式</th>
+                <th scope="col">设备</th>
+                <th scope="col">芯片</th>
+                <th scope="col">内存</th>
+                <th scope="col">ISO</th>
                 <th scope="col">状态</th>
-                <th scope="col">选择</th>
+                <th scope="col"><span class="sr-only">Action</span></th>
               </tr>
             </thead>
             <tbody>
@@ -285,35 +273,31 @@
               data-arch="amd64"
               data-device-id="macbook-air-2015-2017"
               data-device-name="MacBook Air（2015–2017 · Intel）"
-              data-method-label="U 盘直装 / 双系统"
-              data-search-haystack="macbook air（2015–2017 · intel） macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 无 t2 芯片，支持 usb uefi 直装；broadcom 网卡首次联网建议用有线或 usb 共享。 amd64 标准支持 u 盘直装 / 双系统 macbook 6 gb 8 gb"
+              data-method-label="U 盘 / 双系统"
+              data-search-haystack="macbook air（2015–2017 · intel） macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 无 t2 芯片，usb uefi 直装（内置 broadcom wi-fi 与风扇控制）。 amd64 支持 u 盘 / 双系统 macbook 6 gb 8 gb"
             >
-              <td class="hw-cell-device" data-label="设备与说明">
+              <td class="hw-cell-device" data-label="设备">
                 <div class="hw-device-name">MacBook Air（2015–2017 · Intel）</div>
-                <p class="hw-device-note">无 T2 芯片，支持 USB UEFI 直装；Broadcom 网卡首次联网建议用有线或 USB 共享。</p>
+                <p class="hw-device-note">无 T2 芯片，USB UEFI 直装（内置 Broadcom Wi-Fi 与风扇控制）。</p>
               </td>
-              <td class="hw-cell-platform" data-label="CPU / GPU">
-                <span>Intel Core i5 / i7 (Gen 5–6) · HD 6000</span>
-              </td>
-              <td class="hw-cell-mem" data-label="内存（最低 → 推荐）">
-                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 8 GB</span>
-              </td>
-              <td class="hw-cell-build" data-label="ISO 与方式">
+              <td class="hw-cell-platform" data-label="芯片">Intel Core i5 / i7 (Gen 5–6) · HD 6000</td>
+              <td class="hw-cell-mem" data-label="内存">6 GB–8 GB</td>
+              <td class="hw-cell-build" data-label="ISO">
                 <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘直装 / 双系统</span>
+                <span class="hw-method-text">U 盘 / 双系统</span>
               </td>
               <td class="hw-cell-status" data-label="状态">
-                <span class="hw-status hw-status-supported">标准支持</span>
+                <span class="hw-status hw-status-supported">支持</span>
               </td>
-              <td class="hw-cell-action" data-label="选择">
+              <td class="hw-cell-action">
                 <button
                   type="button"
                   class="hw-select-btn"
                   data-select-device
                   data-arch="amd64"
-                  data-default-label="选 amd64"
-                  data-selected-label="已选择"
-                >选 amd64</button>
+                  data-default-label="amd64"
+                  data-selected-label="已选"
+                >amd64</button>
               </td>
             </tr>
             <tr
@@ -323,35 +307,31 @@
               data-arch="amd64"
               data-device-id="macbook-pro-2015-2017"
               data-device-name="MacBook Pro 13&quot; / 15&quot;（2015–2017 · Intel）"
-              data-method-label="U 盘直装 / 双系统"
-              data-search-haystack="macbook pro 13&quot; / 15&quot;（2015–2017 · intel） macbook pro 13&quot; / 15&quot; (2015–2017 · intel) intel core i5 / i7 (gen 5–7) · iris / iris plus 无 t2 retina 机型。wayland 高分屏缩放清晰，触控板与休眠稳定。 amd64 标准支持 u 盘直装 / 双系统 macbook 8 gb 16 gb"
+              data-method-label="U 盘 / 双系统"
+              data-search-haystack="macbook pro 13&quot; / 15&quot;（2015–2017 · intel） macbook pro 13&quot; / 15&quot; (2015–2017 · intel) intel core i5 / i7 (gen 5–7) · iris / iris plus 无 t2 retina 机型。wayland 高分屏缩放清晰，触控板与休眠稳定。 amd64 支持 u 盘 / 双系统 macbook 8 gb 16 gb"
             >
-              <td class="hw-cell-device" data-label="设备与说明">
+              <td class="hw-cell-device" data-label="设备">
                 <div class="hw-device-name">MacBook Pro 13&quot; / 15&quot;（2015–2017 · Intel）</div>
                 <p class="hw-device-note">无 T2 Retina 机型。Wayland 高分屏缩放清晰，触控板与休眠稳定。</p>
               </td>
-              <td class="hw-cell-platform" data-label="CPU / GPU">
-                <span>Intel Core i5 / i7 (Gen 5–7) · Iris / Iris Plus</span>
-              </td>
-              <td class="hw-cell-mem" data-label="内存（最低 → 推荐）">
-                <span class="hw-mem-main">8 GB</span><span class="hw-mem-sub">→ 16 GB</span>
-              </td>
-              <td class="hw-cell-build" data-label="ISO 与方式">
+              <td class="hw-cell-platform" data-label="芯片">Intel Core i5 / i7 (Gen 5–7) · Iris / Iris Plus</td>
+              <td class="hw-cell-mem" data-label="内存">8 GB–16 GB</td>
+              <td class="hw-cell-build" data-label="ISO">
                 <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘直装 / 双系统</span>
+                <span class="hw-method-text">U 盘 / 双系统</span>
               </td>
               <td class="hw-cell-status" data-label="状态">
-                <span class="hw-status hw-status-supported">标准支持</span>
+                <span class="hw-status hw-status-supported">支持</span>
               </td>
-              <td class="hw-cell-action" data-label="选择">
+              <td class="hw-cell-action">
                 <button
                   type="button"
                   class="hw-select-btn"
                   data-select-device
                   data-arch="amd64"
-                  data-default-label="选 amd64"
-                  data-selected-label="已选择"
-                >选 amd64</button>
+                  data-default-label="amd64"
+                  data-selected-label="已选"
+                >amd64</button>
               </td>
             </tr>
             <tr
@@ -361,35 +341,31 @@
               data-arch="amd64"
               data-device-id="macbook-intel-t2-2018-2020"
               data-device-name="MacBook Air / Pro（2018–2020 · T2）"
-              data-method-label="U 盘直装 / 双系统"
-              data-search-haystack="macbook air / pro（2018–2020 · t2） macbook air / pro (2018–2020 · t2) intel core i5 / i7 / i9 (gen 8–10) · apple t2 需先在 macos 关闭安全启动；内置键盘、音频与 wi-fi 可能需要额外 t2 内核配置。 amd64 注意事项 u 盘直装 / 双系统 macbook 8 gb 16 gb"
+              data-method-label="U 盘 / 双系统"
+              data-search-haystack="macbook air / pro（2018–2020 · t2） macbook air / pro (2018–2020 · t2) intel core i5 / i7 / i9 (gen 8–10) · apple t2 需先在 macos 关闭安全启动；内置键盘、音频与 wi-fi 可能需要额外 t2 内核配置。 amd64 注意 u 盘 / 双系统 macbook 8 gb 16 gb"
             >
-              <td class="hw-cell-device" data-label="设备与说明">
+              <td class="hw-cell-device" data-label="设备">
                 <div class="hw-device-name">MacBook Air / Pro（2018–2020 · T2）</div>
                 <p class="hw-device-note">需先在 macOS 关闭安全启动；内置键盘、音频与 Wi-Fi 可能需要额外 T2 内核配置。</p>
               </td>
-              <td class="hw-cell-platform" data-label="CPU / GPU">
-                <span>Intel Core i5 / i7 / i9 (Gen 8–10) · Apple T2</span>
-              </td>
-              <td class="hw-cell-mem" data-label="内存（最低 → 推荐）">
-                <span class="hw-mem-main">8 GB</span><span class="hw-mem-sub">→ 16 GB</span>
-              </td>
-              <td class="hw-cell-build" data-label="ISO 与方式">
+              <td class="hw-cell-platform" data-label="芯片">Intel Core i5 / i7 / i9 (Gen 8–10) · Apple T2</td>
+              <td class="hw-cell-mem" data-label="内存">8 GB–16 GB</td>
+              <td class="hw-cell-build" data-label="ISO">
                 <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘直装 / 双系统</span>
+                <span class="hw-method-text">U 盘 / 双系统</span>
               </td>
               <td class="hw-cell-status" data-label="状态">
-                <span class="hw-status hw-status-caution">注意事项</span>
+                <span class="hw-status hw-status-caution">注意</span>
               </td>
-              <td class="hw-cell-action" data-label="选择">
+              <td class="hw-cell-action">
                 <button
                   type="button"
                   class="hw-select-btn"
                   data-select-device
                   data-arch="amd64"
-                  data-default-label="选 amd64"
-                  data-selected-label="已选择"
-                >选 amd64</button>
+                  data-default-label="amd64"
+                  data-selected-label="已选"
+                >amd64</button>
               </td>
             </tr>
             <tr
@@ -402,32 +378,28 @@
               data-method-label="仅虚拟机"
               data-search-haystack="macbook air / pro（apple silicon m1–m4） macbook air / pro (apple silicon m1–m4) apple m1 / m2 / m3 / m4 (arm64 uefi vm) 已在 vmware fusion 实测通过（wayland、nidooffice、本地 ai）。仅支持虚拟机运行，暂不支持裸机直装。 arm64 已实测 仅虚拟机 macbook 6 gb 8–16 gb"
             >
-              <td class="hw-cell-device" data-label="设备与说明">
+              <td class="hw-cell-device" data-label="设备">
                 <div class="hw-device-name">MacBook Air / Pro（Apple Silicon M1–M4）</div>
                 <p class="hw-device-note">已在 VMware Fusion 实测通过（Wayland、NidoOffice、本地 AI）。仅支持虚拟机运行，暂不支持裸机直装。</p>
               </td>
-              <td class="hw-cell-platform" data-label="CPU / GPU">
-                <span>Apple M1 / M2 / M3 / M4 (arm64 UEFI VM)</span>
-              </td>
-              <td class="hw-cell-mem" data-label="内存（最低 → 推荐）">
-                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 8–16 GB</span>
-              </td>
-              <td class="hw-cell-build" data-label="ISO 与方式">
+              <td class="hw-cell-platform" data-label="芯片">Apple M1 / M2 / M3 / M4 (arm64 UEFI VM)</td>
+              <td class="hw-cell-mem" data-label="内存">6 GB–8–16 GB</td>
+              <td class="hw-cell-build" data-label="ISO">
                 <code class="hw-arch-tag">arm64</code>
                 <span class="hw-method-text">仅虚拟机</span>
               </td>
               <td class="hw-cell-status" data-label="状态">
                 <span class="hw-status hw-status-tested">已实测</span>
               </td>
-              <td class="hw-cell-action" data-label="选择">
+              <td class="hw-cell-action">
                 <button
                   type="button"
                   class="hw-select-btn"
                   data-select-device
                   data-arch="arm64"
-                  data-default-label="选 arm64"
-                  data-selected-label="已选择"
-                >选 arm64</button>
+                  data-default-label="arm64"
+                  data-selected-label="已选"
+                >arm64</button>
               </td>
             </tr>
             <tr
@@ -437,35 +409,31 @@
               data-arch="amd64"
               data-device-id="dell-latitude-xps-intel"
               data-device-name="Dell Latitude / Inspiron / XPS（Intel）"
-              data-method-label="U 盘直装 / 双系统"
-              data-search-haystack="dell latitude / inspiron / xps（intel） dell latitude / inspiron / xps (intel) intel core i3 / i5 / i7 (gen 6–14) · uhd / iris xe 安装前请在 bios 将存储模式由 raid（intel rst）改为 ahci，并关闭 bitlocker。 amd64 标准支持 u 盘直装 / 双系统 laptop 6 gb 8–16 gb"
+              data-method-label="U 盘 / 双系统"
+              data-search-haystack="dell latitude / inspiron / xps（intel） dell latitude / inspiron / xps (intel) intel core i3 / i5 / i7 (gen 6–14) · uhd / iris xe 安装前请在 bios 将存储模式由 raid（intel rst）改为 ahci，并关闭 bitlocker。 amd64 支持 u 盘 / 双系统 laptop 6 gb 8–16 gb"
             >
-              <td class="hw-cell-device" data-label="设备与说明">
+              <td class="hw-cell-device" data-label="设备">
                 <div class="hw-device-name">Dell Latitude / Inspiron / XPS（Intel）</div>
                 <p class="hw-device-note">安装前请在 BIOS 将存储模式由 RAID（Intel RST）改为 AHCI，并关闭 BitLocker。</p>
               </td>
-              <td class="hw-cell-platform" data-label="CPU / GPU">
-                <span>Intel Core i3 / i5 / i7 (Gen 6–14) · UHD / Iris Xe</span>
-              </td>
-              <td class="hw-cell-mem" data-label="内存（最低 → 推荐）">
-                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 8–16 GB</span>
-              </td>
-              <td class="hw-cell-build" data-label="ISO 与方式">
+              <td class="hw-cell-platform" data-label="芯片">Intel Core i3 / i5 / i7 (Gen 6–14) · UHD / Iris Xe</td>
+              <td class="hw-cell-mem" data-label="内存">6 GB–8–16 GB</td>
+              <td class="hw-cell-build" data-label="ISO">
                 <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘直装 / 双系统</span>
+                <span class="hw-method-text">U 盘 / 双系统</span>
               </td>
               <td class="hw-cell-status" data-label="状态">
-                <span class="hw-status hw-status-supported">标准支持</span>
+                <span class="hw-status hw-status-supported">支持</span>
               </td>
-              <td class="hw-cell-action" data-label="选择">
+              <td class="hw-cell-action">
                 <button
                   type="button"
                   class="hw-select-btn"
                   data-select-device
                   data-arch="amd64"
-                  data-default-label="选 amd64"
-                  data-selected-label="已选择"
-                >选 amd64</button>
+                  data-default-label="amd64"
+                  data-selected-label="已选"
+                >amd64</button>
               </td>
             </tr>
             <tr
@@ -475,35 +443,31 @@
               data-arch="amd64"
               data-device-id="hp-probook-elitebook-intel"
               data-device-name="HP ProBook / EliteBook / Pavilion（Intel）"
-              data-method-label="U 盘直装 / 双系统"
-              data-search-haystack="hp probook / elitebook / pavilion（intel） hp probook / elitebook / pavilion (intel) intel core i3 / i5 / i7 (gen 6+) · core ultra 标准 uefi 启动，intel ax wi-fi 及亮度/音量快捷键开箱即用。 amd64 标准支持 u 盘直装 / 双系统 laptop 6 gb 8–16 gb"
+              data-method-label="U 盘 / 双系统"
+              data-search-haystack="hp probook / elitebook / pavilion（intel） hp probook / elitebook / pavilion (intel) intel core i3 / i5 / i7 (gen 6+) · core ultra 标准 uefi 启动，intel ax wi-fi 及亮度/音量快捷键开箱即用。 amd64 支持 u 盘 / 双系统 laptop 6 gb 8–16 gb"
             >
-              <td class="hw-cell-device" data-label="设备与说明">
+              <td class="hw-cell-device" data-label="设备">
                 <div class="hw-device-name">HP ProBook / EliteBook / Pavilion（Intel）</div>
                 <p class="hw-device-note">标准 UEFI 启动，Intel AX Wi-Fi 及亮度/音量快捷键开箱即用。</p>
               </td>
-              <td class="hw-cell-platform" data-label="CPU / GPU">
-                <span>Intel Core i3 / i5 / i7 (Gen 6+) · Core Ultra</span>
-              </td>
-              <td class="hw-cell-mem" data-label="内存（最低 → 推荐）">
-                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 8–16 GB</span>
-              </td>
-              <td class="hw-cell-build" data-label="ISO 与方式">
+              <td class="hw-cell-platform" data-label="芯片">Intel Core i3 / i5 / i7 (Gen 6+) · Core Ultra</td>
+              <td class="hw-cell-mem" data-label="内存">6 GB–8–16 GB</td>
+              <td class="hw-cell-build" data-label="ISO">
                 <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘直装 / 双系统</span>
+                <span class="hw-method-text">U 盘 / 双系统</span>
               </td>
               <td class="hw-cell-status" data-label="状态">
-                <span class="hw-status hw-status-supported">标准支持</span>
+                <span class="hw-status hw-status-supported">支持</span>
               </td>
-              <td class="hw-cell-action" data-label="选择">
+              <td class="hw-cell-action">
                 <button
                   type="button"
                   class="hw-select-btn"
                   data-select-device
                   data-arch="amd64"
-                  data-default-label="选 amd64"
-                  data-selected-label="已选择"
-                >选 amd64</button>
+                  data-default-label="amd64"
+                  data-selected-label="已选"
+                >amd64</button>
               </td>
             </tr>
             <tr
@@ -513,35 +477,31 @@
               data-arch="amd64"
               data-device-id="thinkpad-t-x-l-series"
               data-device-name="Lenovo ThinkPad T / X / L / E 系列"
-              data-method-label="U 盘直装 / 双系统"
-              data-search-haystack="lenovo thinkpad t / x / l / e 系列 lenovo thinkpad t / x / l / e series intel core gen 6+ or amd ryzen pro 3000–8000 linux 兼容性极佳，小红点、s0ix 待机与 usb-c 扩展坞开箱即稳。 amd64 标准支持 u 盘直装 / 双系统 laptop ryzen 6 gb 16 gb"
+              data-method-label="U 盘 / 双系统"
+              data-search-haystack="lenovo thinkpad t / x / l / e 系列 lenovo thinkpad t / x / l / e series intel core gen 6+ or amd ryzen pro 3000–8000 linux 兼容性极佳，小红点、s0ix 待机与 usb-c 扩展坞开箱即稳。 amd64 支持 u 盘 / 双系统 laptop ryzen 6 gb 16 gb"
             >
-              <td class="hw-cell-device" data-label="设备与说明">
+              <td class="hw-cell-device" data-label="设备">
                 <div class="hw-device-name">Lenovo ThinkPad T / X / L / E 系列</div>
                 <p class="hw-device-note">Linux 兼容性极佳，小红点、S0ix 待机与 USB-C 扩展坞开箱即稳。</p>
               </td>
-              <td class="hw-cell-platform" data-label="CPU / GPU">
-                <span>Intel Core Gen 6+ or AMD Ryzen Pro 3000–8000</span>
-              </td>
-              <td class="hw-cell-mem" data-label="内存（最低 → 推荐）">
-                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 16 GB</span>
-              </td>
-              <td class="hw-cell-build" data-label="ISO 与方式">
+              <td class="hw-cell-platform" data-label="芯片">Intel Core Gen 6+ or AMD Ryzen Pro 3000–8000</td>
+              <td class="hw-cell-mem" data-label="内存">6 GB–16 GB</td>
+              <td class="hw-cell-build" data-label="ISO">
                 <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘直装 / 双系统</span>
+                <span class="hw-method-text">U 盘 / 双系统</span>
               </td>
               <td class="hw-cell-status" data-label="状态">
-                <span class="hw-status hw-status-supported">标准支持</span>
+                <span class="hw-status hw-status-supported">支持</span>
               </td>
-              <td class="hw-cell-action" data-label="选择">
+              <td class="hw-cell-action">
                 <button
                   type="button"
                   class="hw-select-btn"
                   data-select-device
                   data-arch="amd64"
-                  data-default-label="选 amd64"
-                  data-selected-label="已选择"
-                >选 amd64</button>
+                  data-default-label="amd64"
+                  data-selected-label="已选"
+                >amd64</button>
               </td>
             </tr>
             <tr
@@ -551,35 +511,31 @@
               data-arch="amd64"
               data-device-id="windows-laptop-ryzen"
               data-device-name="AMD 锐龙笔记本（HP / Dell / ASUS / Acer）"
-              data-method-label="U 盘直装 / 双系统"
-              data-search-haystack="amd 锐龙笔记本（hp / dell / asus / acer） amd ryzen laptops (hp / dell / asus / acer) amd ryzen 3 / 5 / 7 (3000–8000) · radeon vega / 780m 内核自带开源 amdgpu 驱动，wayland 渲染流畅且续航清凉。 amd64 标准支持 u 盘直装 / 双系统 laptop ryzen 6 gb 16 gb"
+              data-method-label="U 盘 / 双系统"
+              data-search-haystack="amd 锐龙笔记本（hp / dell / asus / acer） amd ryzen laptops (hp / dell / asus / acer) amd ryzen 3 / 5 / 7 (3000–8000) · radeon vega / 780m 内核自带开源 amdgpu 驱动，wayland 渲染流畅且续航清凉。 amd64 支持 u 盘 / 双系统 laptop ryzen 6 gb 16 gb"
             >
-              <td class="hw-cell-device" data-label="设备与说明">
+              <td class="hw-cell-device" data-label="设备">
                 <div class="hw-device-name">AMD 锐龙笔记本（HP / Dell / ASUS / Acer）</div>
                 <p class="hw-device-note">内核自带开源 AMDGPU 驱动，Wayland 渲染流畅且续航清凉。</p>
               </td>
-              <td class="hw-cell-platform" data-label="CPU / GPU">
-                <span>AMD Ryzen 3 / 5 / 7 (3000–8000) · Radeon Vega / 780M</span>
-              </td>
-              <td class="hw-cell-mem" data-label="内存（最低 → 推荐）">
-                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 16 GB</span>
-              </td>
-              <td class="hw-cell-build" data-label="ISO 与方式">
+              <td class="hw-cell-platform" data-label="芯片">AMD Ryzen 3 / 5 / 7 (3000–8000) · Radeon Vega / 780M</td>
+              <td class="hw-cell-mem" data-label="内存">6 GB–16 GB</td>
+              <td class="hw-cell-build" data-label="ISO">
                 <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘直装 / 双系统</span>
+                <span class="hw-method-text">U 盘 / 双系统</span>
               </td>
               <td class="hw-cell-status" data-label="状态">
-                <span class="hw-status hw-status-supported">标准支持</span>
+                <span class="hw-status hw-status-supported">支持</span>
               </td>
-              <td class="hw-cell-action" data-label="选择">
+              <td class="hw-cell-action">
                 <button
                   type="button"
                   class="hw-select-btn"
                   data-select-device
                   data-arch="amd64"
-                  data-default-label="选 amd64"
-                  data-selected-label="已选择"
-                >选 amd64</button>
+                  data-default-label="amd64"
+                  data-selected-label="已选"
+                >amd64</button>
               </td>
             </tr>
             <tr
@@ -589,35 +545,31 @@
               data-arch="amd64"
               data-device-id="pc-intel-office"
               data-device-name="Intel 台式电脑（办公与机房）"
-              data-method-label="U 盘直装 / 双系统"
-              data-search-haystack="intel 台式电脑（办公与机房） intel desktop pc (office &amp; school lab) intel core i3 / i5 / i7 / i9 (gen 6–14) · uhd / arc 即插即用网口、打印机、usb 音频与双屏显示，适合办公与学校机房。 amd64 标准支持 u 盘直装 / 双系统 desktop-intel 6 gb 8–16 gb"
+              data-method-label="U 盘 / 双系统"
+              data-search-haystack="intel 台式电脑（办公与机房） intel desktop pc (office &amp; school lab) intel core i3 / i5 / i7 / i9 (gen 6–14) · uhd / arc 即插即用网口、打印机、usb 音频与双屏显示，适合办公与学校机房。 amd64 支持 u 盘 / 双系统 desktop-intel 6 gb 8–16 gb"
             >
-              <td class="hw-cell-device" data-label="设备与说明">
+              <td class="hw-cell-device" data-label="设备">
                 <div class="hw-device-name">Intel 台式电脑（办公与机房）</div>
                 <p class="hw-device-note">即插即用网口、打印机、USB 音频与双屏显示，适合办公与学校机房。</p>
               </td>
-              <td class="hw-cell-platform" data-label="CPU / GPU">
-                <span>Intel Core i3 / i5 / i7 / i9 (Gen 6–14) · UHD / Arc</span>
-              </td>
-              <td class="hw-cell-mem" data-label="内存（最低 → 推荐）">
-                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 8–16 GB</span>
-              </td>
-              <td class="hw-cell-build" data-label="ISO 与方式">
+              <td class="hw-cell-platform" data-label="芯片">Intel Core i3 / i5 / i7 / i9 (Gen 6–14) · UHD / Arc</td>
+              <td class="hw-cell-mem" data-label="内存">6 GB–8–16 GB</td>
+              <td class="hw-cell-build" data-label="ISO">
                 <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘直装 / 双系统</span>
+                <span class="hw-method-text">U 盘 / 双系统</span>
               </td>
               <td class="hw-cell-status" data-label="状态">
-                <span class="hw-status hw-status-supported">标准支持</span>
+                <span class="hw-status hw-status-supported">支持</span>
               </td>
-              <td class="hw-cell-action" data-label="选择">
+              <td class="hw-cell-action">
                 <button
                   type="button"
                   class="hw-select-btn"
                   data-select-device
                   data-arch="amd64"
-                  data-default-label="选 amd64"
-                  data-selected-label="已选择"
-                >选 amd64</button>
+                  data-default-label="amd64"
+                  data-selected-label="已选"
+                >amd64</button>
               </td>
             </tr>
             <tr
@@ -627,35 +579,31 @@
               data-arch="amd64"
               data-device-id="minipc-intel-n100"
               data-device-name="Intel 迷你主机（N100 / N200 / Core U）"
-              data-method-label="U 盘直装 / 双系统"
-              data-search-haystack="intel 迷你主机（n100 / n200 / core u） intel mini pc (n100 / n200 / core u) intel n100 / n200 or core i3 / i5 u · intel uhd 静音省电且支持 intel va-api 视频解码，适合学习桌与财务工位。 amd64 标准支持 u 盘直装 / 双系统 desktop-intel 8 gb 16 gb"
+              data-method-label="U 盘 / 双系统"
+              data-search-haystack="intel 迷你主机（n100 / n200 / core u） intel mini pc (n100 / n200 / core u) intel n100 / n200 or core i3 / i5 u · intel uhd 静音省电且支持 intel va-api 视频解码，适合学习桌与财务工位。 amd64 支持 u 盘 / 双系统 desktop-intel 8 gb 16 gb"
             >
-              <td class="hw-cell-device" data-label="设备与说明">
+              <td class="hw-cell-device" data-label="设备">
                 <div class="hw-device-name">Intel 迷你主机（N100 / N200 / Core U）</div>
                 <p class="hw-device-note">静音省电且支持 Intel VA-API 视频解码，适合学习桌与财务工位。</p>
               </td>
-              <td class="hw-cell-platform" data-label="CPU / GPU">
-                <span>Intel N100 / N200 or Core i3 / i5 U · Intel UHD</span>
-              </td>
-              <td class="hw-cell-mem" data-label="内存（最低 → 推荐）">
-                <span class="hw-mem-main">8 GB</span><span class="hw-mem-sub">→ 16 GB</span>
-              </td>
-              <td class="hw-cell-build" data-label="ISO 与方式">
+              <td class="hw-cell-platform" data-label="芯片">Intel N100 / N200 or Core i3 / i5 U · Intel UHD</td>
+              <td class="hw-cell-mem" data-label="内存">8 GB–16 GB</td>
+              <td class="hw-cell-build" data-label="ISO">
                 <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘直装 / 双系统</span>
+                <span class="hw-method-text">U 盘 / 双系统</span>
               </td>
               <td class="hw-cell-status" data-label="状态">
-                <span class="hw-status hw-status-supported">标准支持</span>
+                <span class="hw-status hw-status-supported">支持</span>
               </td>
-              <td class="hw-cell-action" data-label="选择">
+              <td class="hw-cell-action">
                 <button
                   type="button"
                   class="hw-select-btn"
                   data-select-device
                   data-arch="amd64"
-                  data-default-label="选 amd64"
-                  data-selected-label="已选择"
-                >选 amd64</button>
+                  data-default-label="amd64"
+                  data-selected-label="已选"
+                >amd64</button>
               </td>
             </tr>
             <tr
@@ -665,35 +613,31 @@
               data-arch="amd64"
               data-device-id="pc-amd-ryzen-desktop"
               data-device-name="AMD 锐龙台式机与 APU（AM4 / AM5）"
-              data-method-label="U 盘直装 / 双系统"
-              data-search-haystack="amd 锐龙台式机与 apu（am4 / am5） amd ryzen desktop pc &amp; apu (am4 / am5) amd ryzen 3 / 5 / 7 (1000–8000g) · radeon vega / rdna 成熟稳定的 am4/am5 平台与原生 amdgpu，多核性能强劲。 amd64 标准支持 u 盘直装 / 双系统 ryzen 6 gb 16 gb"
+              data-method-label="U 盘 / 双系统"
+              data-search-haystack="amd 锐龙台式机与 apu（am4 / am5） amd ryzen desktop pc &amp; apu (am4 / am5) amd ryzen 3 / 5 / 7 (1000–8000g) · radeon vega / rdna 成熟稳定的 am4/am5 平台与原生 amdgpu，多核性能强劲。 amd64 支持 u 盘 / 双系统 ryzen 6 gb 16 gb"
             >
-              <td class="hw-cell-device" data-label="设备与说明">
+              <td class="hw-cell-device" data-label="设备">
                 <div class="hw-device-name">AMD 锐龙台式机与 APU（AM4 / AM5）</div>
                 <p class="hw-device-note">成熟稳定的 AM4/AM5 平台与原生 AMDGPU，多核性能强劲。</p>
               </td>
-              <td class="hw-cell-platform" data-label="CPU / GPU">
-                <span>AMD Ryzen 3 / 5 / 7 (1000–8000G) · Radeon Vega / RDNA</span>
-              </td>
-              <td class="hw-cell-mem" data-label="内存（最低 → 推荐）">
-                <span class="hw-mem-main">6 GB</span><span class="hw-mem-sub">→ 16 GB</span>
-              </td>
-              <td class="hw-cell-build" data-label="ISO 与方式">
+              <td class="hw-cell-platform" data-label="芯片">AMD Ryzen 3 / 5 / 7 (1000–8000G) · Radeon Vega / RDNA</td>
+              <td class="hw-cell-mem" data-label="内存">6 GB–16 GB</td>
+              <td class="hw-cell-build" data-label="ISO">
                 <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘直装 / 双系统</span>
+                <span class="hw-method-text">U 盘 / 双系统</span>
               </td>
               <td class="hw-cell-status" data-label="状态">
-                <span class="hw-status hw-status-supported">标准支持</span>
+                <span class="hw-status hw-status-supported">支持</span>
               </td>
-              <td class="hw-cell-action" data-label="选择">
+              <td class="hw-cell-action">
                 <button
                   type="button"
                   class="hw-select-btn"
                   data-select-device
                   data-arch="amd64"
-                  data-default-label="选 amd64"
-                  data-selected-label="已选择"
-                >选 amd64</button>
+                  data-default-label="amd64"
+                  data-selected-label="已选"
+                >amd64</button>
               </td>
             </tr>
             <tr
@@ -703,162 +647,97 @@
               data-arch="amd64"
               data-device-id="pc-workstation-local-ai"
               data-device-name="Intel / 锐龙工作站 + 独立显卡"
-              data-method-label="U 盘直装 / 双系统"
-              data-search-haystack="intel / 锐龙工作站 + 独立显卡 intel / ryzen workstation + discrete gpu intel gen 10+ / ryzen 5000–9000 · radeon rx / nvidia rtx 专为高速本地 ai 打造。radeon rx 开箱即用；nvidia 显卡在 nidohub 一键启用驱动。 amd64 注意事项 u 盘直装 / 双系统 desktop-intel ryzen 16 gb 32 gb+"
+              data-method-label="U 盘 / 双系统"
+              data-search-haystack="intel / 锐龙工作站 + 独立显卡 intel / ryzen workstation + discrete gpu intel gen 10+ / ryzen 5000–9000 · radeon rx / nvidia rtx 专为高速本地 ai 打造。radeon rx 开箱即用；nvidia 显卡在 nidohub 一键启用驱动。 amd64 注意 u 盘 / 双系统 desktop-intel ryzen 16 gb 32 gb+"
             >
-              <td class="hw-cell-device" data-label="设备与说明">
+              <td class="hw-cell-device" data-label="设备">
                 <div class="hw-device-name">Intel / 锐龙工作站 + 独立显卡</div>
                 <p class="hw-device-note">专为高速本地 AI 打造。Radeon RX 开箱即用；NVIDIA 显卡在 NidoHub 一键启用驱动。</p>
               </td>
-              <td class="hw-cell-platform" data-label="CPU / GPU">
-                <span>Intel Gen 10+ / Ryzen 5000–9000 · Radeon RX / NVIDIA RTX</span>
-              </td>
-              <td class="hw-cell-mem" data-label="内存（最低 → 推荐）">
-                <span class="hw-mem-main">16 GB</span><span class="hw-mem-sub">→ 32 GB+</span>
-              </td>
-              <td class="hw-cell-build" data-label="ISO 与方式">
+              <td class="hw-cell-platform" data-label="芯片">Intel Gen 10+ / Ryzen 5000–9000 · Radeon RX / NVIDIA RTX</td>
+              <td class="hw-cell-mem" data-label="内存">16 GB–32 GB+</td>
+              <td class="hw-cell-build" data-label="ISO">
                 <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘直装 / 双系统</span>
+                <span class="hw-method-text">U 盘 / 双系统</span>
               </td>
               <td class="hw-cell-status" data-label="状态">
-                <span class="hw-status hw-status-caution">注意事项</span>
+                <span class="hw-status hw-status-caution">注意</span>
               </td>
-              <td class="hw-cell-action" data-label="选择">
+              <td class="hw-cell-action">
                 <button
                   type="button"
                   class="hw-select-btn"
                   data-select-device
                   data-arch="amd64"
-                  data-default-label="选 amd64"
-                  data-selected-label="已选择"
-                >选 amd64</button>
+                  data-default-label="amd64"
+                  data-selected-label="已选"
+                >amd64</button>
               </td>
             </tr>
             </tbody>
           </table>
-          <p class="hw-empty" data-hw-empty hidden>没有匹配的设备，请清空搜索或选择“全部”。</p>
+          <p class="hw-empty" data-hw-empty hidden>没有匹配的设备。</p>
         </div>
       </div>
     </section>
 
-    <section class="band" id="guide">
-      <div class="wrap split">
-        <div>
-          <h2>快速开始</h2>
-          <ol class="step-list">
-            <li>
-              <span class="step-idx">01</span>
-              <div>
-                <strong>制作启动 U 盘或虚拟机</strong>
-                <span>用 Etcher、Rufus 或 Ventoy 写入 8 GB+ U 盘，或在开启 UEFI 的虚拟机中启动。</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-idx">02</span>
-              <div>
-                <strong>选择你的语言</strong>
-                <span>默认英文启动，安装第一步即可选择简体中文与键盘布局。</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-idx">03</span>
-              <div>
-                <strong>连接 AI 或离线使用</strong>
-                <span>接入已有 AI、启用本地模型或完全跳过。更新都在 NidoHub 中完成。</span>
-              </div>
-            </li>
-          </ol>
-        </div>
+    <section class="hw-guide-band" id="guide">
+      <div class="wrap">
+        <h2 class="hw-guide-title">三步开始</h2>
+        <ol class="hw-steps">
+          <li class="hw-step">
+            <span class="step-idx">01</span>
+            <strong>制作 U 盘或虚拟机</strong>
+            <span>8 GB+ U 盘（Etcher、Rufus、Ventoy）或 UEFI 虚拟机。</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">02</span>
+            <strong>选择语言</strong>
+            <span>首屏选择简体中文与键盘布局。</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">03</span>
+            <strong>开始工作</strong>
+            <span>接入 AI 或离线使用，在 NidoHub 保持更新。</span>
+          </li>
+        </ol>
 
-        <div>
-          <h2>安装前准备</h2>
-          <div class="preflight-list">
-            <div class="preflight-item">
-              <h3>备份与制作启动盘</h3>
-              <p>准备 8 GB+ U 盘（Etcher、Rufus 或 Ventoy），分区前先备份重要数据。</p>
+        <details class="hw-notes-drawer">
+          <summary>BIOS、Windows 与 Mac T2 说明</summary>
+          <div class="hw-notes-grid">
+            <div class="hw-note-item">
+              <strong>Windows</strong>
+              <span>关闭 BitLocker 与快速启动；BIOS 硬盘模式设为 AHCI。</span>
             </div>
-            <div class="preflight-item">
-              <h3>Windows BIOS / UEFI</h3>
-              <p>在 Windows 中关闭 BitLocker 与快速启动，BIOS 硬盘模式设为 AHCI（非 RAID/RST）。</p>
+            <div class="hw-note-item">
+              <strong>MacBook</strong>
+              <span>T2 机型关闭安全启动；M1–M4 请使用虚拟机。</span>
             </div>
-            <div class="preflight-item">
-              <h3>MacBook 与独立显卡</h3>
-              <p>T2 Mac 需关闭安全启动；M1–M4 通过虚拟机运行；NVIDIA 独显安装后在 NidoHub 启用驱动。</p>
+            <div class="hw-note-item">
+              <strong>NVIDIA</strong>
+              <span>首次进入系统后在 NidoHub 开启驱动。</span>
             </div>
           </div>
-        </div>
+        </details>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand footer-brand-link" href="/zh">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
-          <defs>
-            <linearGradient id="nidoBgZHHwFooter" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1E293B" />
-              <stop offset="100%" stop-color="#0B1120" />
-            </linearGradient>
-            <linearGradient id="nidoAmberZHHwFooter" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FBBF24" />
-              <stop offset="100%" stop-color="#EA580C" />
-            </linearGradient>
-            <linearGradient id="nidoEmeraldZHHwFooter" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#059669" />
-              <stop offset="100%" stop-color="#34D399" />
-            </linearGradient>
-          </defs>
-          <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#nidoBgZHHwFooter)" stroke="#334155" stroke-width="4" />
-          <rect x="64" y="64" width="28" height="128" rx="14" fill="url(#nidoEmeraldZHHwFooter)" />
-          <rect x="164" y="64" width="28" height="128" rx="14" fill="#E2E8F0" />
-          <path d="M78 78 L178 178" stroke="url(#nidoAmberZHHwFooter)" stroke-width="30" stroke-linecap="round" />
-          <circle cx="178" cy="78" r="11" fill="#FBBF24" />
-        </svg>
-            <span>NidoOS</span>
-          </a>
-          <p>面向学习与办公的纯净无广告桌面系统。</p>
-          <a class="footer-cta" href="#get-iso">支持设备与下载</a>
-        </div>
-
-        <div class="footer-col">
-          <h3>产品</h3>
-          <a href="/zh/#features">特性</a>
-          <a href="/zh/hardware">支持设备</a>
-          <a href="/zh/#releases">版本</a>
-          <a href="https://apt.nido-holdings.com/">APT 仓库</a>
-        </div>
-
-        <div class="footer-col">
-          <h3>资源</h3>
-          <a href="https://github.com/stevedat/NidoOS">GitHub</a>
-          <a href="https://github.com/stevedat/NidoOS/issues">反馈</a>
-          <a href="https://github.com/stevedat/NidoOS/discussions">讨论</a>
+      <div class="footer-row">
+        <span class="footer-version">NidoOS <span data-release-version>0.2.1</span></span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/zh/hardware">设备</a>
+          <a href="https://github.com/stevedat/Nido_OS" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/stevedat/Nido_OS/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">更新日志</a>
+          <a href="https://apt.nido-holdings.com/" target="_blank" rel="noopener noreferrer">APT</a>
+          <a href="https://github.com/stevedat/Nido_OS/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a>
+          <a href="https://github.com/stevedat/Nido_OS/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">安全</a>
           <a href="/en/rss.xml">RSS</a>
-          <a href="mailto:contact@nido-holdings.com">contact@nido-holdings.com</a>
-        </div>
-
-        <div class="footer-col footer-langs">
-          <h3>语言</h3>
-          <div class="footer-lang-grid">
-          <a href="/hardware" lang="en">English</a>
-          <a href="/vi/hardware" lang="vi">Tiếng Việt</a>
-          <a href="/ja/hardware" lang="ja">日本語</a>
-          <a href="/ko/hardware" lang="ko">한국어</a>
-          <a href="/zh/hardware" lang="zh" aria-current="page" class="active">简体中文</a>
-          <a href="/de/hardware" lang="de">Deutsch</a>
-          <a href="/fr/hardware" lang="fr">Français</a>
-          <a href="/es/hardware" lang="es">Español</a>
-          </div>
-        </div>
+        </nav>
       </div>
-
-      <div class="footer-legal">
-        <span>Nido Holdings &middot; <a href="https://nido-holdings.com">nido-holdings.com</a></span>
-        <span>基于 Ubuntu LTS 的独立 Linux 发行版，与 Canonical Ltd. 无关。Ubuntu 为 Canonical Ltd. 注册商标。</span>
-      </div>
+      <p class="footer-legal">Nido Holdings &mdash; 基于 Ubuntu LTS 的独立 Linux 发行版，与 Canonical Ltd. 无关。</p>
     </div>
   </footer>
 

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#F3F5F2" />
+  <meta name="theme-color" content="#F6F7F5" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <title>NidoOS — 공부와 업무에 집중하는 깔끔한 데스크톱 OS</title>
-  <meta name="description" content="광고 없는 무료 데스크톱 OS. NidoOffice, 쓰던 AI(Claude·ChatGPT·Gemini·로컬 AI) 간편 연결, 보안과 백업까지 바로 사용하세요." />
+  <title>NidoOS — 고요한 데스크톱 OS</title>
+  <meta name="description" content="광고 없는 무료 데스크톱 OS. NidoOffice와 쓰던 AI를 방해 없이." />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/ko" />
   <link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/" />
   <link rel="alternate" hreflang="vi" href="https://nidoos.nido-holdings.com/vi" />
@@ -23,8 +23,8 @@
   <meta property="og:site_name" content="NidoOS" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nidoos.nido-holdings.com/ko" />
-  <meta property="og:title" content="NidoOS — 공부와 업무에 집중하는 깔끔한 데스크톱 OS" />
-  <meta property="og:description" content="광고 없는 무료 데스크톱 OS. NidoOffice, 쓰던 AI(Claude·ChatGPT·Gemini·로컬 AI) 간편 연결, 보안과 백업까지 바로 사용하세요." />
+  <meta property="og:title" content="NidoOS — 고요한 데스크톱 OS" />
+  <meta property="og:description" content="광고 없는 무료 데스크톱 OS. NidoOffice와 쓰던 AI를 방해 없이." />
   <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -76,33 +76,26 @@
         <span>NidoOS</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#features">기능</a>
-        <a href="/ko/hardware">지원 기기</a>
-        <a href="#releases">릴리스</a>
-      </nav>
-
       <div class="nav-controls">
-        <a class="icon-btn" href="https://github.com/stevedat/NidoOS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <a href="/ko/hardware" class="nav-link">지원 기기</a>
+
+        <a class="icon-btn" href="https://github.com/stevedat/Nido_OS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
           </svg>
         </a>
 
-        <button type="button" class="icon-btn" data-theme-toggle aria-label="라이트/다크 전환" title="라이트/다크 전환">
-          <svg data-icon-moon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="테마 전환" title="테마 전환">
+          <svg data-icon-moon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
-          <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
             <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
         </button>
 
         <details class="lang-menu" data-lang-menu>
           <summary aria-label="언어">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
             <span>KO</span>
           </summary>
           <ul class="lang-list" role="menu">
@@ -116,38 +109,32 @@
               <li><a href="/es" lang="es"><span>Español</span><span class="lang-code">ES</span></a></li>
           </ul>
         </details>
-
-        <a class="nav-cta" href="/ko/hardware">NidoOS 받기</a>
       </div>
     </div>
   </header>
 
   <main>
     <section class="hero" id="overview">
-      <div class="wrap">
+      <div class="wrap hero-wrap">
         <div class="hero-copy">
-          <p class="hero-meta">NidoOS <strong data-release-version>0.2.1</strong> · 무료 데스크톱 OS</p>
-          <h1>공부와 업무에 집중하는 데스크톱</h1>
-          <p class="hero-sub">광고도 번잡함도 없이. NidoOffice와 쓰던 AI를 켜자마자 바로 쓰세요.</p>
-
-          <div class="hero-actions">
-            <a class="btn-primary" href="/ko/hardware">내 기기 확인하기</a>
-            <a class="btn-secondary" href="#features">기능 보기</a>
-          </div>
+          <h1>고요하게, 일에 집중.</h1>
+          <p class="hero-sub">오피스와 AI, 불필요한 소음 없이.</p>
         </div>
 
-        <figure class="hero-stage">
-          <div class="media-stage" data-media-stage="hero" data-clip="hero">
+        <div class="stage-wrap">
+          <div class="media-stage" data-media-stage="feature" data-clip="desktop">
             <img
               class="stage-poster"
+              data-feature-poster
               src="/assets/screenshots/en/desktop.webp"
               width="1280"
               height="800"
               fetchpriority="high"
-              alt="NidoOffice, NidoAI, NidoHub이 실행된 NidoOS"
+              alt="깔끔한 NidoOS 데스크톱"
             />
             <video
               class="stage-video"
+              data-feature-video
               muted
               loop
               playsinline
@@ -164,244 +151,92 @@
               aria-label="일시정지"
               hidden
             >
-              <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
-              <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
+              <svg data-icon-pause width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+              <svg data-icon-play width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
             </button>
           </div>
-        </figure>
-      </div>
-    </section>
 
-    <section class="band" id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>매일의 작업을 가볍게</h2>
-        </div>
-
-        <div class="feature-showcase">
-          <div class="feature-list" role="tablist" aria-label="핵심 기능">
+          <div class="touch-dock-wrap" id="touch">
+            <div class="capsule-dock" role="tablist" aria-label="화면 미리보기">
             <button
               type="button"
-              class="feature-item"
+              class="capsule-tab"
               role="tab"
               aria-selected="true"
-              data-feature-btn
-              data-clip="office"
-              data-poster="nidooffice"
-              data-alt="NidoOffice 문서 및 스프레드시트 화면"
-            >
-              <span class="feature-item-title">모든 문서를 NidoOffice 하나로</span>
-              <span class="feature-item-desc">Word, Excel, PowerPoint, PDF, Markdown, 세무 서식까지 — 템플릿과 AI 기본 포함.</span>
-            </button>
-            <button
-              type="button"
-              class="feature-item"
-              role="tab"
-              aria-selected="false"
-              data-feature-btn
-              data-clip="ai"
-              data-poster="nidohub-ai"
-              data-alt="Claude, ChatGPT, Gemini, 로컬 AI가 연결된 NidoAI"
-            >
-              <span class="feature-item-title">쓰던 AI를 그대로 연결</span>
-              <span class="feature-item-desc">Claude, ChatGPT, Gemini 또는 로컬 AI를 한 번 연결해 모든 앱에서 사용하세요.</span>
-            </button>
-            <button
-              type="button"
-              class="feature-item"
-              role="tab"
-              aria-selected="false"
-              data-feature-btn
-              data-clip="hub"
-              data-poster="about"
-              data-alt="보안, 백업, 앱 카탈로그를 관리하는 NidoHub"
-            >
-              <span class="feature-item-title">깔끔한 보안, 백업 및 앱 관리</span>
-              <span class="feature-item-desc">기본 보안, 간편 백업, 안정적인 업데이트, 인기 앱 원클릭 설치를 한곳에서.</span>
-            </button>
-            <button
-              type="button"
-              class="feature-item"
-              role="tab"
-              aria-selected="false"
+              tabindex="0"
               data-feature-btn
               data-clip="desktop"
               data-poster="desktop"
-              data-alt="광고 없는 깔끔한 NidoOS 데스크톱"
-            >
-              <span class="feature-item-title">켜는 순간 학습과 업무 시작</span>
-              <span class="feature-item-desc">광고 없음, 추적 없음, 가벼운 속도. 노트북을 열면 바로 집중할 수 있습니다.</span>
-            </button>
-          </div>
-
-          <div class="feature-stage-col">
-            <div class="media-stage feature-stage" data-media-stage="feature" data-clip="office">
-              <img
-                class="stage-poster"
-                data-feature-poster
-                src="/assets/screenshots/en/nidooffice.webp"
-                width="1280"
-                height="800"
-                loading="lazy"
-                alt="NidoOffice 문서 및 스프레드시트 화면"
-              />
-              <video
-                class="stage-video"
-                data-feature-video
-                muted
-                loop
-                playsinline
-                preload="none"
-                poster="/assets/screenshots/en/nidooffice.webp"
-                aria-hidden="true"
-              ></video>
-              <button
-                type="button"
-                class="stage-playback-btn"
-                data-playback-toggle
-                data-pause-label="일시정지"
-                data-play-label="재생"
-                aria-label="일시정지"
-                hidden
-              >
-                <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
-                <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20" /></svg>
-              </button>
+              data-desc="광고 없음. 추적 없음. 열면 바로 집중."
+              data-alt="깔끔한 NidoOS 데스크톱"
+            >데스크톱</button>
+            <button
+              type="button"
+              class="capsule-tab"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-feature-btn
+              data-clip="office"
+              data-poster="nidooffice"
+              data-desc="문서, 시트, 슬라이드, PDF와 AI를 한 창에서."
+              data-alt="NidoOffice 문서 편집 화면"
+            >NidoOffice</button>
+            <button
+              type="button"
+              class="capsule-tab"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-feature-btn
+              data-clip="ai"
+              data-poster="nidohub-ai"
+              data-desc="Claude, ChatGPT, Gemini, 로컬 AI를 모든 앱에서."
+              data-alt="클라우드 및 로컬 AI가 연결된 NidoAI"
+            >NidoAI</button>
+            <button
+              type="button"
+              class="capsule-tab"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-feature-btn
+              data-clip="hub"
+              data-poster="about"
+              data-desc="보안, 백업, 업데이트와 앱 설치를 한곳에서."
+              data-alt="NidoHub 시스템 관리 화면"
+            >NidoHub</button>
             </div>
+            <p class="touch-caption" data-feature-caption aria-live="polite">광고 없음. 추적 없음. 열면 바로 집중.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band" id="compatibility">
-      <div class="wrap split compat-teaser">
-        <div class="compat-teaser-lead">
-          <h2>지금 쓰는 컴퓨터에서 가볍게</h2>
-          <p class="prose">Intel Core 6세대 또는 AMD Ryzen 1000, 최소 6 GB RAM부터 지원합니다.</p>
-          <a class="btn-primary compat-cta" href="/ko/hardware">12가지 지원 구성 보기</a>
-        </div>
-
-        <div class="compat-rows">
-            <div class="compat-row">
-              <h3>MacBook</h3>
-              <p>Intel 2015–2020(직접 설치) · Apple Silicon M1–M4(VM).</p>
-            </div>
-            <div class="compat-row">
-              <h3>Windows 노트북</h3>
-              <p>Dell, HP, ThinkPad, ASUS, Acer (Intel &amp; Ryzen).</p>
-            </div>
-            <div class="compat-row">
-              <h3>Intel PC · 미니 PC</h3>
-              <p>Core 6–14세대, Core Ultra 및 N100/N200 미니 PC.</p>
-            </div>
-            <div class="compat-row">
-              <h3>AMD Ryzen PC</h3>
-              <p>AM4/AM5 데스크톱, Radeon APU, 외장 GPU 로컬 AI 구성.</p>
-            </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="releases">
-      <div class="wrap split">
-        <div>
-          <h2>릴리스 0.2.1</h2>
-          <ul class="release-bullets">
-            <li><code>amd64</code>·<code>arm64</code> 설치 이미지, SHA-256 및 패키지 목록.</li>
-            <li>Word, Excel, PowerPoint, PDF, 템플릿 및 AI를 품은 NidoOffice.</li>
-            <li>Claude, ChatGPT, Gemini 및 로컬 AI 간편 연결.</li>
-            <li>보안, 백업, 원클릭 앱 설치를 지원하는 NidoHub.</li>
-          </ul>
-          <div class="inline-links">
-            <a href="https://github.com/stevedat/NidoOS/blob/main/CHANGELOG.md">변경 내역</a>
-            <a href="/en/rss.xml">RSS</a>
-            <a href="https://github.com/stevedat/NidoOS/releases">GitHub Releases</a>
-          </div>
-        </div>
-
-        <div>
-          <h2>무료 &amp; 투명한 라이선스</h2>
-          <p class="prose">개인, 학교, 기업 모두 무료로 다운로드, 설치 및 업데이트할 수 있습니다.</p>
-          <p class="prose">시스템 빌드 스크립트는 오픈소스(<strong>Apache 2.0</strong>)입니다. Nido 앱은 NidoOS에서 무료이며 오픈소스 패키지는 원래 라이선스를 따릅니다.</p>
-          <div class="inline-links">
-            <a href="https://github.com/stevedat/NidoOS/blob/main/LICENSE">LICENSE</a>
-            <a href="https://github.com/stevedat/NidoOS/blob/main/THIRD_PARTY_PROVENANCE.md">출처</a>
-            <a href="https://github.com/stevedat/NidoOS/blob/main/docs/SECURITY.md">보안</a>
-            <a href="https://github.com/stevedat/NidoOS/blob/main/CONTRIBUTING.md">기여</a>
-          </div>
-        </div>
+    <section class="ready-section" id="ready">
+      <div class="wrap ready-inner">
+        <h2 class="quiet-heading">지금 쓰는 컴퓨터에서.</h2>
+        <p class="ready-sub">Intel Mac, Windows 노트북, PC, ARM VM — 6 GB RAM부터.</p>
+        <a class="btn-primary" href="/ko/hardware">NidoOS 받기</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand footer-brand-link" href="/ko">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
-          <defs>
-            <linearGradient id="nidoBgKOFooter" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1E293B" />
-              <stop offset="100%" stop-color="#0B1120" />
-            </linearGradient>
-            <linearGradient id="nidoAmberKOFooter" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FBBF24" />
-              <stop offset="100%" stop-color="#EA580C" />
-            </linearGradient>
-            <linearGradient id="nidoEmeraldKOFooter" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#059669" />
-              <stop offset="100%" stop-color="#34D399" />
-            </linearGradient>
-          </defs>
-          <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#nidoBgKOFooter)" stroke="#334155" stroke-width="4" />
-          <rect x="64" y="64" width="28" height="128" rx="14" fill="url(#nidoEmeraldKOFooter)" />
-          <rect x="164" y="64" width="28" height="128" rx="14" fill="#E2E8F0" />
-          <path d="M78 78 L178 178" stroke="url(#nidoAmberKOFooter)" stroke-width="30" stroke-linecap="round" />
-          <circle cx="178" cy="78" r="11" fill="#FBBF24" />
-        </svg>
-            <span>NidoOS</span>
-          </a>
-          <p>학습과 업무를 위한 광고 없는 깔끔한 데스크톱 OS.</p>
-          <a class="footer-cta" href="/ko/hardware">지원 기기 · 다운로드</a>
-        </div>
-
-        <div class="footer-col">
-          <h3>제품</h3>
-          <a href="#features">기능</a>
+      <div class="footer-row">
+        <span class="footer-version">NidoOS <span data-release-version>0.2.1</span></span>
+        <nav class="footer-links" aria-label="Footer">
           <a href="/ko/hardware">지원 기기</a>
-          <a href="#releases">릴리스</a>
-          <a href="https://apt.nido-holdings.com/">APT 저장소</a>
-        </div>
-
-        <div class="footer-col">
-          <h3>리소스</h3>
-          <a href="https://github.com/stevedat/NidoOS">GitHub</a>
-          <a href="https://github.com/stevedat/NidoOS/issues">이슈</a>
-          <a href="https://github.com/stevedat/NidoOS/discussions">토론</a>
+          <a href="https://github.com/stevedat/Nido_OS" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/stevedat/Nido_OS/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">변경 내역</a>
+          <a href="https://apt.nido-holdings.com/" target="_blank" rel="noopener noreferrer">APT</a>
+          <a href="https://github.com/stevedat/Nido_OS/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a>
+          <a href="https://github.com/stevedat/Nido_OS/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">보안</a>
           <a href="/en/rss.xml">RSS</a>
-          <a href="mailto:contact@nido-holdings.com">contact@nido-holdings.com</a>
-        </div>
-
-        <div class="footer-col footer-langs">
-          <h3>언어</h3>
-          <div class="footer-lang-grid">
-          <a href="/" lang="en">English</a>
-          <a href="/vi" lang="vi">Tiếng Việt</a>
-          <a href="/ja" lang="ja">日本語</a>
-          <a href="/ko" lang="ko" aria-current="page" class="active">한국어</a>
-          <a href="/zh" lang="zh">简体中文</a>
-          <a href="/de" lang="de">Deutsch</a>
-          <a href="/fr" lang="fr">Français</a>
-          <a href="/es" lang="es">Español</a>
-          </div>
-        </div>
+        </nav>
       </div>
-
-      <div class="footer-legal">
-        <span>Nido Holdings &middot; <a href="https://nido-holdings.com">nido-holdings.com</a></span>
-        <span>Ubuntu LTS 기반 독립 Linux 배포판이며 Canonical Ltd.와 무관합니다. Ubuntu는 Canonical Ltd.의 등록 상표입니다.</span>
-      </div>
+      <p class="footer-legal">Nido Holdings &mdash; Ubuntu LTS 기반 독립 Linux 배포판(Canonical Ltd.와 무관).</p>
     </div>
   </footer>
 

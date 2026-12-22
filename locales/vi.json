@@ -10,215 +10,164 @@
   "mediaLang": "vi",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-vi.jpg",
   "rssPath": "/vi/rss.xml",
-  "metaTitle": "NidoOS — Hệ điều hành gọn nhẹ cho học tập & công việc",
-  "metaDescription": "Hệ điều hành máy tính miễn phí, không quảng cáo: có sẵn NidoOffice đa định dạng, kết nối AI bạn đang dùng (Claude, ChatGPT, Gemini, AI cục bộ), bảo mật và sao lưu gọn trong NidoHub.",
+  "metaTitle": "NidoOS — Hệ điều hành tĩnh tại",
+  "metaDescription": "Hệ điều hành máy tính miễn phí, không quảng cáo. Có sẵn NidoOffice và AI bạn đang dùng.",
   "nav": {
     "homeLabel": "Trang chủ NidoOS",
-    "features": "Tính năng",
     "hardware": "Thiết bị",
-    "releases": "Phiên bản",
-    "github": "GitHub",
-    "cta": "Tải NidoOS",
-    "themeLabel": "Chuyển giao diện sáng tối",
-    "langLabel": "Chọn ngôn ngữ"
+    "themeLabel": "Đổi sáng tối",
+    "langLabel": "Ngôn ngữ"
   },
   "hero": {
-    "meta": "NidoOS {version} · Miễn phí",
-    "title": "Gọn gàng, tĩnh tại để tập trung làm việc",
-    "sub": "Không quảng cáo, không rườm rà. Có sẵn NidoOffice và AI bạn đang dùng ngay khi mở máy.",
-    "primaryCta": "Chọn thiết bị & cài đặt",
-    "secondaryCta": "Xem tính năng",
-    "archAmd64": "PC & Mac Intel (amd64)",
-    "archArm64": "Apple Silicon VM & ARM (arm64)",
-    "downloadBtn": "Tải ISO",
-    "verifySummary": "Mã SHA-256 & tệp kiểm chứng",
-    "copySha": "Sao chép SHA-256",
-    "copyCmd": "Sao chép lệnh",
-    "copied": "Đã sao chép",
-    "pkgManifestLabel": "Danh sách gói (.manifest)",
-    "aptLabel": "Kho APT",
-    "heroVideoAlt": "Màn hình NidoOS với NidoOffice, NidoAI và NidoHub",
-    "heroCaption": ""
+    "title": "Tĩnh tại để làm việc.",
+    "sub": "Văn phòng và AI, không gì làm phiền.",
+    "primaryCta": "Tải NidoOS",
+    "secondaryCta": "Xem qua",
+    "heroVideoAlt": "Không gian làm việc NidoOS"
   },
-  "features": {
-    "title": "Đủ dùng ngay, không gì làm phiền",
-    "sub": "",
-    "listLabel": "Tính năng chính",
+  "touch": {
+    "title": "Chạm để xem.",
+    "listLabel": "Trải nghiệm không gian làm việc",
     "pauseVideo": "Tạm dừng",
     "playVideo": "Phát tiếp",
     "items": [
       {
+        "id": "desktop",
+        "poster": "desktop",
+        "label": "Màn hình",
+        "desc": "Không quảng cáo. Không theo dõi. Mở máy là làm việc.",
+        "alt": "Màn hình NidoOS gọn gàng"
+      },
+      {
         "id": "office",
         "poster": "nidooffice",
-        "title": "NidoOffice cho mọi tài liệu",
-        "desc": "Word, Excel, PowerPoint, PDF, hồ sơ thuế — có sẵn kho mẫu, ký số và AI hỗ trợ trực tiếp.",
-        "alt": "NidoOffice chỉnh sửa tài liệu và bảng tính kèm trợ lý AI"
+        "label": "NidoOffice",
+        "desc": "Word, Excel, Slide, PDF và AI trong một cửa sổ.",
+        "alt": "NidoOffice soạn thảo tài liệu kèm trợ lý AI"
       },
       {
         "id": "ai",
         "poster": "nidohub-ai",
-        "title": "Dùng ngay AI bạn đang có",
-        "desc": "Kết nối Claude, ChatGPT, Gemini hoặc AI cục bộ một lần, dùng xuyên suốt mọi ứng dụng.",
-        "alt": "NidoAI kết nối Claude, ChatGPT, Gemini và AI cục bộ"
+        "label": "NidoAI",
+        "desc": "Dùng Claude, ChatGPT, Gemini hoặc AI cục bộ xuyên suốt.",
+        "alt": "NidoAI kết nối AI đám mây và AI cục bộ"
       },
       {
         "id": "hub",
         "poster": "about",
-        "title": "Sạch sẽ, bảo mật & dễ quản lý",
-        "desc": "Bảo mật sẵn sàng, sao lưu an toàn, cập nhật ổn định và kho ứng dụng cài một chạm.",
-        "alt": "NidoHub quản lý bảo mật, sao lưu và kho ứng dụng"
-      },
-      {
-        "id": "desktop",
-        "poster": "desktop",
-        "title": "Sẵn sàng học tập và làm việc",
-        "desc": "Không quảng cáo, không theo dõi, nhẹ máy. Mở lên là tập trung làm việc ngay.",
-        "alt": "Màn hình NidoOS gọn gàng không quảng cáo"
+        "label": "NidoHub",
+        "desc": "Bảo mật, sao lưu, cập nhật và ứng dụng tại một nơi.",
+        "alt": "NidoHub quản lý hệ thống và ứng dụng"
       }
     ]
   },
-  "compatTeaser": {
-    "title": "Chạy gọn trên máy bạn đang có",
-    "sub": "Từ Intel Core thế hệ 6 hoặc AMD Ryzen 1000, tối thiểu 6 GB RAM.",
-    "cta": "Xem 12 cấu hình hỗ trợ",
-    "families": [
-      {
-        "title": "MacBook",
-        "desc": "Intel 2015–2020 (cài trực tiếp) · Apple Silicon M1–M4 (máy ảo)."
-      },
-      {
-        "title": "Laptop Windows",
-        "desc": "Dell, HP, ThinkPad, ASUS, Acer (chip Intel & Ryzen)."
-      },
-      {
-        "title": "PC & Mini PC Intel",
-        "desc": "Core thế hệ 6–14, Core Ultra và Mini PC N100/N200."
-      },
-      {
-        "title": "PC AMD Ryzen",
-        "desc": "Desktop AM4/AM5, APU Radeon và máy trạm AI có GPU rời."
-      }
-    ]
-  },
-  "install": {
-    "stepsTitle": "Cài đặt nhanh",
-    "steps": [
-      {
-        "title": "Tạo USB hoặc máy ảo",
-        "desc": "Ghi ISO vào USB từ 8 GB (Etcher, Rufus, Ventoy) hoặc chạy trên máy ảo bật UEFI."
-      },
-      {
-        "title": "Chọn tiếng Việt",
-        "desc": "Chọn Tiếng Việt ở bước đầu trình cài đặt; có sẵn Telex/VNI và ký số USB Token."
-      },
-      {
-        "title": "Dùng AI hoặc ngoại tuyến",
-        "desc": "Kết nối AI bạn có, chạy ngoại tuyến hoặc bỏ qua. Cập nhật gọn trong NidoHub."
-      }
-    ]
+  "ready": {
+    "title": "Chạy trên máy bạn đang có.",
+    "sub": "MacBook Intel, laptop Windows, PC và máy ảo ARM — từ 6 GB RAM.",
+    "cta": "Chọn thiết bị & tải về"
   },
   "hardwarePage": {
-    "metaTitle": "Thiết bị hỗ trợ & Tải NidoOS",
-    "metaDescription": "Tra cứu 12 cấu hình MacBook, laptop Windows, PC Intel Gen 6+ & AMD Ryzen (từ 6 GB RAM) và tải đúng bộ cài NidoOS amd64 hoặc arm64.",
-    "title": "Thiết bị hỗ trợ & tải về",
-    "lead": "Chọn đúng dòng máy bên dưới để xem lưu ý phần cứng và tải bản cài phù hợp.",
+    "metaTitle": "Thiết bị & Tải về — NidoOS",
+    "metaDescription": "Tra cứu 12 cấu hình MacBook, laptop Windows, PC Intel/Ryzen và tải đúng bộ cài NidoOS.",
+    "title": "Thiết bị & tải về",
+    "lead": "Chọn máy bên dưới hoặc tải trực tiếp bộ cài.",
+    "downloadTitle": "NidoOS {version}",
+    "selectedHintDefault": "Miễn phí · Nền Ubuntu 26.04 LTS · Chọn máy bên dưới.",
+    "selectedHintActive": "{device} — {arch} ({method})",
+    "archAmd64": "PC & Mac Intel (amd64)",
+    "archArm64": "Apple Silicon VM & ARM (arm64)",
+    "downloadBtn": "Tải ISO",
+    "verifySummary": "Mã SHA-256 & kiểm chứng",
+    "copySha": "Sao chép SHA-256",
+    "copyCmd": "Sao chép lệnh",
+    "copied": "Đã chép",
+    "pkgManifestLabel": "Danh sách gói",
+    "aptLabel": "Kho APT",
     "tiers": [
       {
         "name": "Tối thiểu",
-        "cpu": "Intel Core thế hệ 6+ · AMD Ryzen 1000+ · ARM64 UEFI",
-        "mem": "6 GB RAM · 25 GB SSD",
-        "note": "Web, NidoOffice và AI đám mây."
+        "spec": "6 GB RAM · 25 GB SSD",
+        "note": "Core Gen 6+, Ryzen 1000+, ARM64 UEFI"
       },
       {
-        "name": "Khuyến nghị",
-        "cpu": "Intel Core thế hệ 8+ · AMD Ryzen 3000+ · Apple Silicon (VM)",
-        "mem": "8–16 GB RAM · 40 GB+ NVMe",
-        "note": "Đa nhiệm mượt và mở tệp nặng."
+        "name": "Khuyên dùng",
+        "spec": "8–16 GB RAM · 40 GB NVMe",
+        "note": "Core Gen 8+, Ryzen 3000+, Apple Silicon VM"
       },
       {
         "name": "AI cục bộ",
-        "cpu": "CPU đa nhân + tùy chọn GPU rời AMD / NVIDIA",
-        "mem": "16 GB+ RAM · 50 GB+ SSD",
-        "note": "Chạy mô hình Ollama / Qwen ngoại tuyến."
+        "spec": "16 GB+ RAM · 50 GB SSD",
+        "note": "Ollama / Qwen ngoại tuyến (tùy chọn GPU)"
       }
     ],
-    "downloadTitle": "Bộ cài NidoOS {version}",
-    "selectedHintDefault": "Bấm chọn một cấu hình bên dưới để tự ghép đúng bản cài.",
-    "selectedHintActive": "{device} — {arch} ({method}).",
-    "matrixTitle": "Cấu hình hỗ trợ & kiểm thử",
-    "searchPlaceholder": "Tìm máy hoặc chip (MacBook, HP, Ryzen…)",
-    "emptyState": "Không có cấu hình khớp. Hãy xóa từ khóa hoặc chọn Tất cả.",
-    "reportCta": "Gửi báo cáo kiểm thử trên GitHub",
+    "matrixTitle": "Cấu hình hỗ trợ",
+    "searchPlaceholder": "Tìm máy hoặc chip…",
+    "emptyState": "Không có thiết bị phù hợp.",
+    "reportCta": "Gửi báo cáo trên GitHub",
     "filters": {
       "all": "Tất cả",
       "macbook": "MacBook",
-      "laptop": "Laptop Windows",
+      "laptop": "Laptop",
       "desktop-intel": "PC Intel",
       "ryzen": "AMD Ryzen"
     },
     "columns": {
-      "device": "Dòng máy & ghi chú",
-      "platform": "CPU & GPU",
-      "memory": "RAM (tối thiểu → khuyên dùng)",
-      "build": "ISO & cách chạy",
+      "device": "Thiết bị",
+      "platform": "Chip",
+      "memory": "RAM",
+      "build": "ISO",
       "status": "Trạng thái",
-      "action": "Chọn"
+      "action": ""
     },
     "statuses": {
-      "tested": "Đã kiểm thử",
-      "supported": "Hỗ trợ chuẩn",
-      "caution": "Cần lưu ý"
+      "tested": "Đã thử",
+      "supported": "Hỗ trợ",
+      "caution": "Lưu ý"
     },
     "methods": {
       "bare-metal": "USB / Dual-boot",
-      "vm": "Chỉ máy ảo"
+      "vm": "Máy ảo"
     },
     "useArchBtn": "Dùng {arch}",
-    "usingArchBtn": "Đang chọn",
-    "preflightTitle": "Chuẩn bị trước khi cài",
-    "preflightItems": [
+    "usingArchBtn": "Đã chọn",
+    "stepsTitle": "Ba bước cài đặt",
+    "steps": [
       {
-        "title": "Sao lưu & tạo USB",
-        "desc": "Dùng USB từ 8 GB với Etcher, Rufus hoặc Ventoy và sao lưu dữ liệu quan trọng trước khi chia ổ."
+        "title": "Tạo USB hoặc máy ảo",
+        "desc": "USB từ 8 GB (Etcher, Rufus, Ventoy) hoặc VM bật UEFI."
       },
       {
-        "title": "BIOS / UEFI trên máy Windows",
-        "desc": "Tắt BitLocker và Fast Startup trong Windows; đặt chế độ ổ cứng về AHCI (không dùng RAID/RST)."
+        "title": "Chọn tiếng Việt",
+        "desc": "Chọn ngay màn hình đầu; có sẵn Telex/VNI và ký số."
       },
       {
-        "title": "MacBook & card đồ họa rời",
-        "desc": "Tắt Secure Boot trên Mac chip T2; máy Mac M1–M4 chạy qua máy ảo; bật driver NVIDIA trong NidoHub sau khi cài."
+        "title": "Bắt đầu làm việc",
+        "desc": "Kết nối AI hoặc dùng ngoại tuyến. Cập nhật trong NidoHub."
+      }
+    ],
+    "notesSummary": "Lưu ý BIOS, Windows & Mac T2",
+    "notes": [
+      {
+        "title": "Windows",
+        "desc": "Tắt BitLocker và Fast Startup; đặt ổ đĩa BIOS về AHCI."
+      },
+      {
+        "title": "MacBook",
+        "desc": "Tắt Secure Boot trên Mac T2; Mac M1–M4 chạy qua máy ảo."
+      },
+      {
+        "title": "NVIDIA",
+        "desc": "Bật driver trực tiếp trong NidoHub sau khi cài."
       }
     ]
   },
-  "releases": {
-    "title": "Phiên bản 0.2.1",
-    "bullets": [
-      "Bộ cài <code>amd64</code> &amp; <code>arm64</code> kèm mã kiểm chứng SHA-256 và danh sách gói.",
-      "NidoOffice hỗ trợ Word, Excel, PowerPoint, PDF, kho mẫu và AI tích hợp.",
-      "Kết nối nhanh Claude, ChatGPT, Gemini và AI chạy ngoại tuyến.",
-      "NidoHub gọn nhẹ cho bảo mật, sao lưu và kho ứng dụng một chạm."
-    ],
-    "changelog": "Nhật ký thay đổi",
-    "rss": "RSS",
-    "ghReleases": "GitHub Releases",
-    "licenseTitle": "Miễn phí & minh bạch",
-    "licenseP1": "Miễn phí tải về, cài đặt và cập nhật cho cá nhân, trường học và doanh nghiệp.",
-    "licenseP2": "Mã dựng hệ thống là mã nguồn mở (<strong>Apache 2.0</strong>). Ứng dụng Nido miễn phí trên NidoOS; các gói mã nguồn mở giữ nguyên giấy phép gốc.",
-    "licenseLink": "LICENSE",
-    "provenanceLink": "Nguồn gốc gói",
-    "securityLink": "Bảo mật",
-    "contributingLink": "Đóng góp"
-  },
   "footer": {
-    "tagline": "Hệ điều hành gọn nhẹ, không quảng cáo cho học tập và công việc.",
-    "downloadCta": "Thiết bị & Tải về",
-    "colProduct": "Sản phẩm",
-    "colResources": "Tài nguyên",
-    "colLanguages": "Ngôn ngữ",
-    "issues": "Báo lỗi",
-    "discussions": "Thảo luận",
+    "hardware": "Thiết bị",
+    "changelog": "Nhật ký",
     "apt": "Kho APT",
-    "legal": "Bản phân phối Linux độc lập dựa trên Ubuntu LTS; không liên kết với Canonical Ltd. Ubuntu là nhãn hiệu của Canonical Ltd."
+    "license": "Apache 2.0",
+    "security": "Bảo mật",
+    "rss": "RSS",
+    "legal": "Bản phân phối Linux độc lập dựa trên Ubuntu LTS; không liên kết Canonical Ltd."
   }
 }
