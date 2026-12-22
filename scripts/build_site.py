@@ -624,7 +624,7 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
             </div>
             <p class="hw-lab-note">{esc(lab_note)}</p>
           </details>
-          <a class="hw-report-link" href="{REPO_URL}/discussions" target="_blank" rel="noopener noreferrer">{esc(hw['reportCta'])}</a>
+          <a class="hw-report-link" href="{REPO_URL}/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">{esc(hw['reportCta'])}</a>
         </div>
       </div>
     </section>
