@@ -28,7 +28,6 @@ HARDWARE_DATA_PATH = ROOT / "data" / "hardware.json"
 
 REPO_URL = "https://github.com/stevedat/Nido_OS"
 SITE_URL = "https://nidoos.nido-holdings.com"
-APT_URL = "https://apt.nido-holdings.com/"
 
 LANG_ORDER = ("en", "vi", "ja", "ko", "zh", "de", "fr", "es")
 FILTER_ORDER = ("laptop", "macbook", "desktop-intel", "ryzen")
@@ -221,20 +220,20 @@ def build_header(loc: dict, all_locales: list[dict], *, page_kind: str) -> str:
   </header>"""
 
 
-def build_footer(loc: dict) -> str:
+def build_footer(loc: dict, *, page_kind: str) -> str:
     ft = loc["footer"]
+    hw_link = (
+        ""
+        if page_kind == "hardware"
+        else f'          <a href="{esc(loc["hardwarePath"])}">{esc(ft["hardware"])}</a>\n'
+    )
     return f"""  <footer class="footer">
     <div class="wrap">
       <div class="footer-row">
         <span class="footer-version">NidoOS <span data-release-version>{RELEASE['version']}</span></span>
         <nav class="footer-links" aria-label="Footer">
-          <a href="{esc(loc['hardwarePath'])}">{esc(ft['hardware'])}</a>
-          <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="{REPO_URL}/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">{esc(ft['changelog'])}</a>
-          <a href="{APT_URL}" target="_blank" rel="noopener noreferrer">{esc(ft['apt'])}</a>
+{hw_link}          <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="{REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">{esc(ft['license'])}</a>
-          <a href="{REPO_URL}/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">{esc(ft['security'])}</a>
-          <a href="{esc(loc['rssPath'])}">{esc(ft['rss'])}</a>
         </nav>
       </div>
       <p class="footer-legal">Nido Holdings &mdash; {esc(ft['legal'])}</p>
@@ -304,7 +303,7 @@ def render_home_page(loc: dict, all_locales: list[dict]) -> str:
         json_ld=json_ld,
     )
     header = build_header(loc, all_locales, page_kind="home")
-    footer = build_footer(loc)
+    footer = build_footer(loc, page_kind="home")
 
     return f"""{head}
 <body
@@ -533,7 +532,7 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
         json_ld=json_ld,
     )
     header = build_header(loc, all_locales, page_kind="hardware")
-    footer = build_footer(loc)
+    footer = build_footer(loc, page_kind="hardware")
 
     return f"""{head}
 <body data-page-lang="{esc(lang)}" data-page-kind="hardware">
@@ -578,10 +577,7 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
               </div>
               <div class="verify-links">
                 <a data-checksums-link href="{RELEASE['checksums_url']}">SHA256SUMS.txt</a>
-                <a data-release-manifest-link href="{RELEASE['release_manifest_url']}">release-manifest.json</a>
                 <a data-active-pkg-manifest href="{RELEASE['amd64']['manifest_url']}">{esc(hw['pkgManifestLabel'])}</a>
-                <a href="{RELEASE['cdn_base']}/latest.json">latest.json</a>
-                <a href="{APT_URL}">{esc(hw['aptLabel'])}</a>
               </div>
             </div>
           </details>
