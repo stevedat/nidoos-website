@@ -69,10 +69,10 @@
   "hardwarePage": {
     "metaTitle": "设备与下载 — NidoOS",
     "metaDescription": "查看 12 组 Mac、笔记本、台式机与 ARM 配置并下载 NidoOS。",
-    "title": "设备与下载",
-    "lead": "选择下方设备，或直接下载镜像。",
+    "title": "获取 NidoOS。",
+    "lead": "6 GB 内存 · 25 GB SSD 起 · 免费。",
     "downloadTitle": "NidoOS {version}",
-    "selectedHintDefault": "免费 · 基于 Ubuntu 26.04 LTS · 点击下方机型匹配。",
+    "selectedHintDefault": "NidoOS {version} · 基于 Ubuntu 26.04 LTS",
     "selectedHintActive": "{device} — {arch}（{method}）",
     "archAmd64": "PC 与 Intel Mac (amd64)",
     "archArm64": "Apple Silicon 虚拟机与 ARM (arm64)",
@@ -100,7 +100,7 @@
         "note": "离线 Ollama / Qwen（可选独显）"
       }
     ],
-    "matrixTitle": "支持配置",
+    "matrixTitle": "检查你的设备",
     "searchPlaceholder": "搜索机型或芯片…",
     "emptyState": "没有匹配的设备。",
     "reportCta": "在 GitHub 反馈设备",
@@ -145,7 +145,7 @@
         "desc": "接入 AI 或离线使用，在 NidoHub 保持更新。"
       }
     ],
-    "notesSummary": "BIOS、Windows 与 Mac T2 说明",
+    "notesSummary": "BIOS、Windows、Mac T2 与本地 AI 说明",
     "notes": [
       {
         "title": "Windows",
@@ -158,6 +158,10 @@
       {
         "title": "NVIDIA",
         "desc": "首次进入系统后在 NidoHub 开启驱动。"
+      },
+      {
+        "title": "本地 AI",
+        "desc": "离线运行 Ollama / Qwen 推荐 16 GB+ 内存与 50 GB SSD。"
       }
     ]
   },

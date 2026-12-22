@@ -31,7 +31,7 @@ SITE_URL = "https://nidoos.nido-holdings.com"
 APT_URL = "https://apt.nido-holdings.com/"
 
 LANG_ORDER = ("en", "vi", "ja", "ko", "zh", "de", "fr", "es")
-FILTER_ORDER = ("all", "macbook", "laptop", "desktop-intel", "ryzen")
+FILTER_ORDER = ("laptop", "macbook", "desktop-intel", "ryzen")
 
 # Live promoted v0.2.1 fallback metadata (hydrated live from latest.json at runtime on /hardware)
 RELEASE = {
@@ -389,17 +389,18 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
     lang = loc["lang"]
     hw = loc["hardwarePage"]
     devices = hardware["devices"]
+    default_cat = FILTER_ORDER[0]
 
-    counts: dict[str, int] = {"all": len(devices)}
-    for fk in FILTER_ORDER[1:]:
-        counts[fk] = sum(1 for d in devices if fk in d["categories"])
+    counts: dict[str, int] = {
+        fk: sum(1 for d in devices if fk in d["categories"]) for fk in FILTER_ORDER
+    }
 
     filter_buttons_html = "\n".join(
         f"""            <button
               type="button"
               class="hw-filter-btn"
               data-hw-filter="{esc(fk)}"
-              aria-pressed="{'true' if fk == 'all' else 'false'}"
+              aria-pressed="{'true' if fk == default_cat else 'false'}"
             >
               <span>{esc(hw['filters'][fk])}</span>
               <span class="hw-filter-count">{counts[fk]}</span>
@@ -407,17 +408,7 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
         for fk in FILTER_ORDER
     )
 
-    tiers_html = "\n".join(
-        f"""          <div class="hw-tier">
-            <span class="hw-tier-name">{esc(tier['name'])}</span>
-            <strong class="hw-tier-spec">{esc(tier['spec'])}</strong>
-            <span class="hw-tier-note">{esc(tier['note'])}</span>
-          </div>"""
-        for tier in hw["tiers"]
-    )
-
-    cols = hw["columns"]
-    rows_html = []
+    items_html = []
     for dev in devices:
         model_name = dev["model"].get(lang) or dev["model"]["en"]
         note_text = dev["note"].get(lang) or dev["note"]["en"]
@@ -426,8 +417,11 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
         method_key = dev["method"]
         status_label = hw["statuses"][status_key]
         method_label = hw["methods"][method_key]
-        cats_attr = " ".join(dev["categories"])
+        cats = dev["categories"]
+        cats_attr = " ".join(cats)
+        is_hidden = default_cat not in cats
         btn_label = hw["useArchBtn"].replace("{arch}", arch)
+        ram_text = f"{dev['ramMin']}–{dev['ramRec']}" if dev["ramMin"] != dev["ramRec"] else dev["ramMin"]
         haystack = norm_search(
             " ".join(
                 [
@@ -444,43 +438,39 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
                 ]
             )
         )
-        ram_text = f"{dev['ramMin']}–{dev['ramRec']}" if dev["ramMin"] != dev["ramRec"] else dev["ramMin"]
 
-        rows_html.append(
-            f"""            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="{esc(cats_attr)}"
-              data-arch="{esc(arch)}"
-              data-device-id="{esc(dev['id'])}"
-              data-device-name="{esc(model_name)}"
-              data-method-label="{esc(method_label)}"
-              data-search-haystack="{esc(haystack)}"
-            >
-              <td class="hw-cell-device" data-label="{esc(cols['device'])}">
-                <div class="hw-device-name">{esc(model_name)}</div>
-                <p class="hw-device-note">{esc(note_text)}</p>
-              </td>
-              <td class="hw-cell-platform" data-label="{esc(cols['platform'])}">{esc(dev['chip'])}</td>
-              <td class="hw-cell-mem" data-label="{esc(cols['memory'])}">{esc(ram_text)}</td>
-              <td class="hw-cell-build" data-label="{esc(cols['build'])}">
-                <code class="hw-arch-tag">{esc(arch)}</code>
-                <span class="hw-method-text">{esc(method_label)}</span>
-              </td>
-              <td class="hw-cell-status" data-label="{esc(cols['status'])}">
+        items_html.append(
+            f"""          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="{esc(cats_attr)}"
+            data-arch="{esc(arch)}"
+            data-device-id="{esc(dev['id'])}"
+            data-device-name="{esc(model_name)}"
+            data-method-label="{esc(method_label)}"
+            data-search-haystack="{esc(haystack)}"
+            {'hidden' if is_hidden else ''}
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">{esc(model_name)}</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-{esc(status_key)}">{esc(status_label)}</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="{esc(arch)}"
-                  data-default-label="{esc(btn_label)}"
-                  data-selected-label="{esc(hw['usingArchBtn'])}"
-                >{esc(btn_label)}</button>
-              </td>
-            </tr>"""
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">{esc(dev['chip'])} &middot; {esc(ram_text)} &middot; {esc(method_label)}</p>
+              <p class="hw-item-note">{esc(note_text)}</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="{esc(arch)}"
+                data-default-label="{esc(btn_label)}"
+                data-selected-label="{esc(hw['usingArchBtn'])}"
+              >{esc(btn_label)}</button>
+            </div>
+          </details>"""
         )
 
     steps_html = "\n".join(
@@ -500,7 +490,8 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
         for item in hw["notes"]
     )
 
-    download_title = hw["downloadTitle"].replace(
+    default_hint_raw = hw["selectedHintDefault"].replace("{version}", RELEASE["version"])
+    default_hint_html = hw["selectedHintDefault"].replace(
         "{version}", f'<span data-release-version>{RELEASE["version"]}</span>'
     )
     lab_note = hardware["labVerifiedNote"].get(lang) or hardware["labVerifiedNote"]["en"]
@@ -550,35 +541,29 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
 
   <main>
     <section class="hw-hero" id="get-iso">
-      <div class="wrap">
+      <div class="wrap hw-narrow">
         <div class="hw-hero-head">
           <h1>{esc(hw['title'])}</h1>
           <p class="hw-hero-lead">{esc(hw['lead'])}</p>
         </div>
 
-        <div class="hw-download-panel" role="region" aria-label="{esc(hw['downloadBtn'])}">
-          <div class="hw-download-top">
-            <div>
-              <h2 class="hw-download-title">{download_title}</h2>
-              <p
-                class="hw-selected-hint"
-                data-selected-hint
-                data-default-hint="{esc(hw['selectedHintDefault'])}"
-                data-hint-template="{esc(hw['selectedHintActive'])}"
-              >{esc(hw['selectedHintDefault'])}</p>
-            </div>
-
-            <div class="download-dock">
-              <div class="arch-toggle" role="group" aria-label="Architecture">
-                <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">{esc(hw['archAmd64'])}</button>
-                <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">{esc(hw['archArm64'])}</button>
-              </div>
-              <a class="btn-download" data-primary-download href="{RELEASE['amd64']['url']}">
-                <span>{esc(hw['downloadBtn'])}</span>
-                <span class="btn-size" data-primary-size>{RELEASE['amd64']['size_label']}</span>
-              </a>
-            </div>
+        <div class="hw-stage" role="region" aria-label="{esc(hw['downloadBtn'])}">
+          <div class="capsule-dock hw-arch-dock" role="group" aria-label="Architecture">
+            <button type="button" class="capsule-tab arch-btn" data-arch="amd64" aria-pressed="true">{esc(hw['archAmd64'])}</button>
+            <button type="button" class="capsule-tab arch-btn" data-arch="arm64" aria-pressed="false">{esc(hw['archArm64'])}</button>
           </div>
+
+          <a class="btn-download" data-primary-download href="{RELEASE['amd64']['url']}">
+            <span>{esc(hw['downloadBtn'])}</span>
+            <span class="btn-size" data-primary-size>{RELEASE['amd64']['size_label']}</span>
+          </a>
+
+          <p
+            class="hw-selected-hint"
+            data-selected-hint
+            data-default-hint="{esc(default_hint_raw)}"
+            data-hint-template="{esc(hw['selectedHintActive'])}"
+          >{default_hint_html}</p>
 
           <details class="verify-drawer">
             <summary>{esc(hw['verifySummary'])}</summary>
@@ -602,73 +587,45 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
           </details>
         </div>
 
-        <div class="hw-tiers" aria-label="Requirements">
-{tiers_html}
-        </div>
-      </div>
-    </section>
-
-    <section class="hw-matrix-band" id="matrix" data-hw-matrix>
-      <div class="wrap">
-        <div class="hw-matrix-head">
-          <h2>{esc(hw['matrixTitle'])}</h2>
-          <p class="hw-lab-line">
-            <span>{esc(lab_note)}</span>
-            <a href="{REPO_URL}/discussions" target="_blank" rel="noopener noreferrer">{esc(hw['reportCta'])}</a>
-          </p>
-        </div>
-
-        <div class="hw-toolbar">
-          <div class="hw-filters" role="group" aria-label="{esc(hw['matrixTitle'])}">
-{filter_buttons_html}
-          </div>
-
-          <div class="hw-search-wrap">
-            <input
-              type="search"
-              class="hw-search-input"
-              data-hw-search
-              placeholder="{esc(hw['searchPlaceholder'])}"
-              aria-label="{esc(hw['searchPlaceholder'])}"
-              autocomplete="off"
-            />
-          </div>
-        </div>
-
-        <div class="hw-table-wrap">
-          <table class="hw-table">
-            <thead>
-              <tr>
-                <th scope="col">{esc(cols['device'])}</th>
-                <th scope="col">{esc(cols['platform'])}</th>
-                <th scope="col">{esc(cols['memory'])}</th>
-                <th scope="col">{esc(cols['build'])}</th>
-                <th scope="col">{esc(cols['status'])}</th>
-                <th scope="col"><span class="sr-only">Action</span></th>
-              </tr>
-            </thead>
-            <tbody>
-{chr(10).join(rows_html)}
-            </tbody>
-          </table>
-          <p class="hw-empty" data-hw-empty hidden>{esc(hw['emptyState'])}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="hw-guide-band" id="guide">
-      <div class="wrap">
-        <h2 class="hw-guide-title">{esc(hw['stepsTitle'])}</h2>
-        <ol class="hw-steps">
+        <ol class="hw-steps" aria-label="{esc(hw['stepsTitle'])}">
 {steps_html}
         </ol>
+      </div>
+    </section>
 
-        <details class="hw-notes-drawer">
-          <summary>{esc(hw['notesSummary'])}</summary>
-          <div class="hw-notes-grid">
+    <section class="hw-matrix-band" id="matrix" data-hw-matrix data-default-cat="{esc(default_cat)}">
+      <div class="wrap hw-narrow">
+        <div class="hw-matrix-head">
+          <h2>{esc(hw['matrixTitle'])}</h2>
+          <input
+            type="search"
+            class="hw-search-input"
+            data-hw-search
+            placeholder="{esc(hw['searchPlaceholder'])}"
+            aria-label="{esc(hw['searchPlaceholder'])}"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="hw-filters" role="group" aria-label="{esc(hw['matrixTitle'])}">
+{filter_buttons_html}
+        </div>
+
+        <div class="hw-list">
+{chr(10).join(items_html)}
+          <p class="hw-empty" data-hw-empty hidden>{esc(hw['emptyState'])}</p>
+        </div>
+
+        <div class="hw-meta-foot">
+          <details class="hw-notes-drawer">
+            <summary>{esc(hw['notesSummary'])}</summary>
+            <div class="hw-notes-grid">
 {notes_html}
-          </div>
-        </details>
+            </div>
+            <p class="hw-lab-note">{esc(lab_note)}</p>
+          </details>
+          <a class="hw-report-link" href="{REPO_URL}/discussions" target="_blank" rel="noopener noreferrer">{esc(hw['reportCta'])}</a>
+        </div>
       </div>
     </section>
   </main>

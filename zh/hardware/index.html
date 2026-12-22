@@ -110,35 +110,29 @@
 
   <main>
     <section class="hw-hero" id="get-iso">
-      <div class="wrap">
+      <div class="wrap hw-narrow">
         <div class="hw-hero-head">
-          <h1>设备与下载</h1>
-          <p class="hw-hero-lead">选择下方设备，或直接下载镜像。</p>
+          <h1>获取 NidoOS。</h1>
+          <p class="hw-hero-lead">6 GB 内存 · 25 GB SSD 起 · 免费。</p>
         </div>
 
-        <div class="hw-download-panel" role="region" aria-label="下载 ISO">
-          <div class="hw-download-top">
-            <div>
-              <h2 class="hw-download-title">NidoOS <span data-release-version>0.2.1</span></h2>
-              <p
-                class="hw-selected-hint"
-                data-selected-hint
-                data-default-hint="免费 · 基于 Ubuntu 26.04 LTS · 点击下方机型匹配。"
-                data-hint-template="{device} — {arch}（{method}）"
-              >免费 · 基于 Ubuntu 26.04 LTS · 点击下方机型匹配。</p>
-            </div>
-
-            <div class="download-dock">
-              <div class="arch-toggle" role="group" aria-label="Architecture">
-                <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">PC 与 Intel Mac (amd64)</button>
-                <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon 虚拟机与 ARM (arm64)</button>
-              </div>
-              <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-                <span>下载 ISO</span>
-                <span class="btn-size" data-primary-size>5.25 GiB</span>
-              </a>
-            </div>
+        <div class="hw-stage" role="region" aria-label="下载 ISO">
+          <div class="capsule-dock hw-arch-dock" role="group" aria-label="Architecture">
+            <button type="button" class="capsule-tab arch-btn" data-arch="amd64" aria-pressed="true">PC 与 Intel Mac (amd64)</button>
+            <button type="button" class="capsule-tab arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon 虚拟机与 ARM (arm64)</button>
           </div>
+
+          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
+            <span>下载 ISO</span>
+            <span class="btn-size" data-primary-size>5.25 GiB</span>
+          </a>
+
+          <p
+            class="hw-selected-hint"
+            data-selected-hint
+            data-default-hint="NidoOS 0.2.1 · 基于 Ubuntu 26.04 LTS"
+            data-hint-template="{device} — {arch}（{method}）"
+          >NidoOS <span data-release-version>0.2.1</span> · 基于 Ubuntu 26.04 LTS</p>
 
           <details class="verify-drawer">
             <summary>SHA-256 与校验</summary>
@@ -162,46 +156,49 @@
           </details>
         </div>
 
-        <div class="hw-tiers" aria-label="Requirements">
-          <div class="hw-tier">
-            <span class="hw-tier-name">最低</span>
-            <strong class="hw-tier-spec">6 GB 内存 · 25 GB SSD</strong>
-            <span class="hw-tier-note">Core 6 代+ · 锐龙 1000+ · ARM64</span>
-          </div>
-          <div class="hw-tier">
-            <span class="hw-tier-name">推荐</span>
-            <strong class="hw-tier-spec">8–16 GB 内存 · 40 GB NVMe</strong>
-            <span class="hw-tier-note">Core 8 代+ · 锐龙 3000+ · Apple Silicon VM</span>
-          </div>
-          <div class="hw-tier">
-            <span class="hw-tier-name">本地 AI</span>
-            <strong class="hw-tier-spec">16 GB+ 内存 · 50 GB SSD</strong>
-            <span class="hw-tier-note">离线 Ollama / Qwen（可选独显）</span>
-          </div>
-        </div>
+        <ol class="hw-steps" aria-label="三步开始">
+          <li class="hw-step">
+            <span class="step-idx">01</span>
+            <strong>制作 U 盘或虚拟机</strong>
+            <span>8 GB+ U 盘（Etcher、Rufus、Ventoy）或 UEFI 虚拟机。</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">02</span>
+            <strong>选择语言</strong>
+            <span>首屏选择简体中文与键盘布局。</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">03</span>
+            <strong>开始工作</strong>
+            <span>接入 AI 或离线使用，在 NidoHub 保持更新。</span>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="hw-matrix-band" id="matrix" data-hw-matrix>
-      <div class="wrap">
+    <section class="hw-matrix-band" id="matrix" data-hw-matrix data-default-cat="laptop">
+      <div class="wrap hw-narrow">
         <div class="hw-matrix-head">
-          <h2>支持配置</h2>
-          <p class="hw-lab-line">
-            <span>已在 Apple Silicon 虚拟机（arm64）与 KVM（amd64）验证；实机遵循 Ubuntu 26.04 LTS。</span>
-            <a href="https://github.com/stevedat/Nido_OS/discussions" target="_blank" rel="noopener noreferrer">在 GitHub 反馈设备</a>
-          </p>
+          <h2>检查你的设备</h2>
+          <input
+            type="search"
+            class="hw-search-input"
+            data-hw-search
+            placeholder="搜索机型或芯片…"
+            aria-label="搜索机型或芯片…"
+            autocomplete="off"
+          />
         </div>
 
-        <div class="hw-toolbar">
-          <div class="hw-filters" role="group" aria-label="支持配置">
+        <div class="hw-filters" role="group" aria-label="检查你的设备">
             <button
               type="button"
               class="hw-filter-btn"
-              data-hw-filter="all"
+              data-hw-filter="laptop"
               aria-pressed="true"
             >
-              <span>全部</span>
-              <span class="hw-filter-count">12</span>
+              <span>笔记本</span>
+              <span class="hw-filter-count">4</span>
             </button>
             <button
               type="button"
@@ -210,15 +207,6 @@
               aria-pressed="false"
             >
               <span>MacBook</span>
-              <span class="hw-filter-count">4</span>
-            </button>
-            <button
-              type="button"
-              class="hw-filter-btn"
-              data-hw-filter="laptop"
-              aria-pressed="false"
-            >
-              <span>笔记本</span>
               <span class="hw-filter-count">4</span>
             </button>
             <button
@@ -239,472 +227,388 @@
               <span>AMD 锐龙</span>
               <span class="hw-filter-count">4</span>
             </button>
-          </div>
-
-          <div class="hw-search-wrap">
-            <input
-              type="search"
-              class="hw-search-input"
-              data-hw-search
-              placeholder="搜索机型或芯片…"
-              aria-label="搜索机型或芯片…"
-              autocomplete="off"
-            />
-          </div>
         </div>
 
-        <div class="hw-table-wrap">
-          <table class="hw-table">
-            <thead>
-              <tr>
-                <th scope="col">设备</th>
-                <th scope="col">芯片</th>
-                <th scope="col">内存</th>
-                <th scope="col">ISO</th>
-                <th scope="col">状态</th>
-                <th scope="col"><span class="sr-only">Action</span></th>
-              </tr>
-            </thead>
-            <tbody>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="amd64"
-              data-device-id="macbook-air-2015-2017"
-              data-device-name="MacBook Air（2015–2017 · Intel）"
-              data-method-label="U 盘 / 双系统"
-              data-search-haystack="macbook air（2015–2017 · intel） macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 无 t2 芯片，usb uefi 直装（内置 broadcom wi-fi 与风扇控制）。 amd64 支持 u 盘 / 双系统 macbook 6 gb 8 gb"
-            >
-              <td class="hw-cell-device" data-label="设备">
-                <div class="hw-device-name">MacBook Air（2015–2017 · Intel）</div>
-                <p class="hw-device-note">无 T2 芯片，USB UEFI 直装（内置 Broadcom Wi-Fi 与风扇控制）。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="芯片">Intel Core i5 / i7 (Gen 5–6) · HD 6000</td>
-              <td class="hw-cell-mem" data-label="内存">6 GB–8 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘 / 双系统</span>
-              </td>
-              <td class="hw-cell-status" data-label="状态">
+        <div class="hw-list">
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="amd64"
+            data-device-id="macbook-air-2015-2017"
+            data-device-name="MacBook Air（2015–2017 · Intel）"
+            data-method-label="U 盘 / 双系统"
+            data-search-haystack="macbook air（2015–2017 · intel） macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 无 t2 芯片，usb uefi 直装（内置 broadcom wi-fi 与风扇控制）。 amd64 支持 u 盘 / 双系统 macbook 6 gb 8 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Air（2015–2017 · Intel）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">支持</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="已选"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="amd64"
-              data-device-id="macbook-pro-2015-2017"
-              data-device-name="MacBook Pro 13&quot; / 15&quot;（2015–2017 · Intel）"
-              data-method-label="U 盘 / 双系统"
-              data-search-haystack="macbook pro 13&quot; / 15&quot;（2015–2017 · intel） macbook pro 13&quot; / 15&quot; (2015–2017 · intel) intel core i5 / i7 (gen 5–7) · iris / iris plus 无 t2 retina 机型。wayland 高分屏缩放清晰，触控板与休眠稳定。 amd64 支持 u 盘 / 双系统 macbook 8 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="设备">
-                <div class="hw-device-name">MacBook Pro 13&quot; / 15&quot;（2015–2017 · Intel）</div>
-                <p class="hw-device-note">无 T2 Retina 机型。Wayland 高分屏缩放清晰，触控板与休眠稳定。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="芯片">Intel Core i5 / i7 (Gen 5–7) · Iris / Iris Plus</td>
-              <td class="hw-cell-mem" data-label="内存">8 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘 / 双系统</span>
-              </td>
-              <td class="hw-cell-status" data-label="状态">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i5 / i7 (Gen 5–6) · HD 6000 &middot; 6 GB–8 GB &middot; U 盘 / 双系统</p>
+              <p class="hw-item-note">无 T2 芯片，USB UEFI 直装（内置 Broadcom Wi-Fi 与风扇控制）。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="已选"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="amd64"
+            data-device-id="macbook-pro-2015-2017"
+            data-device-name="MacBook Pro 13&quot; / 15&quot;（2015–2017 · Intel）"
+            data-method-label="U 盘 / 双系统"
+            data-search-haystack="macbook pro 13&quot; / 15&quot;（2015–2017 · intel） macbook pro 13&quot; / 15&quot; (2015–2017 · intel) intel core i5 / i7 (gen 5–7) · iris / iris plus 无 t2 retina 机型。wayland 高分屏缩放清晰，触控板与休眠稳定。 amd64 支持 u 盘 / 双系统 macbook 8 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Pro 13&quot; / 15&quot;（2015–2017 · Intel）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">支持</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="已选"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="amd64"
-              data-device-id="macbook-intel-t2-2018-2020"
-              data-device-name="MacBook Air / Pro（2018–2020 · T2）"
-              data-method-label="U 盘 / 双系统"
-              data-search-haystack="macbook air / pro（2018–2020 · t2） macbook air / pro (2018–2020 · t2) intel core i5 / i7 / i9 (gen 8–10) · apple t2 需先在 macos 关闭安全启动；内置键盘、音频与 wi-fi 可能需要额外 t2 内核配置。 amd64 注意 u 盘 / 双系统 macbook 8 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="设备">
-                <div class="hw-device-name">MacBook Air / Pro（2018–2020 · T2）</div>
-                <p class="hw-device-note">需先在 macOS 关闭安全启动；内置键盘、音频与 Wi-Fi 可能需要额外 T2 内核配置。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="芯片">Intel Core i5 / i7 / i9 (Gen 8–10) · Apple T2</td>
-              <td class="hw-cell-mem" data-label="内存">8 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘 / 双系统</span>
-              </td>
-              <td class="hw-cell-status" data-label="状态">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i5 / i7 (Gen 5–7) · Iris / Iris Plus &middot; 8 GB–16 GB &middot; U 盘 / 双系统</p>
+              <p class="hw-item-note">无 T2 Retina 机型。Wayland 高分屏缩放清晰，触控板与休眠稳定。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="已选"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="amd64"
+            data-device-id="macbook-intel-t2-2018-2020"
+            data-device-name="MacBook Air / Pro（2018–2020 · T2）"
+            data-method-label="U 盘 / 双系统"
+            data-search-haystack="macbook air / pro（2018–2020 · t2） macbook air / pro (2018–2020 · t2) intel core i5 / i7 / i9 (gen 8–10) · apple t2 需先在 macos 关闭安全启动；内置键盘、音频与 wi-fi 可能需要额外 t2 内核配置。 amd64 注意 u 盘 / 双系统 macbook 8 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Air / Pro（2018–2020 · T2）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-caution">注意</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="已选"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="arm64"
-              data-device-id="macbook-apple-silicon-vm"
-              data-device-name="MacBook Air / Pro（Apple Silicon M1–M4）"
-              data-method-label="仅虚拟机"
-              data-search-haystack="macbook air / pro（apple silicon m1–m4） macbook air / pro (apple silicon m1–m4) apple m1 / m2 / m3 / m4 (arm64 uefi vm) 已在 vmware fusion 实测通过（wayland、nidooffice、本地 ai）。仅支持虚拟机运行，暂不支持裸机直装。 arm64 已实测 仅虚拟机 macbook 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="设备">
-                <div class="hw-device-name">MacBook Air / Pro（Apple Silicon M1–M4）</div>
-                <p class="hw-device-note">已在 VMware Fusion 实测通过（Wayland、NidoOffice、本地 AI）。仅支持虚拟机运行，暂不支持裸机直装。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="芯片">Apple M1 / M2 / M3 / M4 (arm64 UEFI VM)</td>
-              <td class="hw-cell-mem" data-label="内存">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">arm64</code>
-                <span class="hw-method-text">仅虚拟机</span>
-              </td>
-              <td class="hw-cell-status" data-label="状态">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i5 / i7 / i9 (Gen 8–10) · Apple T2 &middot; 8 GB–16 GB &middot; U 盘 / 双系统</p>
+              <p class="hw-item-note">需先在 macOS 关闭安全启动；内置键盘、音频与 Wi-Fi 可能需要额外 T2 内核配置。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="已选"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="arm64"
+            data-device-id="macbook-apple-silicon-vm"
+            data-device-name="MacBook Air / Pro（Apple Silicon M1–M4）"
+            data-method-label="仅虚拟机"
+            data-search-haystack="macbook air / pro（apple silicon m1–m4） macbook air / pro (apple silicon m1–m4) apple m1 / m2 / m3 / m4 (arm64 uefi vm) 已在 vmware fusion 实测通过（wayland、nidooffice、本地 ai）。仅支持虚拟机运行，暂不支持裸机直装。 arm64 已实测 仅虚拟机 macbook 6 gb 8–16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Air / Pro（Apple Silicon M1–M4）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-tested">已实测</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="arm64"
-                  data-default-label="arm64"
-                  data-selected-label="已选"
-                >arm64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop"
-              data-arch="amd64"
-              data-device-id="dell-latitude-xps-intel"
-              data-device-name="Dell Latitude / Inspiron / XPS（Intel）"
-              data-method-label="U 盘 / 双系统"
-              data-search-haystack="dell latitude / inspiron / xps（intel） dell latitude / inspiron / xps (intel) intel core i3 / i5 / i7 (gen 6–14) · uhd / iris xe 安装前请在 bios 将存储模式由 raid（intel rst）改为 ahci，并关闭 bitlocker。 amd64 支持 u 盘 / 双系统 laptop 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="设备">
-                <div class="hw-device-name">Dell Latitude / Inspiron / XPS（Intel）</div>
-                <p class="hw-device-note">安装前请在 BIOS 将存储模式由 RAID（Intel RST）改为 AHCI，并关闭 BitLocker。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="芯片">Intel Core i3 / i5 / i7 (Gen 6–14) · UHD / Iris Xe</td>
-              <td class="hw-cell-mem" data-label="内存">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘 / 双系统</span>
-              </td>
-              <td class="hw-cell-status" data-label="状态">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Apple M1 / M2 / M3 / M4 (arm64 UEFI VM) &middot; 6 GB–8–16 GB &middot; 仅虚拟机</p>
+              <p class="hw-item-note">已在 VMware Fusion 实测通过（Wayland、NidoOffice、本地 AI）。仅支持虚拟机运行，暂不支持裸机直装。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="arm64"
+                data-default-label="arm64"
+                data-selected-label="已选"
+              >arm64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop"
+            data-arch="amd64"
+            data-device-id="dell-latitude-xps-intel"
+            data-device-name="Dell Latitude / Inspiron / XPS（Intel）"
+            data-method-label="U 盘 / 双系统"
+            data-search-haystack="dell latitude / inspiron / xps（intel） dell latitude / inspiron / xps (intel) intel core i3 / i5 / i7 (gen 6–14) · uhd / iris xe 安装前请在 bios 将存储模式由 raid（intel rst）改为 ahci，并关闭 bitlocker。 amd64 支持 u 盘 / 双系统 laptop 6 gb 8–16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Dell Latitude / Inspiron / XPS（Intel）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">支持</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="已选"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop"
-              data-arch="amd64"
-              data-device-id="hp-probook-elitebook-intel"
-              data-device-name="HP ProBook / EliteBook / Pavilion（Intel）"
-              data-method-label="U 盘 / 双系统"
-              data-search-haystack="hp probook / elitebook / pavilion（intel） hp probook / elitebook / pavilion (intel) intel core i3 / i5 / i7 (gen 6+) · core ultra 标准 uefi 启动，intel ax wi-fi 及亮度/音量快捷键开箱即用。 amd64 支持 u 盘 / 双系统 laptop 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="设备">
-                <div class="hw-device-name">HP ProBook / EliteBook / Pavilion（Intel）</div>
-                <p class="hw-device-note">标准 UEFI 启动，Intel AX Wi-Fi 及亮度/音量快捷键开箱即用。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="芯片">Intel Core i3 / i5 / i7 (Gen 6+) · Core Ultra</td>
-              <td class="hw-cell-mem" data-label="内存">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘 / 双系统</span>
-              </td>
-              <td class="hw-cell-status" data-label="状态">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i3 / i5 / i7 (Gen 6–14) · UHD / Iris Xe &middot; 6 GB–8–16 GB &middot; U 盘 / 双系统</p>
+              <p class="hw-item-note">安装前请在 BIOS 将存储模式由 RAID（Intel RST）改为 AHCI，并关闭 BitLocker。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="已选"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop"
+            data-arch="amd64"
+            data-device-id="hp-probook-elitebook-intel"
+            data-device-name="HP ProBook / EliteBook / Pavilion（Intel）"
+            data-method-label="U 盘 / 双系统"
+            data-search-haystack="hp probook / elitebook / pavilion（intel） hp probook / elitebook / pavilion (intel) intel core i3 / i5 / i7 (gen 6+) · core ultra 标准 uefi 启动，intel ax wi-fi 及亮度/音量快捷键开箱即用。 amd64 支持 u 盘 / 双系统 laptop 6 gb 8–16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">HP ProBook / EliteBook / Pavilion（Intel）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">支持</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="已选"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop ryzen"
-              data-arch="amd64"
-              data-device-id="thinkpad-t-x-l-series"
-              data-device-name="Lenovo ThinkPad T / X / L / E 系列"
-              data-method-label="U 盘 / 双系统"
-              data-search-haystack="lenovo thinkpad t / x / l / e 系列 lenovo thinkpad t / x / l / e series intel core gen 6+ or amd ryzen pro 3000–8000 linux 兼容性极佳，小红点、s0ix 待机与 usb-c 扩展坞开箱即稳。 amd64 支持 u 盘 / 双系统 laptop ryzen 6 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="设备">
-                <div class="hw-device-name">Lenovo ThinkPad T / X / L / E 系列</div>
-                <p class="hw-device-note">Linux 兼容性极佳，小红点、S0ix 待机与 USB-C 扩展坞开箱即稳。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="芯片">Intel Core Gen 6+ or AMD Ryzen Pro 3000–8000</td>
-              <td class="hw-cell-mem" data-label="内存">6 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘 / 双系统</span>
-              </td>
-              <td class="hw-cell-status" data-label="状态">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i3 / i5 / i7 (Gen 6+) · Core Ultra &middot; 6 GB–8–16 GB &middot; U 盘 / 双系统</p>
+              <p class="hw-item-note">标准 UEFI 启动，Intel AX Wi-Fi 及亮度/音量快捷键开箱即用。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="已选"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop ryzen"
+            data-arch="amd64"
+            data-device-id="thinkpad-t-x-l-series"
+            data-device-name="Lenovo ThinkPad T / X / L / E 系列"
+            data-method-label="U 盘 / 双系统"
+            data-search-haystack="lenovo thinkpad t / x / l / e 系列 lenovo thinkpad t / x / l / e series intel core gen 6+ or amd ryzen pro 3000–8000 linux 兼容性极佳，小红点、s0ix 待机与 usb-c 扩展坞开箱即稳。 amd64 支持 u 盘 / 双系统 laptop ryzen 6 gb 16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Lenovo ThinkPad T / X / L / E 系列</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">支持</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="已选"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop ryzen"
-              data-arch="amd64"
-              data-device-id="windows-laptop-ryzen"
-              data-device-name="AMD 锐龙笔记本（HP / Dell / ASUS / Acer）"
-              data-method-label="U 盘 / 双系统"
-              data-search-haystack="amd 锐龙笔记本（hp / dell / asus / acer） amd ryzen laptops (hp / dell / asus / acer) amd ryzen 3 / 5 / 7 (3000–8000) · radeon vega / 780m 内核自带开源 amdgpu 驱动，wayland 渲染流畅且续航清凉。 amd64 支持 u 盘 / 双系统 laptop ryzen 6 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="设备">
-                <div class="hw-device-name">AMD 锐龙笔记本（HP / Dell / ASUS / Acer）</div>
-                <p class="hw-device-note">内核自带开源 AMDGPU 驱动，Wayland 渲染流畅且续航清凉。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="芯片">AMD Ryzen 3 / 5 / 7 (3000–8000) · Radeon Vega / 780M</td>
-              <td class="hw-cell-mem" data-label="内存">6 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘 / 双系统</span>
-              </td>
-              <td class="hw-cell-status" data-label="状态">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core Gen 6+ or AMD Ryzen Pro 3000–8000 &middot; 6 GB–16 GB &middot; U 盘 / 双系统</p>
+              <p class="hw-item-note">Linux 兼容性极佳，小红点、S0ix 待机与 USB-C 扩展坞开箱即稳。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="已选"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop ryzen"
+            data-arch="amd64"
+            data-device-id="windows-laptop-ryzen"
+            data-device-name="AMD 锐龙笔记本（HP / Dell / ASUS / Acer）"
+            data-method-label="U 盘 / 双系统"
+            data-search-haystack="amd 锐龙笔记本（hp / dell / asus / acer） amd ryzen laptops (hp / dell / asus / acer) amd ryzen 3 / 5 / 7 (3000–8000) · radeon vega / 780m 内核自带开源 amdgpu 驱动，wayland 渲染流畅且续航清凉。 amd64 支持 u 盘 / 双系统 laptop ryzen 6 gb 16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">AMD 锐龙笔记本（HP / Dell / ASUS / Acer）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">支持</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="已选"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="desktop-intel"
-              data-arch="amd64"
-              data-device-id="pc-intel-office"
-              data-device-name="Intel 台式电脑（办公与机房）"
-              data-method-label="U 盘 / 双系统"
-              data-search-haystack="intel 台式电脑（办公与机房） intel desktop pc (office &amp; school lab) intel core i3 / i5 / i7 / i9 (gen 6–14) · uhd / arc 即插即用网口、打印机、usb 音频与双屏显示，适合办公与学校机房。 amd64 支持 u 盘 / 双系统 desktop-intel 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="设备">
-                <div class="hw-device-name">Intel 台式电脑（办公与机房）</div>
-                <p class="hw-device-note">即插即用网口、打印机、USB 音频与双屏显示，适合办公与学校机房。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="芯片">Intel Core i3 / i5 / i7 / i9 (Gen 6–14) · UHD / Arc</td>
-              <td class="hw-cell-mem" data-label="内存">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘 / 双系统</span>
-              </td>
-              <td class="hw-cell-status" data-label="状态">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">AMD Ryzen 3 / 5 / 7 (3000–8000) · Radeon Vega / 780M &middot; 6 GB–16 GB &middot; U 盘 / 双系统</p>
+              <p class="hw-item-note">内核自带开源 AMDGPU 驱动，Wayland 渲染流畅且续航清凉。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="已选"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="desktop-intel"
+            data-arch="amd64"
+            data-device-id="pc-intel-office"
+            data-device-name="Intel 台式电脑（办公与机房）"
+            data-method-label="U 盘 / 双系统"
+            data-search-haystack="intel 台式电脑（办公与机房） intel desktop pc (office &amp; school lab) intel core i3 / i5 / i7 / i9 (gen 6–14) · uhd / arc 即插即用网口、打印机、usb 音频与双屏显示，适合办公与学校机房。 amd64 支持 u 盘 / 双系统 desktop-intel 6 gb 8–16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Intel 台式电脑（办公与机房）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">支持</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="已选"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="desktop-intel"
-              data-arch="amd64"
-              data-device-id="minipc-intel-n100"
-              data-device-name="Intel 迷你主机（N100 / N200 / Core U）"
-              data-method-label="U 盘 / 双系统"
-              data-search-haystack="intel 迷你主机（n100 / n200 / core u） intel mini pc (n100 / n200 / core u) intel n100 / n200 or core i3 / i5 u · intel uhd 静音省电且支持 intel va-api 视频解码，适合学习桌与财务工位。 amd64 支持 u 盘 / 双系统 desktop-intel 8 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="设备">
-                <div class="hw-device-name">Intel 迷你主机（N100 / N200 / Core U）</div>
-                <p class="hw-device-note">静音省电且支持 Intel VA-API 视频解码，适合学习桌与财务工位。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="芯片">Intel N100 / N200 or Core i3 / i5 U · Intel UHD</td>
-              <td class="hw-cell-mem" data-label="内存">8 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘 / 双系统</span>
-              </td>
-              <td class="hw-cell-status" data-label="状态">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i3 / i5 / i7 / i9 (Gen 6–14) · UHD / Arc &middot; 6 GB–8–16 GB &middot; U 盘 / 双系统</p>
+              <p class="hw-item-note">即插即用网口、打印机、USB 音频与双屏显示，适合办公与学校机房。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="已选"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="desktop-intel"
+            data-arch="amd64"
+            data-device-id="minipc-intel-n100"
+            data-device-name="Intel 迷你主机（N100 / N200 / Core U）"
+            data-method-label="U 盘 / 双系统"
+            data-search-haystack="intel 迷你主机（n100 / n200 / core u） intel mini pc (n100 / n200 / core u) intel n100 / n200 or core i3 / i5 u · intel uhd 静音省电且支持 intel va-api 视频解码，适合学习桌与财务工位。 amd64 支持 u 盘 / 双系统 desktop-intel 8 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Intel 迷你主机（N100 / N200 / Core U）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">支持</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="已选"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="ryzen"
-              data-arch="amd64"
-              data-device-id="pc-amd-ryzen-desktop"
-              data-device-name="AMD 锐龙台式机与 APU（AM4 / AM5）"
-              data-method-label="U 盘 / 双系统"
-              data-search-haystack="amd 锐龙台式机与 apu（am4 / am5） amd ryzen desktop pc &amp; apu (am4 / am5) amd ryzen 3 / 5 / 7 (1000–8000g) · radeon vega / rdna 成熟稳定的 am4/am5 平台与原生 amdgpu，多核性能强劲。 amd64 支持 u 盘 / 双系统 ryzen 6 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="设备">
-                <div class="hw-device-name">AMD 锐龙台式机与 APU（AM4 / AM5）</div>
-                <p class="hw-device-note">成熟稳定的 AM4/AM5 平台与原生 AMDGPU，多核性能强劲。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="芯片">AMD Ryzen 3 / 5 / 7 (1000–8000G) · Radeon Vega / RDNA</td>
-              <td class="hw-cell-mem" data-label="内存">6 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘 / 双系统</span>
-              </td>
-              <td class="hw-cell-status" data-label="状态">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel N100 / N200 or Core i3 / i5 U · Intel UHD &middot; 8 GB–16 GB &middot; U 盘 / 双系统</p>
+              <p class="hw-item-note">静音省电且支持 Intel VA-API 视频解码，适合学习桌与财务工位。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="已选"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="ryzen"
+            data-arch="amd64"
+            data-device-id="pc-amd-ryzen-desktop"
+            data-device-name="AMD 锐龙台式机与 APU（AM4 / AM5）"
+            data-method-label="U 盘 / 双系统"
+            data-search-haystack="amd 锐龙台式机与 apu（am4 / am5） amd ryzen desktop pc &amp; apu (am4 / am5) amd ryzen 3 / 5 / 7 (1000–8000g) · radeon vega / rdna 成熟稳定的 am4/am5 平台与原生 amdgpu，多核性能强劲。 amd64 支持 u 盘 / 双系统 ryzen 6 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">AMD 锐龙台式机与 APU（AM4 / AM5）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">支持</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="已选"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="desktop-intel ryzen"
-              data-arch="amd64"
-              data-device-id="pc-workstation-local-ai"
-              data-device-name="Intel / 锐龙工作站 + 独立显卡"
-              data-method-label="U 盘 / 双系统"
-              data-search-haystack="intel / 锐龙工作站 + 独立显卡 intel / ryzen workstation + discrete gpu intel gen 10+ / ryzen 5000–9000 · radeon rx / nvidia rtx 专为高速本地 ai 打造。radeon rx 开箱即用；nvidia 显卡在 nidohub 一键启用驱动。 amd64 注意 u 盘 / 双系统 desktop-intel ryzen 16 gb 32 gb+"
-            >
-              <td class="hw-cell-device" data-label="设备">
-                <div class="hw-device-name">Intel / 锐龙工作站 + 独立显卡</div>
-                <p class="hw-device-note">专为高速本地 AI 打造。Radeon RX 开箱即用；NVIDIA 显卡在 NidoHub 一键启用驱动。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="芯片">Intel Gen 10+ / Ryzen 5000–9000 · Radeon RX / NVIDIA RTX</td>
-              <td class="hw-cell-mem" data-label="内存">16 GB–32 GB+</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">U 盘 / 双系统</span>
-              </td>
-              <td class="hw-cell-status" data-label="状态">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">AMD Ryzen 3 / 5 / 7 (1000–8000G) · Radeon Vega / RDNA &middot; 6 GB–16 GB &middot; U 盘 / 双系统</p>
+              <p class="hw-item-note">成熟稳定的 AM4/AM5 平台与原生 AMDGPU，多核性能强劲。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="已选"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="desktop-intel ryzen"
+            data-arch="amd64"
+            data-device-id="pc-workstation-local-ai"
+            data-device-name="Intel / 锐龙工作站 + 独立显卡"
+            data-method-label="U 盘 / 双系统"
+            data-search-haystack="intel / 锐龙工作站 + 独立显卡 intel / ryzen workstation + discrete gpu intel gen 10+ / ryzen 5000–9000 · radeon rx / nvidia rtx 专为高速本地 ai 打造。radeon rx 开箱即用；nvidia 显卡在 nidohub 一键启用驱动。 amd64 注意 u 盘 / 双系统 desktop-intel ryzen 16 gb 32 gb+"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Intel / 锐龙工作站 + 独立显卡</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-caution">注意</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="已选"
-                >amd64</button>
-              </td>
-            </tr>
-            </tbody>
-          </table>
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Gen 10+ / Ryzen 5000–9000 · Radeon RX / NVIDIA RTX &middot; 16 GB–32 GB+ &middot; U 盘 / 双系统</p>
+              <p class="hw-item-note">专为高速本地 AI 打造。Radeon RX 开箱即用；NVIDIA 显卡在 NidoHub 一键启用驱动。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="已选"
+              >amd64</button>
+            </div>
+          </details>
           <p class="hw-empty" data-hw-empty hidden>没有匹配的设备。</p>
         </div>
-      </div>
-    </section>
 
-    <section class="hw-guide-band" id="guide">
-      <div class="wrap">
-        <h2 class="hw-guide-title">三步开始</h2>
-        <ol class="hw-steps">
-          <li class="hw-step">
-            <span class="step-idx">01</span>
-            <strong>制作 U 盘或虚拟机</strong>
-            <span>8 GB+ U 盘（Etcher、Rufus、Ventoy）或 UEFI 虚拟机。</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">02</span>
-            <strong>选择语言</strong>
-            <span>首屏选择简体中文与键盘布局。</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">03</span>
-            <strong>开始工作</strong>
-            <span>接入 AI 或离线使用，在 NidoHub 保持更新。</span>
-          </li>
-        </ol>
-
-        <details class="hw-notes-drawer">
-          <summary>BIOS、Windows 与 Mac T2 说明</summary>
-          <div class="hw-notes-grid">
+        <div class="hw-meta-foot">
+          <details class="hw-notes-drawer">
+            <summary>BIOS、Windows、Mac T2 与本地 AI 说明</summary>
+            <div class="hw-notes-grid">
             <div class="hw-note-item">
               <strong>Windows</strong>
               <span>关闭 BitLocker 与快速启动；BIOS 硬盘模式设为 AHCI。</span>
@@ -717,8 +621,15 @@
               <strong>NVIDIA</strong>
               <span>首次进入系统后在 NidoHub 开启驱动。</span>
             </div>
-          </div>
-        </details>
+            <div class="hw-note-item">
+              <strong>本地 AI</strong>
+              <span>离线运行 Ollama / Qwen 推荐 16 GB+ 内存与 50 GB SSD。</span>
+            </div>
+            </div>
+            <p class="hw-lab-note">已在 Apple Silicon 虚拟机（arm64）与 KVM（amd64）验证；实机遵循 Ubuntu 26.04 LTS。</p>
+          </details>
+          <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/discussions" target="_blank" rel="noopener noreferrer">在 GitHub 反馈设备</a>
+        </div>
       </div>
     </section>
   </main>

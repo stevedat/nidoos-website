@@ -110,35 +110,29 @@
 
   <main>
     <section class="hw-hero" id="get-iso">
-      <div class="wrap">
+      <div class="wrap hw-narrow">
         <div class="hw-hero-head">
-          <h1>対応端末と入手</h1>
-          <p class="hw-hero-lead">端末を選ぶか、そのままISOをダウンロード。</p>
+          <h1>NidoOSを入手。</h1>
+          <p class="hw-hero-lead">RAM 6 GB・SSD 25 GB から・無料。</p>
         </div>
 
-        <div class="hw-download-panel" role="region" aria-label="ISOを入手">
-          <div class="hw-download-top">
-            <div>
-              <h2 class="hw-download-title">NidoOS <span data-release-version>0.2.1</span></h2>
-              <p
-                class="hw-selected-hint"
-                data-selected-hint
-                data-default-hint="無料 · Ubuntu 26.04 LTS 基盤 · 下の表から端末を選択。"
-                data-hint-template="{device} — {arch}（{method}）"
-              >無料 · Ubuntu 26.04 LTS 基盤 · 下の表から端末を選択。</p>
-            </div>
-
-            <div class="download-dock">
-              <div class="arch-toggle" role="group" aria-label="Architecture">
-                <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">PC・Intel Mac (amd64)</button>
-                <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon VM・ARM (arm64)</button>
-              </div>
-              <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-                <span>ISOを入手</span>
-                <span class="btn-size" data-primary-size>5.25 GiB</span>
-              </a>
-            </div>
+        <div class="hw-stage" role="region" aria-label="ISOを入手">
+          <div class="capsule-dock hw-arch-dock" role="group" aria-label="Architecture">
+            <button type="button" class="capsule-tab arch-btn" data-arch="amd64" aria-pressed="true">PC・Intel Mac (amd64)</button>
+            <button type="button" class="capsule-tab arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon VM・ARM (arm64)</button>
           </div>
+
+          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
+            <span>ISOを入手</span>
+            <span class="btn-size" data-primary-size>5.25 GiB</span>
+          </a>
+
+          <p
+            class="hw-selected-hint"
+            data-selected-hint
+            data-default-hint="NidoOS 0.2.1 · Ubuntu 26.04 LTS 基盤"
+            data-hint-template="{device} — {arch}（{method}）"
+          >NidoOS <span data-release-version>0.2.1</span> · Ubuntu 26.04 LTS 基盤</p>
 
           <details class="verify-drawer">
             <summary>SHA-256・検証</summary>
@@ -162,46 +156,49 @@
           </details>
         </div>
 
-        <div class="hw-tiers" aria-label="Requirements">
-          <div class="hw-tier">
-            <span class="hw-tier-name">最小</span>
-            <strong class="hw-tier-spec">6 GB RAM · 25 GB SSD</strong>
-            <span class="hw-tier-note">Core 第6世代+・Ryzen 1000+・ARM64</span>
-          </div>
-          <div class="hw-tier">
-            <span class="hw-tier-name">推奨</span>
-            <strong class="hw-tier-spec">8–16 GB RAM · 40 GB NVMe</strong>
-            <span class="hw-tier-note">Core 第8世代+・Ryzen 3000+・Apple Silicon VM</span>
-          </div>
-          <div class="hw-tier">
-            <span class="hw-tier-name">ローカルAI</span>
-            <strong class="hw-tier-spec">16 GB+ RAM · 50 GB SSD</strong>
-            <span class="hw-tier-note">Ollama / Qwen オフライン（GPU任意）</span>
-          </div>
-        </div>
+        <ol class="hw-steps" aria-label="3ステップ">
+          <li class="hw-step">
+            <span class="step-idx">01</span>
+            <strong>USBまたはVM</strong>
+            <span>8 GB以上のUSB（Etcher・Rufus・Ventoy）かUEFI VM。</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">02</span>
+            <strong>言語を選ぶ</strong>
+            <span>最初の画面で日本語とキーボードを選択。</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">03</span>
+            <strong>すぐ開始</strong>
+            <span>AI連携もオフラインも自由。更新はNidoHubで。</span>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="hw-matrix-band" id="matrix" data-hw-matrix>
-      <div class="wrap">
+    <section class="hw-matrix-band" id="matrix" data-hw-matrix data-default-cat="laptop">
+      <div class="wrap hw-narrow">
         <div class="hw-matrix-head">
-          <h2>対応構成</h2>
-          <p class="hw-lab-line">
-            <span>Apple Silicon VM（arm64）と KVM（amd64）で検証済。実機は Ubuntu 26.04 LTS 基準。</span>
-            <a href="https://github.com/stevedat/Nido_OS/discussions" target="_blank" rel="noopener noreferrer">GitHubで報告</a>
-          </p>
+          <h2>対応端末を確認</h2>
+          <input
+            type="search"
+            class="hw-search-input"
+            data-hw-search
+            placeholder="機種・CPUを検索…"
+            aria-label="機種・CPUを検索…"
+            autocomplete="off"
+          />
         </div>
 
-        <div class="hw-toolbar">
-          <div class="hw-filters" role="group" aria-label="対応構成">
+        <div class="hw-filters" role="group" aria-label="対応端末を確認">
             <button
               type="button"
               class="hw-filter-btn"
-              data-hw-filter="all"
+              data-hw-filter="laptop"
               aria-pressed="true"
             >
-              <span>すべて</span>
-              <span class="hw-filter-count">12</span>
+              <span>ノートPC</span>
+              <span class="hw-filter-count">4</span>
             </button>
             <button
               type="button"
@@ -210,15 +207,6 @@
               aria-pressed="false"
             >
               <span>MacBook</span>
-              <span class="hw-filter-count">4</span>
-            </button>
-            <button
-              type="button"
-              class="hw-filter-btn"
-              data-hw-filter="laptop"
-              aria-pressed="false"
-            >
-              <span>ノートPC</span>
               <span class="hw-filter-count">4</span>
             </button>
             <button
@@ -239,472 +227,388 @@
               <span>AMD Ryzen</span>
               <span class="hw-filter-count">4</span>
             </button>
-          </div>
-
-          <div class="hw-search-wrap">
-            <input
-              type="search"
-              class="hw-search-input"
-              data-hw-search
-              placeholder="機種・CPUを検索…"
-              aria-label="機種・CPUを検索…"
-              autocomplete="off"
-            />
-          </div>
         </div>
 
-        <div class="hw-table-wrap">
-          <table class="hw-table">
-            <thead>
-              <tr>
-                <th scope="col">端末</th>
-                <th scope="col">チップ</th>
-                <th scope="col">RAM</th>
-                <th scope="col">ISO</th>
-                <th scope="col">状態</th>
-                <th scope="col"><span class="sr-only">Action</span></th>
-              </tr>
-            </thead>
-            <tbody>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="amd64"
-              data-device-id="macbook-air-2015-2017"
-              data-device-name="MacBook Air（2015–2017・Intel）"
-              data-method-label="USB / デュアル"
-              data-search-haystack="macbook air（2015–2017・intel） macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 非t2機。usb uefi直導入対応（broadcom wi-fi・ファン制御内蔵）。 amd64 対応 usb / テュアル macbook 6 gb 8 gb"
-            >
-              <td class="hw-cell-device" data-label="端末">
-                <div class="hw-device-name">MacBook Air（2015–2017・Intel）</div>
-                <p class="hw-device-note">非T2機。USB UEFI直導入対応（Broadcom Wi-Fi・ファン制御内蔵）。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="チップ">Intel Core i5 / i7 (Gen 5–6) · HD 6000</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / デュアル</span>
-              </td>
-              <td class="hw-cell-status" data-label="状態">
+        <div class="hw-list">
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="amd64"
+            data-device-id="macbook-air-2015-2017"
+            data-device-name="MacBook Air（2015–2017・Intel）"
+            data-method-label="USB / デュアル"
+            data-search-haystack="macbook air（2015–2017・intel） macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 非t2機。usb uefi直導入対応（broadcom wi-fi・ファン制御内蔵）。 amd64 対応 usb / テュアル macbook 6 gb 8 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Air（2015–2017・Intel）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">対応</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="選択中"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="amd64"
-              data-device-id="macbook-pro-2015-2017"
-              data-device-name="MacBook Pro 13&quot; / 15&quot;（2015–2017・Intel）"
-              data-method-label="USB / デュアル"
-              data-search-haystack="macbook pro 13&quot; / 15&quot;（2015–2017・intel） macbook pro 13&quot; / 15&quot; (2015–2017 · intel) intel core i5 / i7 (gen 5–7) · iris / iris plus 非t2 retina機。waylandのhidpi表示、トラックハット、スリーフ復帰か安定。 amd64 対応 usb / テュアル macbook 8 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="端末">
-                <div class="hw-device-name">MacBook Pro 13&quot; / 15&quot;（2015–2017・Intel）</div>
-                <p class="hw-device-note">非T2 Retina機。WaylandのHiDPI表示、トラックパッド、スリープ復帰が安定。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="チップ">Intel Core i5 / i7 (Gen 5–7) · Iris / Iris Plus</td>
-              <td class="hw-cell-mem" data-label="RAM">8 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / デュアル</span>
-              </td>
-              <td class="hw-cell-status" data-label="状態">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i5 / i7 (Gen 5–6) · HD 6000 &middot; 6 GB–8 GB &middot; USB / デュアル</p>
+              <p class="hw-item-note">非T2機。USB UEFI直導入対応（Broadcom Wi-Fi・ファン制御内蔵）。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="選択中"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="amd64"
+            data-device-id="macbook-pro-2015-2017"
+            data-device-name="MacBook Pro 13&quot; / 15&quot;（2015–2017・Intel）"
+            data-method-label="USB / デュアル"
+            data-search-haystack="macbook pro 13&quot; / 15&quot;（2015–2017・intel） macbook pro 13&quot; / 15&quot; (2015–2017 · intel) intel core i5 / i7 (gen 5–7) · iris / iris plus 非t2 retina機。waylandのhidpi表示、トラックハット、スリーフ復帰か安定。 amd64 対応 usb / テュアル macbook 8 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Pro 13&quot; / 15&quot;（2015–2017・Intel）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">対応</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="選択中"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="amd64"
-              data-device-id="macbook-intel-t2-2018-2020"
-              data-device-name="MacBook Air / Pro（2018–2020・T2）"
-              data-method-label="USB / デュアル"
-              data-search-haystack="macbook air / pro（2018–2020・t2） macbook air / pro (2018–2020 · t2) intel core i5 / i7 / i9 (gen 8–10) · apple t2 macos側てセキュアフート無効化か必要。内蔵キーホート・音声・wi-fiはt2設定か必要な場合あり。 amd64 注意 usb / テュアル macbook 8 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="端末">
-                <div class="hw-device-name">MacBook Air / Pro（2018–2020・T2）</div>
-                <p class="hw-device-note">macOS側でセキュアブート無効化が必要。内蔵キーボード・音声・Wi-FiはT2設定が必要な場合あり。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="チップ">Intel Core i5 / i7 / i9 (Gen 8–10) · Apple T2</td>
-              <td class="hw-cell-mem" data-label="RAM">8 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / デュアル</span>
-              </td>
-              <td class="hw-cell-status" data-label="状態">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i5 / i7 (Gen 5–7) · Iris / Iris Plus &middot; 8 GB–16 GB &middot; USB / デュアル</p>
+              <p class="hw-item-note">非T2 Retina機。WaylandのHiDPI表示、トラックパッド、スリープ復帰が安定。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="選択中"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="amd64"
+            data-device-id="macbook-intel-t2-2018-2020"
+            data-device-name="MacBook Air / Pro（2018–2020・T2）"
+            data-method-label="USB / デュアル"
+            data-search-haystack="macbook air / pro（2018–2020・t2） macbook air / pro (2018–2020 · t2) intel core i5 / i7 / i9 (gen 8–10) · apple t2 macos側てセキュアフート無効化か必要。内蔵キーホート・音声・wi-fiはt2設定か必要な場合あり。 amd64 注意 usb / テュアル macbook 8 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Air / Pro（2018–2020・T2）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-caution">注意</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="選択中"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="arm64"
-              data-device-id="macbook-apple-silicon-vm"
-              data-device-name="MacBook Air / Pro（Apple Silicon M1–M4）"
-              data-method-label="VM専用"
-              data-search-haystack="macbook air / pro（apple silicon m1–m4） macbook air / pro (apple silicon m1–m4) apple m1 / m2 / m3 / m4 (arm64 uefi vm) vmware fusionて検証済（wayland・nidooffice・ローカルai）。vmware fusion・utm・parallels専用（実機直導入不可）。 arm64 検証済 vm専用 macbook 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="端末">
-                <div class="hw-device-name">MacBook Air / Pro（Apple Silicon M1–M4）</div>
-                <p class="hw-device-note">VMware Fusionで検証済（Wayland・NidoOffice・ローカルAI）。VMware Fusion・UTM・Parallels専用（実機直導入不可）。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="チップ">Apple M1 / M2 / M3 / M4 (arm64 UEFI VM)</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">arm64</code>
-                <span class="hw-method-text">VM専用</span>
-              </td>
-              <td class="hw-cell-status" data-label="状態">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i5 / i7 / i9 (Gen 8–10) · Apple T2 &middot; 8 GB–16 GB &middot; USB / デュアル</p>
+              <p class="hw-item-note">macOS側でセキュアブート無効化が必要。内蔵キーボード・音声・Wi-FiはT2設定が必要な場合あり。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="選択中"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="arm64"
+            data-device-id="macbook-apple-silicon-vm"
+            data-device-name="MacBook Air / Pro（Apple Silicon M1–M4）"
+            data-method-label="VM専用"
+            data-search-haystack="macbook air / pro（apple silicon m1–m4） macbook air / pro (apple silicon m1–m4) apple m1 / m2 / m3 / m4 (arm64 uefi vm) vmware fusionて検証済（wayland・nidooffice・ローカルai）。vmware fusion・utm・parallels専用（実機直導入不可）。 arm64 検証済 vm専用 macbook 6 gb 8–16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Air / Pro（Apple Silicon M1–M4）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-tested">検証済</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="arm64"
-                  data-default-label="arm64"
-                  data-selected-label="選択中"
-                >arm64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop"
-              data-arch="amd64"
-              data-device-id="dell-latitude-xps-intel"
-              data-device-name="Dell Latitude / Inspiron / XPS（Intel）"
-              data-method-label="USB / デュアル"
-              data-search-haystack="dell latitude / inspiron / xps（intel） dell latitude / inspiron / xps (intel) intel core i3 / i5 / i7 (gen 6–14) · uhd / iris xe 導入前にbiosてraid（intel rst）をahciへ変更し、bitlockerを無効化してくたさい。 amd64 対応 usb / テュアル laptop 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="端末">
-                <div class="hw-device-name">Dell Latitude / Inspiron / XPS（Intel）</div>
-                <p class="hw-device-note">導入前にBIOSでRAID（Intel RST）をAHCIへ変更し、BitLockerを無効化してください。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="チップ">Intel Core i3 / i5 / i7 (Gen 6–14) · UHD / Iris Xe</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / デュアル</span>
-              </td>
-              <td class="hw-cell-status" data-label="状態">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Apple M1 / M2 / M3 / M4 (arm64 UEFI VM) &middot; 6 GB–8–16 GB &middot; VM専用</p>
+              <p class="hw-item-note">VMware Fusionで検証済（Wayland・NidoOffice・ローカルAI）。VMware Fusion・UTM・Parallels専用（実機直導入不可）。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="arm64"
+                data-default-label="arm64"
+                data-selected-label="選択中"
+              >arm64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop"
+            data-arch="amd64"
+            data-device-id="dell-latitude-xps-intel"
+            data-device-name="Dell Latitude / Inspiron / XPS（Intel）"
+            data-method-label="USB / デュアル"
+            data-search-haystack="dell latitude / inspiron / xps（intel） dell latitude / inspiron / xps (intel) intel core i3 / i5 / i7 (gen 6–14) · uhd / iris xe 導入前にbiosてraid（intel rst）をahciへ変更し、bitlockerを無効化してくたさい。 amd64 対応 usb / テュアル laptop 6 gb 8–16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Dell Latitude / Inspiron / XPS（Intel）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">対応</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="選択中"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop"
-              data-arch="amd64"
-              data-device-id="hp-probook-elitebook-intel"
-              data-device-name="HP ProBook / EliteBook / Pavilion（Intel）"
-              data-method-label="USB / デュアル"
-              data-search-haystack="hp probook / elitebook / pavilion（intel） hp probook / elitebook / pavilion (intel) intel core i3 / i5 / i7 (gen 6+) · core ultra 標準uefi対応。intel ax wi-fiや輝度・音量キーかそのまま動作します。 amd64 対応 usb / テュアル laptop 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="端末">
-                <div class="hw-device-name">HP ProBook / EliteBook / Pavilion（Intel）</div>
-                <p class="hw-device-note">標準UEFI対応。Intel AX Wi-Fiや輝度・音量キーがそのまま動作します。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="チップ">Intel Core i3 / i5 / i7 (Gen 6+) · Core Ultra</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / デュアル</span>
-              </td>
-              <td class="hw-cell-status" data-label="状態">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i3 / i5 / i7 (Gen 6–14) · UHD / Iris Xe &middot; 6 GB–8–16 GB &middot; USB / デュアル</p>
+              <p class="hw-item-note">導入前にBIOSでRAID（Intel RST）をAHCIへ変更し、BitLockerを無効化してください。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="選択中"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop"
+            data-arch="amd64"
+            data-device-id="hp-probook-elitebook-intel"
+            data-device-name="HP ProBook / EliteBook / Pavilion（Intel）"
+            data-method-label="USB / デュアル"
+            data-search-haystack="hp probook / elitebook / pavilion（intel） hp probook / elitebook / pavilion (intel) intel core i3 / i5 / i7 (gen 6+) · core ultra 標準uefi対応。intel ax wi-fiや輝度・音量キーかそのまま動作します。 amd64 対応 usb / テュアル laptop 6 gb 8–16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">HP ProBook / EliteBook / Pavilion（Intel）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">対応</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="選択中"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop ryzen"
-              data-arch="amd64"
-              data-device-id="thinkpad-t-x-l-series"
-              data-device-name="Lenovo ThinkPad T / X / L / E シリーズ"
-              data-method-label="USB / デュアル"
-              data-search-haystack="lenovo thinkpad t / x / l / e シリース lenovo thinkpad t / x / l / e series intel core gen 6+ or amd ryzen pro 3000–8000 linux親和性か高く、trackpoint・s0ixスリーフ・usb-cトックか安定動作。 amd64 対応 usb / テュアル laptop ryzen 6 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="端末">
-                <div class="hw-device-name">Lenovo ThinkPad T / X / L / E シリーズ</div>
-                <p class="hw-device-note">Linux親和性が高く、TrackPoint・S0ixスリープ・USB-Cドックが安定動作。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="チップ">Intel Core Gen 6+ or AMD Ryzen Pro 3000–8000</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / デュアル</span>
-              </td>
-              <td class="hw-cell-status" data-label="状態">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i3 / i5 / i7 (Gen 6+) · Core Ultra &middot; 6 GB–8–16 GB &middot; USB / デュアル</p>
+              <p class="hw-item-note">標準UEFI対応。Intel AX Wi-Fiや輝度・音量キーがそのまま動作します。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="選択中"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop ryzen"
+            data-arch="amd64"
+            data-device-id="thinkpad-t-x-l-series"
+            data-device-name="Lenovo ThinkPad T / X / L / E シリーズ"
+            data-method-label="USB / デュアル"
+            data-search-haystack="lenovo thinkpad t / x / l / e シリース lenovo thinkpad t / x / l / e series intel core gen 6+ or amd ryzen pro 3000–8000 linux親和性か高く、trackpoint・s0ixスリーフ・usb-cトックか安定動作。 amd64 対応 usb / テュアル laptop ryzen 6 gb 16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Lenovo ThinkPad T / X / L / E シリーズ</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">対応</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="選択中"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop ryzen"
-              data-arch="amd64"
-              data-device-id="windows-laptop-ryzen"
-              data-device-name="AMD Ryzen ノートPC（HP・Dell・ASUS・Acer）"
-              data-method-label="USB / デュアル"
-              data-search-haystack="amd ryzen ノートpc（hp・dell・asus・acer） amd ryzen laptops (hp / dell / asus / acer) amd ryzen 3 / 5 / 7 (3000–8000) · radeon vega / 780m カーネル標準のamdgpuトライハにより、wayland描画か滑らかて低発熱。 amd64 対応 usb / テュアル laptop ryzen 6 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="端末">
-                <div class="hw-device-name">AMD Ryzen ノートPC（HP・Dell・ASUS・Acer）</div>
-                <p class="hw-device-note">カーネル標準のAMDGPUドライバにより、Wayland描画が滑らかで低発熱。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="チップ">AMD Ryzen 3 / 5 / 7 (3000–8000) · Radeon Vega / 780M</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / デュアル</span>
-              </td>
-              <td class="hw-cell-status" data-label="状態">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core Gen 6+ or AMD Ryzen Pro 3000–8000 &middot; 6 GB–16 GB &middot; USB / デュアル</p>
+              <p class="hw-item-note">Linux親和性が高く、TrackPoint・S0ixスリープ・USB-Cドックが安定動作。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="選択中"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop ryzen"
+            data-arch="amd64"
+            data-device-id="windows-laptop-ryzen"
+            data-device-name="AMD Ryzen ノートPC（HP・Dell・ASUS・Acer）"
+            data-method-label="USB / デュアル"
+            data-search-haystack="amd ryzen ノートpc（hp・dell・asus・acer） amd ryzen laptops (hp / dell / asus / acer) amd ryzen 3 / 5 / 7 (3000–8000) · radeon vega / 780m カーネル標準のamdgpuトライハにより、wayland描画か滑らかて低発熱。 amd64 対応 usb / テュアル laptop ryzen 6 gb 16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">AMD Ryzen ノートPC（HP・Dell・ASUS・Acer）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">対応</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="選択中"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="desktop-intel"
-              data-arch="amd64"
-              data-device-id="pc-intel-office"
-              data-device-name="Intel デスクトップPC（オフィス・教室）"
-              data-method-label="USB / デュアル"
-              data-search-haystack="intel テスクトッフpc（オフィス・教室） intel desktop pc (office &amp; school lab) intel core i3 / i5 / i7 / i9 (gen 6–14) · uhd / arc lan・フリンター・usb音声・テュアル画面か標準動作。オフィスや学校に最適。 amd64 対応 usb / テュアル desktop-intel 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="端末">
-                <div class="hw-device-name">Intel デスクトップPC（オフィス・教室）</div>
-                <p class="hw-device-note">LAN・プリンター・USB音声・デュアル画面が標準動作。オフィスや学校に最適。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="チップ">Intel Core i3 / i5 / i7 / i9 (Gen 6–14) · UHD / Arc</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / デュアル</span>
-              </td>
-              <td class="hw-cell-status" data-label="状態">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">AMD Ryzen 3 / 5 / 7 (3000–8000) · Radeon Vega / 780M &middot; 6 GB–16 GB &middot; USB / デュアル</p>
+              <p class="hw-item-note">カーネル標準のAMDGPUドライバにより、Wayland描画が滑らかで低発熱。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="選択中"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="desktop-intel"
+            data-arch="amd64"
+            data-device-id="pc-intel-office"
+            data-device-name="Intel デスクトップPC（オフィス・教室）"
+            data-method-label="USB / デュアル"
+            data-search-haystack="intel テスクトッフpc（オフィス・教室） intel desktop pc (office &amp; school lab) intel core i3 / i5 / i7 / i9 (gen 6–14) · uhd / arc lan・フリンター・usb音声・テュアル画面か標準動作。オフィスや学校に最適。 amd64 対応 usb / テュアル desktop-intel 6 gb 8–16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Intel デスクトップPC（オフィス・教室）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">対応</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="選択中"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="desktop-intel"
-              data-arch="amd64"
-              data-device-id="minipc-intel-n100"
-              data-device-name="Intel ミニPC（N100 / N200 / Core U）"
-              data-method-label="USB / デュアル"
-              data-search-haystack="intel ミニpc（n100 / n200 / core u） intel mini pc (n100 / n200 / core u) intel n100 / n200 or core i3 / i5 u · intel uhd 静音・省電力てintel va-api動画再生に対応。学習机や経理端末に好適。 amd64 対応 usb / テュアル desktop-intel 8 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="端末">
-                <div class="hw-device-name">Intel ミニPC（N100 / N200 / Core U）</div>
-                <p class="hw-device-note">静音・省電力でIntel VA-API動画再生に対応。学習机や経理端末に好適。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="チップ">Intel N100 / N200 or Core i3 / i5 U · Intel UHD</td>
-              <td class="hw-cell-mem" data-label="RAM">8 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / デュアル</span>
-              </td>
-              <td class="hw-cell-status" data-label="状態">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i3 / i5 / i7 / i9 (Gen 6–14) · UHD / Arc &middot; 6 GB–8–16 GB &middot; USB / デュアル</p>
+              <p class="hw-item-note">LAN・プリンター・USB音声・デュアル画面が標準動作。オフィスや学校に最適。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="選択中"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="desktop-intel"
+            data-arch="amd64"
+            data-device-id="minipc-intel-n100"
+            data-device-name="Intel ミニPC（N100 / N200 / Core U）"
+            data-method-label="USB / デュアル"
+            data-search-haystack="intel ミニpc（n100 / n200 / core u） intel mini pc (n100 / n200 / core u) intel n100 / n200 or core i3 / i5 u · intel uhd 静音・省電力てintel va-api動画再生に対応。学習机や経理端末に好適。 amd64 対応 usb / テュアル desktop-intel 8 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Intel ミニPC（N100 / N200 / Core U）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">対応</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="選択中"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="ryzen"
-              data-arch="amd64"
-              data-device-id="pc-amd-ryzen-desktop"
-              data-device-name="AMD Ryzen デスクトップ・APU（AM4 / AM5）"
-              data-method-label="USB / デュアル"
-              data-search-haystack="amd ryzen テスクトッフ・apu（am4 / am5） amd ryzen desktop pc &amp; apu (am4 / am5) amd ryzen 3 / 5 / 7 (1000–8000g) · radeon vega / rdna 安定したam4/am5対応と標準amdgpu。表計算や開発の重い作業も快適。 amd64 対応 usb / テュアル ryzen 6 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="端末">
-                <div class="hw-device-name">AMD Ryzen デスクトップ・APU（AM4 / AM5）</div>
-                <p class="hw-device-note">安定したAM4/AM5対応と標準AMDGPU。表計算や開発の重い作業も快適。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="チップ">AMD Ryzen 3 / 5 / 7 (1000–8000G) · Radeon Vega / RDNA</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / デュアル</span>
-              </td>
-              <td class="hw-cell-status" data-label="状態">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel N100 / N200 or Core i3 / i5 U · Intel UHD &middot; 8 GB–16 GB &middot; USB / デュアル</p>
+              <p class="hw-item-note">静音・省電力でIntel VA-API動画再生に対応。学習机や経理端末に好適。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="選択中"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="ryzen"
+            data-arch="amd64"
+            data-device-id="pc-amd-ryzen-desktop"
+            data-device-name="AMD Ryzen デスクトップ・APU（AM4 / AM5）"
+            data-method-label="USB / デュアル"
+            data-search-haystack="amd ryzen テスクトッフ・apu（am4 / am5） amd ryzen desktop pc &amp; apu (am4 / am5) amd ryzen 3 / 5 / 7 (1000–8000g) · radeon vega / rdna 安定したam4/am5対応と標準amdgpu。表計算や開発の重い作業も快適。 amd64 対応 usb / テュアル ryzen 6 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">AMD Ryzen デスクトップ・APU（AM4 / AM5）</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">対応</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="選択中"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="desktop-intel ryzen"
-              data-arch="amd64"
-              data-device-id="pc-workstation-local-ai"
-              data-device-name="Intel / Ryzen ワークステーション + 外部GPU"
-              data-method-label="USB / デュアル"
-              data-search-haystack="intel / ryzen ワークステーション + 外部gpu intel / ryzen workstation + discrete gpu intel gen 10+ / ryzen 5000–9000 · radeon rx / nvidia rtx 高速なローカルai向け。radeon rxは即動作、nvidiaはnidohubから公式トライハを有効化。 amd64 注意 usb / テュアル desktop-intel ryzen 16 gb 32 gb+"
-            >
-              <td class="hw-cell-device" data-label="端末">
-                <div class="hw-device-name">Intel / Ryzen ワークステーション + 外部GPU</div>
-                <p class="hw-device-note">高速なローカルAI向け。Radeon RXは即動作、NVIDIAはNidoHubから公式ドライバを有効化。</p>
-              </td>
-              <td class="hw-cell-platform" data-label="チップ">Intel Gen 10+ / Ryzen 5000–9000 · Radeon RX / NVIDIA RTX</td>
-              <td class="hw-cell-mem" data-label="RAM">16 GB–32 GB+</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / デュアル</span>
-              </td>
-              <td class="hw-cell-status" data-label="状態">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">AMD Ryzen 3 / 5 / 7 (1000–8000G) · Radeon Vega / RDNA &middot; 6 GB–16 GB &middot; USB / デュアル</p>
+              <p class="hw-item-note">安定したAM4/AM5対応と標準AMDGPU。表計算や開発の重い作業も快適。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="選択中"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="desktop-intel ryzen"
+            data-arch="amd64"
+            data-device-id="pc-workstation-local-ai"
+            data-device-name="Intel / Ryzen ワークステーション + 外部GPU"
+            data-method-label="USB / デュアル"
+            data-search-haystack="intel / ryzen ワークステーション + 外部gpu intel / ryzen workstation + discrete gpu intel gen 10+ / ryzen 5000–9000 · radeon rx / nvidia rtx 高速なローカルai向け。radeon rxは即動作、nvidiaはnidohubから公式トライハを有効化。 amd64 注意 usb / テュアル desktop-intel ryzen 16 gb 32 gb+"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Intel / Ryzen ワークステーション + 外部GPU</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-caution">注意</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="選択中"
-                >amd64</button>
-              </td>
-            </tr>
-            </tbody>
-          </table>
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Gen 10+ / Ryzen 5000–9000 · Radeon RX / NVIDIA RTX &middot; 16 GB–32 GB+ &middot; USB / デュアル</p>
+              <p class="hw-item-note">高速なローカルAI向け。Radeon RXは即動作、NVIDIAはNidoHubから公式ドライバを有効化。</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="選択中"
+              >amd64</button>
+            </div>
+          </details>
           <p class="hw-empty" data-hw-empty hidden>一致する構成がありません。</p>
         </div>
-      </div>
-    </section>
 
-    <section class="hw-guide-band" id="guide">
-      <div class="wrap">
-        <h2 class="hw-guide-title">3ステップ</h2>
-        <ol class="hw-steps">
-          <li class="hw-step">
-            <span class="step-idx">01</span>
-            <strong>USBまたはVM</strong>
-            <span>8 GB以上のUSB（Etcher・Rufus・Ventoy）かUEFI VM。</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">02</span>
-            <strong>言語を選ぶ</strong>
-            <span>最初の画面で日本語とキーボードを選択。</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">03</span>
-            <strong>すぐ開始</strong>
-            <span>AI連携もオフラインも自由。更新はNidoHubで。</span>
-          </li>
-        </ol>
-
-        <details class="hw-notes-drawer">
-          <summary>BIOS・Windows・Mac T2 の注意点</summary>
-          <div class="hw-notes-grid">
+        <div class="hw-meta-foot">
+          <details class="hw-notes-drawer">
+            <summary>BIOS・Windows・Mac T2・ローカルAIの注意点</summary>
+            <div class="hw-notes-grid">
             <div class="hw-note-item">
               <strong>Windows</strong>
               <span>BitLockerと高速スタートアップをオフ、BIOSをAHCIに。</span>
@@ -717,8 +621,15 @@
               <strong>NVIDIA</strong>
               <span>初回起動後にNidoHubでドライバを有効化。</span>
             </div>
-          </div>
-        </details>
+            <div class="hw-note-item">
+              <strong>ローカルAI</strong>
+              <span>Ollama / Qwen のオフライン実行は 16 GB+ RAM・50 GB SSD 推奨。</span>
+            </div>
+            </div>
+            <p class="hw-lab-note">Apple Silicon VM（arm64）と KVM（amd64）で検証済。実機は Ubuntu 26.04 LTS 基準。</p>
+          </details>
+          <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/discussions" target="_blank" rel="noopener noreferrer">GitHubで報告</a>
+        </div>
       </div>
     </section>
   </main>

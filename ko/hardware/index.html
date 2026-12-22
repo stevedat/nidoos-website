@@ -110,35 +110,29 @@
 
   <main>
     <section class="hw-hero" id="get-iso">
-      <div class="wrap">
+      <div class="wrap hw-narrow">
         <div class="hw-hero-head">
-          <h1>지원 기기 및 다운로드</h1>
-          <p class="hw-hero-lead">기기를 고르거나 바로 ISO를 내려받으세요.</p>
+          <h1>NidoOS 받기.</h1>
+          <p class="hw-hero-lead">RAM 6 GB · SSD 25 GB부터 · 무료.</p>
         </div>
 
-        <div class="hw-download-panel" role="region" aria-label="ISO 받기">
-          <div class="hw-download-top">
-            <div>
-              <h2 class="hw-download-title">NidoOS <span data-release-version>0.2.1</span></h2>
-              <p
-                class="hw-selected-hint"
-                data-selected-hint
-                data-default-hint="무료 · Ubuntu 26.04 LTS 기반 · 아래에서 기기 선택."
-                data-hint-template="{device} — {arch} ({method})"
-              >무료 · Ubuntu 26.04 LTS 기반 · 아래에서 기기 선택.</p>
-            </div>
-
-            <div class="download-dock">
-              <div class="arch-toggle" role="group" aria-label="Architecture">
-                <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">PC &amp; Intel Mac (amd64)</button>
-                <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon VM &amp; ARM (arm64)</button>
-              </div>
-              <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-                <span>ISO 받기</span>
-                <span class="btn-size" data-primary-size>5.25 GiB</span>
-              </a>
-            </div>
+        <div class="hw-stage" role="region" aria-label="ISO 받기">
+          <div class="capsule-dock hw-arch-dock" role="group" aria-label="Architecture">
+            <button type="button" class="capsule-tab arch-btn" data-arch="amd64" aria-pressed="true">PC &amp; Intel Mac (amd64)</button>
+            <button type="button" class="capsule-tab arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon VM &amp; ARM (arm64)</button>
           </div>
+
+          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
+            <span>ISO 받기</span>
+            <span class="btn-size" data-primary-size>5.25 GiB</span>
+          </a>
+
+          <p
+            class="hw-selected-hint"
+            data-selected-hint
+            data-default-hint="NidoOS 0.2.1 · Ubuntu 26.04 LTS 기반"
+            data-hint-template="{device} — {arch} ({method})"
+          >NidoOS <span data-release-version>0.2.1</span> · Ubuntu 26.04 LTS 기반</p>
 
           <details class="verify-drawer">
             <summary>SHA-256 및 검증</summary>
@@ -162,46 +156,49 @@
           </details>
         </div>
 
-        <div class="hw-tiers" aria-label="Requirements">
-          <div class="hw-tier">
-            <span class="hw-tier-name">최소</span>
-            <strong class="hw-tier-spec">6 GB RAM · 25 GB SSD</strong>
-            <span class="hw-tier-note">Core 6세대+ · Ryzen 1000+ · ARM64</span>
-          </div>
-          <div class="hw-tier">
-            <span class="hw-tier-name">권장</span>
-            <strong class="hw-tier-spec">8–16 GB RAM · 40 GB NVMe</strong>
-            <span class="hw-tier-note">Core 8세대+ · Ryzen 3000+ · Apple Silicon VM</span>
-          </div>
-          <div class="hw-tier">
-            <span class="hw-tier-name">로컬 AI</span>
-            <strong class="hw-tier-spec">16 GB+ RAM · 50 GB SSD</strong>
-            <span class="hw-tier-note">오프라인 Ollama / Qwen (GPU 선택)</span>
-          </div>
-        </div>
+        <ol class="hw-steps" aria-label="세 단계">
+          <li class="hw-step">
+            <span class="step-idx">01</span>
+            <strong>USB 또는 VM</strong>
+            <span>8 GB+ USB(Etcher, Rufus, Ventoy) 또는 UEFI VM.</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">02</span>
+            <strong>언어 선택</strong>
+            <span>첫 화면에서 한국어와 키보드 선택.</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">03</span>
+            <strong>바로 시작</strong>
+            <span>AI 연결 또는 오프라인 사용. 업데이트는 NidoHub에서.</span>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="hw-matrix-band" id="matrix" data-hw-matrix>
-      <div class="wrap">
+    <section class="hw-matrix-band" id="matrix" data-hw-matrix data-default-cat="laptop">
+      <div class="wrap hw-narrow">
         <div class="hw-matrix-head">
-          <h2>지원 구성</h2>
-          <p class="hw-lab-line">
-            <span>Apple Silicon VM(arm64)과 KVM(amd64) 검증됨. 실기기는 Ubuntu 26.04 LTS 기준.</span>
-            <a href="https://github.com/stevedat/Nido_OS/discussions" target="_blank" rel="noopener noreferrer">GitHub에 보고</a>
-          </p>
+          <h2>내 기기 확인</h2>
+          <input
+            type="search"
+            class="hw-search-input"
+            data-hw-search
+            placeholder="모델 또는 칩 검색…"
+            aria-label="모델 또는 칩 검색…"
+            autocomplete="off"
+          />
         </div>
 
-        <div class="hw-toolbar">
-          <div class="hw-filters" role="group" aria-label="지원 구성">
+        <div class="hw-filters" role="group" aria-label="내 기기 확인">
             <button
               type="button"
               class="hw-filter-btn"
-              data-hw-filter="all"
+              data-hw-filter="laptop"
               aria-pressed="true"
             >
-              <span>전체</span>
-              <span class="hw-filter-count">12</span>
+              <span>노트북</span>
+              <span class="hw-filter-count">4</span>
             </button>
             <button
               type="button"
@@ -210,15 +207,6 @@
               aria-pressed="false"
             >
               <span>MacBook</span>
-              <span class="hw-filter-count">4</span>
-            </button>
-            <button
-              type="button"
-              class="hw-filter-btn"
-              data-hw-filter="laptop"
-              aria-pressed="false"
-            >
-              <span>노트북</span>
               <span class="hw-filter-count">4</span>
             </button>
             <button
@@ -239,472 +227,388 @@
               <span>AMD Ryzen</span>
               <span class="hw-filter-count">4</span>
             </button>
-          </div>
-
-          <div class="hw-search-wrap">
-            <input
-              type="search"
-              class="hw-search-input"
-              data-hw-search
-              placeholder="모델 또는 칩 검색…"
-              aria-label="모델 또는 칩 검색…"
-              autocomplete="off"
-            />
-          </div>
         </div>
 
-        <div class="hw-table-wrap">
-          <table class="hw-table">
-            <thead>
-              <tr>
-                <th scope="col">기기</th>
-                <th scope="col">칩</th>
-                <th scope="col">RAM</th>
-                <th scope="col">ISO</th>
-                <th scope="col">상태</th>
-                <th scope="col"><span class="sr-only">Action</span></th>
-              </tr>
-            </thead>
-            <tbody>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="amd64"
-              data-device-id="macbook-air-2015-2017"
-              data-device-name="MacBook Air (2015–2017 · Intel)"
-              data-method-label="USB / 듀얼"
-              data-search-haystack="macbook air (2015–2017 · intel) macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 비 t2 모델. usb uefi 직접 설치(broadcom wi-fi·팬 제어 내장). amd64 지원 usb / 듀얼 macbook 6 gb 8 gb"
-            >
-              <td class="hw-cell-device" data-label="기기">
-                <div class="hw-device-name">MacBook Air (2015–2017 · Intel)</div>
-                <p class="hw-device-note">비 T2 모델. USB UEFI 직접 설치(Broadcom Wi-Fi·팬 제어 내장).</p>
-              </td>
-              <td class="hw-cell-platform" data-label="칩">Intel Core i5 / i7 (Gen 5–6) · HD 6000</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / 듀얼</span>
-              </td>
-              <td class="hw-cell-status" data-label="상태">
+        <div class="hw-list">
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="amd64"
+            data-device-id="macbook-air-2015-2017"
+            data-device-name="MacBook Air (2015–2017 · Intel)"
+            data-method-label="USB / 듀얼"
+            data-search-haystack="macbook air (2015–2017 · intel) macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 비 t2 모델. usb uefi 직접 설치(broadcom wi-fi·팬 제어 내장). amd64 지원 usb / 듀얼 macbook 6 gb 8 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Air (2015–2017 · Intel)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">지원</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="선택됨"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="amd64"
-              data-device-id="macbook-pro-2015-2017"
-              data-device-name="MacBook Pro 13&quot; / 15&quot; (2015–2017 · Intel)"
-              data-method-label="USB / 듀얼"
-              data-search-haystack="macbook pro 13&quot; / 15&quot; (2015–2017 · intel) macbook pro 13&quot; / 15&quot; (2015–2017 · intel) intel core i5 / i7 (gen 5–7) · iris / iris plus 비 t2 retina 모델. wayland hidpi, 트랙패드 제스처, 절전 복귀가 안정적입니다. amd64 지원 usb / 듀얼 macbook 8 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="기기">
-                <div class="hw-device-name">MacBook Pro 13&quot; / 15&quot; (2015–2017 · Intel)</div>
-                <p class="hw-device-note">비 T2 Retina 모델. Wayland HiDPI, 트랙패드 제스처, 절전 복귀가 안정적입니다.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="칩">Intel Core i5 / i7 (Gen 5–7) · Iris / Iris Plus</td>
-              <td class="hw-cell-mem" data-label="RAM">8 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / 듀얼</span>
-              </td>
-              <td class="hw-cell-status" data-label="상태">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i5 / i7 (Gen 5–6) · HD 6000 &middot; 6 GB–8 GB &middot; USB / 듀얼</p>
+              <p class="hw-item-note">비 T2 모델. USB UEFI 직접 설치(Broadcom Wi-Fi·팬 제어 내장).</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="선택됨"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="amd64"
+            data-device-id="macbook-pro-2015-2017"
+            data-device-name="MacBook Pro 13&quot; / 15&quot; (2015–2017 · Intel)"
+            data-method-label="USB / 듀얼"
+            data-search-haystack="macbook pro 13&quot; / 15&quot; (2015–2017 · intel) macbook pro 13&quot; / 15&quot; (2015–2017 · intel) intel core i5 / i7 (gen 5–7) · iris / iris plus 비 t2 retina 모델. wayland hidpi, 트랙패드 제스처, 절전 복귀가 안정적입니다. amd64 지원 usb / 듀얼 macbook 8 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Pro 13&quot; / 15&quot; (2015–2017 · Intel)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">지원</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="선택됨"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="amd64"
-              data-device-id="macbook-intel-t2-2018-2020"
-              data-device-name="MacBook Air / Pro (2018–2020 · T2)"
-              data-method-label="USB / 듀얼"
-              data-search-haystack="macbook air / pro (2018–2020 · t2) macbook air / pro (2018–2020 · t2) intel core i5 / i7 / i9 (gen 8–10) · apple t2 macos에서 보안 부팅 해제 필요. 내장 키보드·오디오·wi-fi에 t2 설정이 필요할 수 있음. amd64 참고 usb / 듀얼 macbook 8 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="기기">
-                <div class="hw-device-name">MacBook Air / Pro (2018–2020 · T2)</div>
-                <p class="hw-device-note">macOS에서 보안 부팅 해제 필요. 내장 키보드·오디오·Wi-Fi에 T2 설정이 필요할 수 있음.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="칩">Intel Core i5 / i7 / i9 (Gen 8–10) · Apple T2</td>
-              <td class="hw-cell-mem" data-label="RAM">8 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / 듀얼</span>
-              </td>
-              <td class="hw-cell-status" data-label="상태">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i5 / i7 (Gen 5–7) · Iris / Iris Plus &middot; 8 GB–16 GB &middot; USB / 듀얼</p>
+              <p class="hw-item-note">비 T2 Retina 모델. Wayland HiDPI, 트랙패드 제스처, 절전 복귀가 안정적입니다.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="선택됨"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="amd64"
+            data-device-id="macbook-intel-t2-2018-2020"
+            data-device-name="MacBook Air / Pro (2018–2020 · T2)"
+            data-method-label="USB / 듀얼"
+            data-search-haystack="macbook air / pro (2018–2020 · t2) macbook air / pro (2018–2020 · t2) intel core i5 / i7 / i9 (gen 8–10) · apple t2 macos에서 보안 부팅 해제 필요. 내장 키보드·오디오·wi-fi에 t2 설정이 필요할 수 있음. amd64 참고 usb / 듀얼 macbook 8 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Air / Pro (2018–2020 · T2)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-caution">참고</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="선택됨"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="arm64"
-              data-device-id="macbook-apple-silicon-vm"
-              data-device-name="MacBook Air / Pro (Apple Silicon M1–M4)"
-              data-method-label="VM 전용"
-              data-search-haystack="macbook air / pro (apple silicon m1–m4) macbook air / pro (apple silicon m1–m4) apple m1 / m2 / m3 / m4 (arm64 uefi vm) vmware fusion에서 검증됨(wayland, nidooffice, 로컬 ai). vmware fusion·utm·parallels 전용(직접 설치 미지원). arm64 검증됨 vm 전용 macbook 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="기기">
-                <div class="hw-device-name">MacBook Air / Pro (Apple Silicon M1–M4)</div>
-                <p class="hw-device-note">VMware Fusion에서 검증됨(Wayland, NidoOffice, 로컬 AI). VMware Fusion·UTM·Parallels 전용(직접 설치 미지원).</p>
-              </td>
-              <td class="hw-cell-platform" data-label="칩">Apple M1 / M2 / M3 / M4 (arm64 UEFI VM)</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">arm64</code>
-                <span class="hw-method-text">VM 전용</span>
-              </td>
-              <td class="hw-cell-status" data-label="상태">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i5 / i7 / i9 (Gen 8–10) · Apple T2 &middot; 8 GB–16 GB &middot; USB / 듀얼</p>
+              <p class="hw-item-note">macOS에서 보안 부팅 해제 필요. 내장 키보드·오디오·Wi-Fi에 T2 설정이 필요할 수 있음.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="선택됨"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="arm64"
+            data-device-id="macbook-apple-silicon-vm"
+            data-device-name="MacBook Air / Pro (Apple Silicon M1–M4)"
+            data-method-label="VM 전용"
+            data-search-haystack="macbook air / pro (apple silicon m1–m4) macbook air / pro (apple silicon m1–m4) apple m1 / m2 / m3 / m4 (arm64 uefi vm) vmware fusion에서 검증됨(wayland, nidooffice, 로컬 ai). vmware fusion·utm·parallels 전용(직접 설치 미지원). arm64 검증됨 vm 전용 macbook 6 gb 8–16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Air / Pro (Apple Silicon M1–M4)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-tested">검증됨</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="arm64"
-                  data-default-label="arm64"
-                  data-selected-label="선택됨"
-                >arm64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop"
-              data-arch="amd64"
-              data-device-id="dell-latitude-xps-intel"
-              data-device-name="Dell Latitude / Inspiron / XPS (Intel)"
-              data-method-label="USB / 듀얼"
-              data-search-haystack="dell latitude / inspiron / xps (intel) dell latitude / inspiron / xps (intel) intel core i3 / i5 / i7 (gen 6–14) · uhd / iris xe 설치 전 bios에서 raid(intel rst)를 ahci로 바꾸고 bitlocker를 해제하세요. amd64 지원 usb / 듀얼 laptop 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="기기">
-                <div class="hw-device-name">Dell Latitude / Inspiron / XPS (Intel)</div>
-                <p class="hw-device-note">설치 전 BIOS에서 RAID(Intel RST)를 AHCI로 바꾸고 BitLocker를 해제하세요.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="칩">Intel Core i3 / i5 / i7 (Gen 6–14) · UHD / Iris Xe</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / 듀얼</span>
-              </td>
-              <td class="hw-cell-status" data-label="상태">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Apple M1 / M2 / M3 / M4 (arm64 UEFI VM) &middot; 6 GB–8–16 GB &middot; VM 전용</p>
+              <p class="hw-item-note">VMware Fusion에서 검증됨(Wayland, NidoOffice, 로컬 AI). VMware Fusion·UTM·Parallels 전용(직접 설치 미지원).</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="arm64"
+                data-default-label="arm64"
+                data-selected-label="선택됨"
+              >arm64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop"
+            data-arch="amd64"
+            data-device-id="dell-latitude-xps-intel"
+            data-device-name="Dell Latitude / Inspiron / XPS (Intel)"
+            data-method-label="USB / 듀얼"
+            data-search-haystack="dell latitude / inspiron / xps (intel) dell latitude / inspiron / xps (intel) intel core i3 / i5 / i7 (gen 6–14) · uhd / iris xe 설치 전 bios에서 raid(intel rst)를 ahci로 바꾸고 bitlocker를 해제하세요. amd64 지원 usb / 듀얼 laptop 6 gb 8–16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Dell Latitude / Inspiron / XPS (Intel)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">지원</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="선택됨"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop"
-              data-arch="amd64"
-              data-device-id="hp-probook-elitebook-intel"
-              data-device-name="HP ProBook / EliteBook / Pavilion (Intel)"
-              data-method-label="USB / 듀얼"
-              data-search-haystack="hp probook / elitebook / pavilion (intel) hp probook / elitebook / pavilion (intel) intel core i3 / i5 / i7 (gen 6+) · core ultra 표준 uefi 부팅과 intel ax wi-fi, 밝기·음량 단축키가 바로 동작합니다. amd64 지원 usb / 듀얼 laptop 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="기기">
-                <div class="hw-device-name">HP ProBook / EliteBook / Pavilion (Intel)</div>
-                <p class="hw-device-note">표준 UEFI 부팅과 Intel AX Wi-Fi, 밝기·음량 단축키가 바로 동작합니다.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="칩">Intel Core i3 / i5 / i7 (Gen 6+) · Core Ultra</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / 듀얼</span>
-              </td>
-              <td class="hw-cell-status" data-label="상태">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i3 / i5 / i7 (Gen 6–14) · UHD / Iris Xe &middot; 6 GB–8–16 GB &middot; USB / 듀얼</p>
+              <p class="hw-item-note">설치 전 BIOS에서 RAID(Intel RST)를 AHCI로 바꾸고 BitLocker를 해제하세요.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="선택됨"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop"
+            data-arch="amd64"
+            data-device-id="hp-probook-elitebook-intel"
+            data-device-name="HP ProBook / EliteBook / Pavilion (Intel)"
+            data-method-label="USB / 듀얼"
+            data-search-haystack="hp probook / elitebook / pavilion (intel) hp probook / elitebook / pavilion (intel) intel core i3 / i5 / i7 (gen 6+) · core ultra 표준 uefi 부팅과 intel ax wi-fi, 밝기·음량 단축키가 바로 동작합니다. amd64 지원 usb / 듀얼 laptop 6 gb 8–16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">HP ProBook / EliteBook / Pavilion (Intel)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">지원</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="선택됨"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop ryzen"
-              data-arch="amd64"
-              data-device-id="thinkpad-t-x-l-series"
-              data-device-name="Lenovo ThinkPad T / X / L / E 시리즈"
-              data-method-label="USB / 듀얼"
-              data-search-haystack="lenovo thinkpad t / x / l / e 시리즈 lenovo thinkpad t / x / l / e series intel core gen 6+ or amd ryzen pro 3000–8000 linux 호환성이 뛰어나 trackpoint, s0ix 절전, usb-c 독이 안정적으로 동작합니다. amd64 지원 usb / 듀얼 laptop ryzen 6 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="기기">
-                <div class="hw-device-name">Lenovo ThinkPad T / X / L / E 시리즈</div>
-                <p class="hw-device-note">Linux 호환성이 뛰어나 TrackPoint, S0ix 절전, USB-C 독이 안정적으로 동작합니다.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="칩">Intel Core Gen 6+ or AMD Ryzen Pro 3000–8000</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / 듀얼</span>
-              </td>
-              <td class="hw-cell-status" data-label="상태">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i3 / i5 / i7 (Gen 6+) · Core Ultra &middot; 6 GB–8–16 GB &middot; USB / 듀얼</p>
+              <p class="hw-item-note">표준 UEFI 부팅과 Intel AX Wi-Fi, 밝기·음량 단축키가 바로 동작합니다.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="선택됨"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop ryzen"
+            data-arch="amd64"
+            data-device-id="thinkpad-t-x-l-series"
+            data-device-name="Lenovo ThinkPad T / X / L / E 시리즈"
+            data-method-label="USB / 듀얼"
+            data-search-haystack="lenovo thinkpad t / x / l / e 시리즈 lenovo thinkpad t / x / l / e series intel core gen 6+ or amd ryzen pro 3000–8000 linux 호환성이 뛰어나 trackpoint, s0ix 절전, usb-c 독이 안정적으로 동작합니다. amd64 지원 usb / 듀얼 laptop ryzen 6 gb 16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Lenovo ThinkPad T / X / L / E 시리즈</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">지원</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="선택됨"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop ryzen"
-              data-arch="amd64"
-              data-device-id="windows-laptop-ryzen"
-              data-device-name="AMD Ryzen 노트북 (HP / Dell / ASUS / Acer)"
-              data-method-label="USB / 듀얼"
-              data-search-haystack="amd ryzen 노트북 (hp / dell / asus / acer) amd ryzen laptops (hp / dell / asus / acer) amd ryzen 3 / 5 / 7 (3000–8000) · radeon vega / 780m 커널 기본 amdgpu 드라이버로 wayland 그래픽이 부드럽고 발열이 적습니다. amd64 지원 usb / 듀얼 laptop ryzen 6 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="기기">
-                <div class="hw-device-name">AMD Ryzen 노트북 (HP / Dell / ASUS / Acer)</div>
-                <p class="hw-device-note">커널 기본 AMDGPU 드라이버로 Wayland 그래픽이 부드럽고 발열이 적습니다.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="칩">AMD Ryzen 3 / 5 / 7 (3000–8000) · Radeon Vega / 780M</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / 듀얼</span>
-              </td>
-              <td class="hw-cell-status" data-label="상태">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core Gen 6+ or AMD Ryzen Pro 3000–8000 &middot; 6 GB–16 GB &middot; USB / 듀얼</p>
+              <p class="hw-item-note">Linux 호환성이 뛰어나 TrackPoint, S0ix 절전, USB-C 독이 안정적으로 동작합니다.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="선택됨"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop ryzen"
+            data-arch="amd64"
+            data-device-id="windows-laptop-ryzen"
+            data-device-name="AMD Ryzen 노트북 (HP / Dell / ASUS / Acer)"
+            data-method-label="USB / 듀얼"
+            data-search-haystack="amd ryzen 노트북 (hp / dell / asus / acer) amd ryzen laptops (hp / dell / asus / acer) amd ryzen 3 / 5 / 7 (3000–8000) · radeon vega / 780m 커널 기본 amdgpu 드라이버로 wayland 그래픽이 부드럽고 발열이 적습니다. amd64 지원 usb / 듀얼 laptop ryzen 6 gb 16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">AMD Ryzen 노트북 (HP / Dell / ASUS / Acer)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">지원</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="선택됨"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="desktop-intel"
-              data-arch="amd64"
-              data-device-id="pc-intel-office"
-              data-device-name="Intel 데스크톱 PC (사무실 · 실습실)"
-              data-method-label="USB / 듀얼"
-              data-search-haystack="intel 데스크톱 pc (사무실 · 실습실) intel desktop pc (office &amp; school lab) intel core i3 / i5 / i7 / i9 (gen 6–14) · uhd / arc lan, 프린터, usb 오디오, 듀얼 모니터가 바로 동작해 사무실과 실습실에 적합합니다. amd64 지원 usb / 듀얼 desktop-intel 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="기기">
-                <div class="hw-device-name">Intel 데스크톱 PC (사무실 · 실습실)</div>
-                <p class="hw-device-note">LAN, 프린터, USB 오디오, 듀얼 모니터가 바로 동작해 사무실과 실습실에 적합합니다.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="칩">Intel Core i3 / i5 / i7 / i9 (Gen 6–14) · UHD / Arc</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / 듀얼</span>
-              </td>
-              <td class="hw-cell-status" data-label="상태">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">AMD Ryzen 3 / 5 / 7 (3000–8000) · Radeon Vega / 780M &middot; 6 GB–16 GB &middot; USB / 듀얼</p>
+              <p class="hw-item-note">커널 기본 AMDGPU 드라이버로 Wayland 그래픽이 부드럽고 발열이 적습니다.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="선택됨"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="desktop-intel"
+            data-arch="amd64"
+            data-device-id="pc-intel-office"
+            data-device-name="Intel 데스크톱 PC (사무실 · 실습실)"
+            data-method-label="USB / 듀얼"
+            data-search-haystack="intel 데스크톱 pc (사무실 · 실습실) intel desktop pc (office &amp; school lab) intel core i3 / i5 / i7 / i9 (gen 6–14) · uhd / arc lan, 프린터, usb 오디오, 듀얼 모니터가 바로 동작해 사무실과 실습실에 적합합니다. amd64 지원 usb / 듀얼 desktop-intel 6 gb 8–16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Intel 데스크톱 PC (사무실 · 실습실)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">지원</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="선택됨"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="desktop-intel"
-              data-arch="amd64"
-              data-device-id="minipc-intel-n100"
-              data-device-name="Intel 미니 PC (N100 / N200 / Core U)"
-              data-method-label="USB / 듀얼"
-              data-search-haystack="intel 미니 pc (n100 / n200 / core u) intel mini pc (n100 / n200 / core u) intel n100 / n200 or core i3 / i5 u · intel uhd 저소음·저전력에 intel va-api 영상 디코딩 지원으로 학습·회계 업무에 알맞습니다. amd64 지원 usb / 듀얼 desktop-intel 8 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="기기">
-                <div class="hw-device-name">Intel 미니 PC (N100 / N200 / Core U)</div>
-                <p class="hw-device-note">저소음·저전력에 Intel VA-API 영상 디코딩 지원으로 학습·회계 업무에 알맞습니다.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="칩">Intel N100 / N200 or Core i3 / i5 U · Intel UHD</td>
-              <td class="hw-cell-mem" data-label="RAM">8 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / 듀얼</span>
-              </td>
-              <td class="hw-cell-status" data-label="상태">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i3 / i5 / i7 / i9 (Gen 6–14) · UHD / Arc &middot; 6 GB–8–16 GB &middot; USB / 듀얼</p>
+              <p class="hw-item-note">LAN, 프린터, USB 오디오, 듀얼 모니터가 바로 동작해 사무실과 실습실에 적합합니다.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="선택됨"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="desktop-intel"
+            data-arch="amd64"
+            data-device-id="minipc-intel-n100"
+            data-device-name="Intel 미니 PC (N100 / N200 / Core U)"
+            data-method-label="USB / 듀얼"
+            data-search-haystack="intel 미니 pc (n100 / n200 / core u) intel mini pc (n100 / n200 / core u) intel n100 / n200 or core i3 / i5 u · intel uhd 저소음·저전력에 intel va-api 영상 디코딩 지원으로 학습·회계 업무에 알맞습니다. amd64 지원 usb / 듀얼 desktop-intel 8 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Intel 미니 PC (N100 / N200 / Core U)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">지원</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="선택됨"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="ryzen"
-              data-arch="amd64"
-              data-device-id="pc-amd-ryzen-desktop"
-              data-device-name="AMD Ryzen 데스크톱 &amp; APU (AM4 / AM5)"
-              data-method-label="USB / 듀얼"
-              data-search-haystack="amd ryzen 데스크톱 &amp; apu (am4 / am5) amd ryzen desktop pc &amp; apu (am4 / am5) amd ryzen 3 / 5 / 7 (1000–8000g) · radeon vega / rdna 안정적인 am4/am5 지원과 기본 amdgpu로 대용량 작업과 개발에 강력합니다. amd64 지원 usb / 듀얼 ryzen 6 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="기기">
-                <div class="hw-device-name">AMD Ryzen 데스크톱 &amp; APU (AM4 / AM5)</div>
-                <p class="hw-device-note">안정적인 AM4/AM5 지원과 기본 AMDGPU로 대용량 작업과 개발에 강력합니다.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="칩">AMD Ryzen 3 / 5 / 7 (1000–8000G) · Radeon Vega / RDNA</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / 듀얼</span>
-              </td>
-              <td class="hw-cell-status" data-label="상태">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel N100 / N200 or Core i3 / i5 U · Intel UHD &middot; 8 GB–16 GB &middot; USB / 듀얼</p>
+              <p class="hw-item-note">저소음·저전력에 Intel VA-API 영상 디코딩 지원으로 학습·회계 업무에 알맞습니다.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="선택됨"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="ryzen"
+            data-arch="amd64"
+            data-device-id="pc-amd-ryzen-desktop"
+            data-device-name="AMD Ryzen 데스크톱 &amp; APU (AM4 / AM5)"
+            data-method-label="USB / 듀얼"
+            data-search-haystack="amd ryzen 데스크톱 &amp; apu (am4 / am5) amd ryzen desktop pc &amp; apu (am4 / am5) amd ryzen 3 / 5 / 7 (1000–8000g) · radeon vega / rdna 안정적인 am4/am5 지원과 기본 amdgpu로 대용량 작업과 개발에 강력합니다. amd64 지원 usb / 듀얼 ryzen 6 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">AMD Ryzen 데스크톱 &amp; APU (AM4 / AM5)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">지원</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="선택됨"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="desktop-intel ryzen"
-              data-arch="amd64"
-              data-device-id="pc-workstation-local-ai"
-              data-device-name="Intel / Ryzen 워크스테이션 + 외장 GPU"
-              data-method-label="USB / 듀얼"
-              data-search-haystack="intel / ryzen 워크스테이션 + 외장 gpu intel / ryzen workstation + discrete gpu intel gen 10+ / ryzen 5000–9000 · radeon rx / nvidia rtx 고속 로컬 ai 최적화. radeon rx는 바로 동작하며 nvidia는 nidohub에서 드라이버를 켭니다. amd64 참고 usb / 듀얼 desktop-intel ryzen 16 gb 32 gb+"
-            >
-              <td class="hw-cell-device" data-label="기기">
-                <div class="hw-device-name">Intel / Ryzen 워크스테이션 + 외장 GPU</div>
-                <p class="hw-device-note">고속 로컬 AI 최적화. Radeon RX는 바로 동작하며 NVIDIA는 NidoHub에서 드라이버를 켭니다.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="칩">Intel Gen 10+ / Ryzen 5000–9000 · Radeon RX / NVIDIA RTX</td>
-              <td class="hw-cell-mem" data-label="RAM">16 GB–32 GB+</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / 듀얼</span>
-              </td>
-              <td class="hw-cell-status" data-label="상태">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">AMD Ryzen 3 / 5 / 7 (1000–8000G) · Radeon Vega / RDNA &middot; 6 GB–16 GB &middot; USB / 듀얼</p>
+              <p class="hw-item-note">안정적인 AM4/AM5 지원과 기본 AMDGPU로 대용량 작업과 개발에 강력합니다.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="선택됨"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="desktop-intel ryzen"
+            data-arch="amd64"
+            data-device-id="pc-workstation-local-ai"
+            data-device-name="Intel / Ryzen 워크스테이션 + 외장 GPU"
+            data-method-label="USB / 듀얼"
+            data-search-haystack="intel / ryzen 워크스테이션 + 외장 gpu intel / ryzen workstation + discrete gpu intel gen 10+ / ryzen 5000–9000 · radeon rx / nvidia rtx 고속 로컬 ai 최적화. radeon rx는 바로 동작하며 nvidia는 nidohub에서 드라이버를 켭니다. amd64 참고 usb / 듀얼 desktop-intel ryzen 16 gb 32 gb+"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Intel / Ryzen 워크스테이션 + 외장 GPU</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-caution">참고</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="선택됨"
-                >amd64</button>
-              </td>
-            </tr>
-            </tbody>
-          </table>
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Gen 10+ / Ryzen 5000–9000 · Radeon RX / NVIDIA RTX &middot; 16 GB–32 GB+ &middot; USB / 듀얼</p>
+              <p class="hw-item-note">고속 로컬 AI 최적화. Radeon RX는 바로 동작하며 NVIDIA는 NidoHub에서 드라이버를 켭니다.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="선택됨"
+              >amd64</button>
+            </div>
+          </details>
           <p class="hw-empty" data-hw-empty hidden>일치하는 기기가 없습니다.</p>
         </div>
-      </div>
-    </section>
 
-    <section class="hw-guide-band" id="guide">
-      <div class="wrap">
-        <h2 class="hw-guide-title">세 단계</h2>
-        <ol class="hw-steps">
-          <li class="hw-step">
-            <span class="step-idx">01</span>
-            <strong>USB 또는 VM</strong>
-            <span>8 GB+ USB(Etcher, Rufus, Ventoy) 또는 UEFI VM.</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">02</span>
-            <strong>언어 선택</strong>
-            <span>첫 화면에서 한국어와 키보드 선택.</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">03</span>
-            <strong>바로 시작</strong>
-            <span>AI 연결 또는 오프라인 사용. 업데이트는 NidoHub에서.</span>
-          </li>
-        </ol>
-
-        <details class="hw-notes-drawer">
-          <summary>BIOS, Windows 및 Mac T2 참고</summary>
-          <div class="hw-notes-grid">
+        <div class="hw-meta-foot">
+          <details class="hw-notes-drawer">
+            <summary>BIOS · Windows · Mac T2 · 로컬 AI 참고</summary>
+            <div class="hw-notes-grid">
             <div class="hw-note-item">
               <strong>Windows</strong>
               <span>BitLocker·빠른 시작 끄기, BIOS 디스크 AHCI 설정.</span>
@@ -717,8 +621,15 @@
               <strong>NVIDIA</strong>
               <span>설치 후 NidoHub에서 드라이버 활성화.</span>
             </div>
-          </div>
-        </details>
+            <div class="hw-note-item">
+              <strong>로컬 AI</strong>
+              <span>오프라인 Ollama / Qwen 실행 시 16 GB+ RAM · 50 GB SSD 권장.</span>
+            </div>
+            </div>
+            <p class="hw-lab-note">Apple Silicon VM(arm64)과 KVM(amd64) 검증됨. 실기기는 Ubuntu 26.04 LTS 기준.</p>
+          </details>
+          <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/discussions" target="_blank" rel="noopener noreferrer">GitHub에 보고</a>
+        </div>
       </div>
     </section>
   </main>

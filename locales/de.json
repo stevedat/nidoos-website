@@ -69,10 +69,10 @@
   "hardwarePage": {
     "metaTitle": "Hardware & Downloads — NidoOS",
     "metaDescription": "12 unterstützte Mac-, Laptop-, PC- und ARM-Profile prüfen und NidoOS laden.",
-    "title": "Hardware & Downloads",
-    "lead": "Gerät wählen oder ISO direkt laden.",
+    "title": "NidoOS laden.",
+    "lead": "Ab 6 GB RAM · 25 GB SSD · Kostenlos.",
     "downloadTitle": "NidoOS {version}",
-    "selectedHintDefault": "Kostenlos · Ubuntu 26.04 LTS · Gerät unten wählen.",
+    "selectedHintDefault": "NidoOS {version} · Basis Ubuntu 26.04 LTS",
     "selectedHintActive": "{device} — {arch} ({method})",
     "archAmd64": "PC & Intel-Mac (amd64)",
     "archArm64": "Apple Silicon VM & ARM (arm64)",
@@ -100,7 +100,7 @@
         "note": "Offline Ollama / Qwen (GPU optional)"
       }
     ],
-    "matrixTitle": "Unterstützte Geräte",
+    "matrixTitle": "Gerät prüfen",
     "searchPlaceholder": "Gerät oder Chip suchen…",
     "emptyState": "Kein passendes Gerät.",
     "reportCta": "Gerät auf GitHub melden",
@@ -145,7 +145,7 @@
         "desc": "KI verbinden oder offline bleiben. Updates in NidoHub."
       }
     ],
-    "notesSummary": "BIOS-, Windows- & Mac-T2-Hinweise",
+    "notesSummary": "Hinweise zu BIOS, Windows, Mac T2 & lokaler KI",
     "notes": [
       {
         "title": "Windows",
@@ -158,6 +158,10 @@
       {
         "title": "NVIDIA",
         "desc": "Treiber nach dem Start in NidoHub aktivieren."
+      },
+      {
+        "title": "Lokale KI",
+        "desc": "Für Offline-Modelle (Ollama / Qwen) werden 16 GB+ RAM & 50 GB SSD empfohlen."
       }
     ]
   },

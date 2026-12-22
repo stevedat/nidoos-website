@@ -69,10 +69,10 @@
   "hardwarePage": {
     "metaTitle": "Thiết bị & Tải về — NidoOS",
     "metaDescription": "Tra cứu 12 cấu hình MacBook, laptop Windows, PC Intel/Ryzen và tải đúng bộ cài NidoOS.",
-    "title": "Thiết bị & tải về",
-    "lead": "Chọn máy bên dưới hoặc tải trực tiếp bộ cài.",
+    "title": "Tải NidoOS.",
+    "lead": "Từ 6 GB RAM · 25 GB SSD · Miễn phí.",
     "downloadTitle": "NidoOS {version}",
-    "selectedHintDefault": "Miễn phí · Nền Ubuntu 26.04 LTS · Chọn máy bên dưới.",
+    "selectedHintDefault": "NidoOS {version} · Nền Ubuntu 26.04 LTS",
     "selectedHintActive": "{device} — {arch} ({method})",
     "archAmd64": "PC & Mac Intel (amd64)",
     "archArm64": "Apple Silicon VM & ARM (arm64)",
@@ -100,7 +100,7 @@
         "note": "Ollama / Qwen ngoại tuyến (tùy chọn GPU)"
       }
     ],
-    "matrixTitle": "Cấu hình hỗ trợ",
+    "matrixTitle": "Kiểm tra thiết bị",
     "searchPlaceholder": "Tìm máy hoặc chip…",
     "emptyState": "Không có thiết bị phù hợp.",
     "reportCta": "Gửi báo cáo trên GitHub",
@@ -145,7 +145,7 @@
         "desc": "Kết nối AI hoặc dùng ngoại tuyến. Cập nhật trong NidoHub."
       }
     ],
-    "notesSummary": "Lưu ý BIOS, Windows & Mac T2",
+    "notesSummary": "Lưu ý BIOS, Windows, Mac T2 & AI cục bộ",
     "notes": [
       {
         "title": "Windows",
@@ -158,6 +158,10 @@
       {
         "title": "NVIDIA",
         "desc": "Bật driver trực tiếp trong NidoHub sau khi cài."
+      },
+      {
+        "title": "AI cục bộ",
+        "desc": "Khuyên dùng từ 16 GB RAM & 50 GB SSD khi chạy Ollama / Qwen ngoại tuyến."
       }
     ]
   },

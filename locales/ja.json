@@ -69,10 +69,10 @@
   "hardwarePage": {
     "metaTitle": "対応端末と入手 — NidoOS",
     "metaDescription": "Mac・Windows・PC・ARMの12構成を確認して最適なNidoOSをダウンロード。",
-    "title": "対応端末と入手",
-    "lead": "端末を選ぶか、そのままISOをダウンロード。",
+    "title": "NidoOSを入手。",
+    "lead": "RAM 6 GB・SSD 25 GB から・無料。",
     "downloadTitle": "NidoOS {version}",
-    "selectedHintDefault": "無料 · Ubuntu 26.04 LTS 基盤 · 下の表から端末を選択。",
+    "selectedHintDefault": "NidoOS {version} · Ubuntu 26.04 LTS 基盤",
     "selectedHintActive": "{device} — {arch}（{method}）",
     "archAmd64": "PC・Intel Mac (amd64)",
     "archArm64": "Apple Silicon VM・ARM (arm64)",
@@ -100,7 +100,7 @@
         "note": "Ollama / Qwen オフライン（GPU任意）"
       }
     ],
-    "matrixTitle": "対応構成",
+    "matrixTitle": "対応端末を確認",
     "searchPlaceholder": "機種・CPUを検索…",
     "emptyState": "一致する構成がありません。",
     "reportCta": "GitHubで報告",
@@ -145,7 +145,7 @@
         "desc": "AI連携もオフラインも自由。更新はNidoHubで。"
       }
     ],
-    "notesSummary": "BIOS・Windows・Mac T2 の注意点",
+    "notesSummary": "BIOS・Windows・Mac T2・ローカルAIの注意点",
     "notes": [
       {
         "title": "Windows",
@@ -158,6 +158,10 @@
       {
         "title": "NVIDIA",
         "desc": "初回起動後にNidoHubでドライバを有効化。"
+      },
+      {
+        "title": "ローカルAI",
+        "desc": "Ollama / Qwen のオフライン実行は 16 GB+ RAM・50 GB SSD 推奨。"
       }
     ]
   },

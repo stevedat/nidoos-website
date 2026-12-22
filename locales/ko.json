@@ -69,10 +69,10 @@
   "hardwarePage": {
     "metaTitle": "지원 기기 및 다운로드 — NidoOS",
     "metaDescription": "Mac, 노트북, PC, ARM 12개 구성을 확인하고 NidoOS ISO를 받으세요.",
-    "title": "지원 기기 및 다운로드",
-    "lead": "기기를 고르거나 바로 ISO를 내려받으세요.",
+    "title": "NidoOS 받기.",
+    "lead": "RAM 6 GB · SSD 25 GB부터 · 무료.",
     "downloadTitle": "NidoOS {version}",
-    "selectedHintDefault": "무료 · Ubuntu 26.04 LTS 기반 · 아래에서 기기 선택.",
+    "selectedHintDefault": "NidoOS {version} · Ubuntu 26.04 LTS 기반",
     "selectedHintActive": "{device} — {arch} ({method})",
     "archAmd64": "PC & Intel Mac (amd64)",
     "archArm64": "Apple Silicon VM & ARM (arm64)",
@@ -100,7 +100,7 @@
         "note": "오프라인 Ollama / Qwen (GPU 선택)"
       }
     ],
-    "matrixTitle": "지원 구성",
+    "matrixTitle": "내 기기 확인",
     "searchPlaceholder": "모델 또는 칩 검색…",
     "emptyState": "일치하는 기기가 없습니다.",
     "reportCta": "GitHub에 보고",
@@ -145,7 +145,7 @@
         "desc": "AI 연결 또는 오프라인 사용. 업데이트는 NidoHub에서."
       }
     ],
-    "notesSummary": "BIOS, Windows 및 Mac T2 참고",
+    "notesSummary": "BIOS · Windows · Mac T2 · 로컬 AI 참고",
     "notes": [
       {
         "title": "Windows",
@@ -158,6 +158,10 @@
       {
         "title": "NVIDIA",
         "desc": "설치 후 NidoHub에서 드라이버 활성화."
+      },
+      {
+        "title": "로컬 AI",
+        "desc": "오프라인 Ollama / Qwen 실행 시 16 GB+ RAM · 50 GB SSD 권장."
       }
     ]
   },

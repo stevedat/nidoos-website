@@ -118,7 +118,7 @@
     const hintEl = document.querySelector("[data-selected-hint]");
     const downloadSection = document.getElementById("get-iso");
 
-    let activeCat = "all";
+    let activeCat = matrix.getAttribute("data-default-cat") || "laptop";
 
     function applyFilters() {
       const q = normalizeQuery(searchInput ? searchInput.value : "");
@@ -126,20 +126,23 @@
       rows.forEach((row) => {
         const cats = (row.getAttribute("data-categories") || "").split(/\s+/).filter(Boolean);
         const hay = row.getAttribute("data-search-haystack") || "";
-        const catOk = activeCat === "all" || cats.includes(activeCat);
-        const qOk = !q || hay.includes(q);
-        const show = catOk && qOk;
+        // When typing a search query, search across ALL devices effortlessly
+        const show = q ? hay.includes(q) : cats.includes(activeCat);
         row.hidden = !show;
+        if (!show) row.open = false;
         if (show) visibleCount += 1;
       });
       if (emptyEl) emptyEl.hidden = visibleCount > 0;
     }
 
     function setCategory(cat) {
-      activeCat = filterBtns.some((b) => b.getAttribute("data-hw-filter") === cat) ? cat : "all";
+      activeCat = filterBtns.some((b) => b.getAttribute("data-hw-filter") === cat)
+        ? cat
+        : matrix.getAttribute("data-default-cat") || "laptop";
       filterBtns.forEach((b) => {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-hw-filter") === activeCat));
       });
+      if (searchInput && searchInput.value) searchInput.value = "";
       applyFilters();
     }
 
@@ -180,17 +183,27 @@
     }
 
     filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => setCategory(btn.getAttribute("data-hw-filter") || "all"));
+      btn.addEventListener("click", () => setCategory(btn.getAttribute("data-hw-filter") || activeCat));
     });
 
     if (searchInput) {
       searchInput.addEventListener("input", applyFilters);
     }
 
+    // Single-focus calm accordion: opening one device gently closes others
     rows.forEach((row) => {
-      row.addEventListener("click", (evt) => {
-        if (evt.target && evt.target.closest("a")) return;
-        selectRow(row);
+      row.addEventListener("toggle", () => {
+        if (!row.open) return;
+        rows.forEach((other) => {
+          if (other !== row && other.open) other.open = false;
+        });
+      });
+    });
+
+    matrix.querySelectorAll("[data-select-device]").forEach((btn) => {
+      btn.addEventListener("click", (evt) => {
+        evt.stopPropagation();
+        selectRow(btn.closest("[data-hw-row]"));
       });
     });
 

@@ -110,35 +110,29 @@
 
   <main>
     <section class="hw-hero" id="get-iso">
-      <div class="wrap">
+      <div class="wrap hw-narrow">
         <div class="hw-hero-head">
-          <h1>Matériel &amp; téléchargements</h1>
-          <p class="hw-hero-lead">Choisissez un appareil ou téléchargez l&#x27;ISO directement.</p>
+          <h1>Obtenir NidoOS.</h1>
+          <p class="hw-hero-lead">Dès 6 Go RAM · 25 Go SSD · Gratuit.</p>
         </div>
 
-        <div class="hw-download-panel" role="region" aria-label="Télécharger">
-          <div class="hw-download-top">
-            <div>
-              <h2 class="hw-download-title">NidoOS <span data-release-version>0.2.1</span></h2>
-              <p
-                class="hw-selected-hint"
-                data-selected-hint
-                data-default-hint="Gratuit · Base Ubuntu 26.04 LTS · Choisir ci-dessous."
-                data-hint-template="{device} — {arch} ({method})"
-              >Gratuit · Base Ubuntu 26.04 LTS · Choisir ci-dessous.</p>
-            </div>
-
-            <div class="download-dock">
-              <div class="arch-toggle" role="group" aria-label="Architecture">
-                <button type="button" class="arch-btn" data-arch="amd64" aria-pressed="true">PC &amp; Mac Intel (amd64)</button>
-                <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">VM Apple Silicon &amp; ARM (arm64)</button>
-              </div>
-              <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-                <span>Télécharger</span>
-                <span class="btn-size" data-primary-size>5.25 GiB</span>
-              </a>
-            </div>
+        <div class="hw-stage" role="region" aria-label="Télécharger">
+          <div class="capsule-dock hw-arch-dock" role="group" aria-label="Architecture">
+            <button type="button" class="capsule-tab arch-btn" data-arch="amd64" aria-pressed="true">PC &amp; Mac Intel (amd64)</button>
+            <button type="button" class="capsule-tab arch-btn" data-arch="arm64" aria-pressed="false">VM Apple Silicon &amp; ARM (arm64)</button>
           </div>
+
+          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
+            <span>Télécharger</span>
+            <span class="btn-size" data-primary-size>5.25 GiB</span>
+          </a>
+
+          <p
+            class="hw-selected-hint"
+            data-selected-hint
+            data-default-hint="NidoOS 0.2.1 · Base Ubuntu 26.04 LTS"
+            data-hint-template="{device} — {arch} ({method})"
+          >NidoOS <span data-release-version>0.2.1</span> · Base Ubuntu 26.04 LTS</p>
 
           <details class="verify-drawer">
             <summary>SHA-256 &amp; vérification</summary>
@@ -162,46 +156,49 @@
           </details>
         </div>
 
-        <div class="hw-tiers" aria-label="Requirements">
-          <div class="hw-tier">
-            <span class="hw-tier-name">Minimum</span>
-            <strong class="hw-tier-spec">6 Go RAM · 25 Go SSD</strong>
-            <span class="hw-tier-note">Core 6e gén.+, Ryzen 1000+, ARM64 UEFI</span>
-          </div>
-          <div class="hw-tier">
-            <span class="hw-tier-name">Recommandé</span>
-            <strong class="hw-tier-spec">8–16 Go RAM · 40 Go NVMe</strong>
-            <span class="hw-tier-note">Core 8e gén.+, Ryzen 3000+, VM Apple Silicon</span>
-          </div>
-          <div class="hw-tier">
-            <span class="hw-tier-name">IA locale</span>
-            <strong class="hw-tier-spec">16 Go+ RAM · 50 Go SSD</strong>
-            <span class="hw-tier-note">Ollama / Qwen hors ligne (GPU optionnel)</span>
-          </div>
-        </div>
+        <ol class="hw-steps" aria-label="Trois étapes">
+          <li class="hw-step">
+            <span class="step-idx">01</span>
+            <strong>Clé USB ou VM</strong>
+            <span>Clé 8 Go+ (Etcher, Rufus, Ventoy) ou VM UEFI.</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">02</span>
+            <strong>Choisir la langue</strong>
+            <span>Français et clavier dès le premier écran.</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">03</span>
+            <strong>Commencer</strong>
+            <span>Branchez votre IA ou restez hors ligne. Mises à jour dans NidoHub.</span>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="hw-matrix-band" id="matrix" data-hw-matrix>
-      <div class="wrap">
+    <section class="hw-matrix-band" id="matrix" data-hw-matrix data-default-cat="laptop">
+      <div class="wrap hw-narrow">
         <div class="hw-matrix-head">
-          <h2>Appareils pris en charge</h2>
-          <p class="hw-lab-line">
-            <span>Vérifié sur VM Apple Silicon (arm64) et KVM (amd64) ; base Ubuntu 26.04 LTS.</span>
-            <a href="https://github.com/stevedat/Nido_OS/discussions" target="_blank" rel="noopener noreferrer">Signaler sur GitHub</a>
-          </p>
+          <h2>Vérifier votre appareil</h2>
+          <input
+            type="search"
+            class="hw-search-input"
+            data-hw-search
+            placeholder="Rechercher un appareil…"
+            aria-label="Rechercher un appareil…"
+            autocomplete="off"
+          />
         </div>
 
-        <div class="hw-toolbar">
-          <div class="hw-filters" role="group" aria-label="Appareils pris en charge">
+        <div class="hw-filters" role="group" aria-label="Vérifier votre appareil">
             <button
               type="button"
               class="hw-filter-btn"
-              data-hw-filter="all"
+              data-hw-filter="laptop"
               aria-pressed="true"
             >
-              <span>Tous</span>
-              <span class="hw-filter-count">12</span>
+              <span>Portables</span>
+              <span class="hw-filter-count">4</span>
             </button>
             <button
               type="button"
@@ -210,15 +207,6 @@
               aria-pressed="false"
             >
               <span>MacBook</span>
-              <span class="hw-filter-count">4</span>
-            </button>
-            <button
-              type="button"
-              class="hw-filter-btn"
-              data-hw-filter="laptop"
-              aria-pressed="false"
-            >
-              <span>Portables</span>
               <span class="hw-filter-count">4</span>
             </button>
             <button
@@ -239,472 +227,388 @@
               <span>AMD Ryzen</span>
               <span class="hw-filter-count">4</span>
             </button>
-          </div>
-
-          <div class="hw-search-wrap">
-            <input
-              type="search"
-              class="hw-search-input"
-              data-hw-search
-              placeholder="Rechercher un appareil…"
-              aria-label="Rechercher un appareil…"
-              autocomplete="off"
-            />
-          </div>
         </div>
 
-        <div class="hw-table-wrap">
-          <table class="hw-table">
-            <thead>
-              <tr>
-                <th scope="col">Appareil</th>
-                <th scope="col">Puce</th>
-                <th scope="col">RAM</th>
-                <th scope="col">ISO</th>
-                <th scope="col">Statut</th>
-                <th scope="col"><span class="sr-only">Action</span></th>
-              </tr>
-            </thead>
-            <tbody>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="amd64"
-              data-device-id="macbook-air-2015-2017"
-              data-device-name="MacBook Air (2015–2017 · Intel)"
-              data-method-label="USB / Dual-boot"
-              data-search-haystack="macbook air (2015–2017 · intel) macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 sans puce t2. installation usb uefi directe avec wi-fi broadcom et ventilation integres. amd64 pret usb / dual-boot macbook 6 gb 8 gb"
-            >
-              <td class="hw-cell-device" data-label="Appareil">
-                <div class="hw-device-name">MacBook Air (2015–2017 · Intel)</div>
-                <p class="hw-device-note">Sans puce T2. Installation USB UEFI directe avec Wi-Fi Broadcom et ventilation intégrés.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="Puce">Intel Core i5 / i7 (Gen 5–6) · HD 6000</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / Dual-boot</span>
-              </td>
-              <td class="hw-cell-status" data-label="Statut">
+        <div class="hw-list">
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="amd64"
+            data-device-id="macbook-air-2015-2017"
+            data-device-name="MacBook Air (2015–2017 · Intel)"
+            data-method-label="USB / Dual-boot"
+            data-search-haystack="macbook air (2015–2017 · intel) macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 sans puce t2. installation usb uefi directe avec wi-fi broadcom et ventilation integres. amd64 pret usb / dual-boot macbook 6 gb 8 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Air (2015–2017 · Intel)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">Prêt</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="Choisi"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="amd64"
-              data-device-id="macbook-pro-2015-2017"
-              data-device-name="MacBook Pro 13&quot; / 15&quot; (2015–2017 · Intel)"
-              data-method-label="USB / Dual-boot"
-              data-search-haystack="macbook pro 13&quot; / 15&quot; (2015–2017 · intel) macbook pro 13&quot; / 15&quot; (2015–2017 · intel) intel core i5 / i7 (gen 5–7) · iris / iris plus retina sans t2. affichage hidpi net sous wayland, trackpad fluide et veille stable. amd64 pret usb / dual-boot macbook 8 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="Appareil">
-                <div class="hw-device-name">MacBook Pro 13&quot; / 15&quot; (2015–2017 · Intel)</div>
-                <p class="hw-device-note">Retina sans T2. Affichage HiDPI net sous Wayland, trackpad fluide et veille stable.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="Puce">Intel Core i5 / i7 (Gen 5–7) · Iris / Iris Plus</td>
-              <td class="hw-cell-mem" data-label="RAM">8 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / Dual-boot</span>
-              </td>
-              <td class="hw-cell-status" data-label="Statut">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i5 / i7 (Gen 5–6) · HD 6000 &middot; 6 GB–8 GB &middot; USB / Dual-boot</p>
+              <p class="hw-item-note">Sans puce T2. Installation USB UEFI directe avec Wi-Fi Broadcom et ventilation intégrés.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="Choisi"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="amd64"
+            data-device-id="macbook-pro-2015-2017"
+            data-device-name="MacBook Pro 13&quot; / 15&quot; (2015–2017 · Intel)"
+            data-method-label="USB / Dual-boot"
+            data-search-haystack="macbook pro 13&quot; / 15&quot; (2015–2017 · intel) macbook pro 13&quot; / 15&quot; (2015–2017 · intel) intel core i5 / i7 (gen 5–7) · iris / iris plus retina sans t2. affichage hidpi net sous wayland, trackpad fluide et veille stable. amd64 pret usb / dual-boot macbook 8 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Pro 13&quot; / 15&quot; (2015–2017 · Intel)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">Prêt</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="Choisi"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="amd64"
-              data-device-id="macbook-intel-t2-2018-2020"
-              data-device-name="MacBook Air / Pro (2018–2020 · T2)"
-              data-method-label="USB / Dual-boot"
-              data-search-haystack="macbook air / pro (2018–2020 · t2) macbook air / pro (2018–2020 · t2) intel core i5 / i7 / i9 (gen 8–10) · apple t2 desactivez le demarrage securise sous macos ; clavier, audio et wi-fi peuvent demander une config t2. amd64 note usb / dual-boot macbook 8 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="Appareil">
-                <div class="hw-device-name">MacBook Air / Pro (2018–2020 · T2)</div>
-                <p class="hw-device-note">Désactivez le démarrage sécurisé sous macOS ; clavier, audio et Wi-Fi peuvent demander une config T2.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="Puce">Intel Core i5 / i7 / i9 (Gen 8–10) · Apple T2</td>
-              <td class="hw-cell-mem" data-label="RAM">8 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / Dual-boot</span>
-              </td>
-              <td class="hw-cell-status" data-label="Statut">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i5 / i7 (Gen 5–7) · Iris / Iris Plus &middot; 8 GB–16 GB &middot; USB / Dual-boot</p>
+              <p class="hw-item-note">Retina sans T2. Affichage HiDPI net sous Wayland, trackpad fluide et veille stable.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="Choisi"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="amd64"
+            data-device-id="macbook-intel-t2-2018-2020"
+            data-device-name="MacBook Air / Pro (2018–2020 · T2)"
+            data-method-label="USB / Dual-boot"
+            data-search-haystack="macbook air / pro (2018–2020 · t2) macbook air / pro (2018–2020 · t2) intel core i5 / i7 / i9 (gen 8–10) · apple t2 desactivez le demarrage securise sous macos ; clavier, audio et wi-fi peuvent demander une config t2. amd64 note usb / dual-boot macbook 8 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Air / Pro (2018–2020 · T2)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-caution">Note</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="Choisi"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="macbook"
-              data-arch="arm64"
-              data-device-id="macbook-apple-silicon-vm"
-              data-device-name="MacBook Air / Pro (Apple Silicon M1–M4)"
-              data-method-label="VM"
-              data-search-haystack="macbook air / pro (apple silicon m1–m4) macbook air / pro (apple silicon m1–m4) apple m1 / m2 / m3 / m4 (arm64 uefi vm) verifie sous vmware fusion (wayland, nidooffice, ia locale). via vmware fusion, utm ou parallels uniquement. arm64 teste vm macbook 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="Appareil">
-                <div class="hw-device-name">MacBook Air / Pro (Apple Silicon M1–M4)</div>
-                <p class="hw-device-note">Vérifié sous VMware Fusion (Wayland, NidoOffice, IA locale). Via VMware Fusion, UTM ou Parallels uniquement.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="Puce">Apple M1 / M2 / M3 / M4 (arm64 UEFI VM)</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">arm64</code>
-                <span class="hw-method-text">VM</span>
-              </td>
-              <td class="hw-cell-status" data-label="Statut">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i5 / i7 / i9 (Gen 8–10) · Apple T2 &middot; 8 GB–16 GB &middot; USB / Dual-boot</p>
+              <p class="hw-item-note">Désactivez le démarrage sécurisé sous macOS ; clavier, audio et Wi-Fi peuvent demander une config T2.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="Choisi"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="macbook"
+            data-arch="arm64"
+            data-device-id="macbook-apple-silicon-vm"
+            data-device-name="MacBook Air / Pro (Apple Silicon M1–M4)"
+            data-method-label="VM"
+            data-search-haystack="macbook air / pro (apple silicon m1–m4) macbook air / pro (apple silicon m1–m4) apple m1 / m2 / m3 / m4 (arm64 uefi vm) verifie sous vmware fusion (wayland, nidooffice, ia locale). via vmware fusion, utm ou parallels uniquement. arm64 teste vm macbook 6 gb 8–16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">MacBook Air / Pro (Apple Silicon M1–M4)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-tested">Testé</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="arm64"
-                  data-default-label="arm64"
-                  data-selected-label="Choisi"
-                >arm64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop"
-              data-arch="amd64"
-              data-device-id="dell-latitude-xps-intel"
-              data-device-name="Dell Latitude / Inspiron / XPS (Intel)"
-              data-method-label="USB / Dual-boot"
-              data-search-haystack="dell latitude / inspiron / xps (intel) dell latitude / inspiron / xps (intel) intel core i3 / i5 / i7 (gen 6–14) · uhd / iris xe passez le disque de raid (intel rst) en ahci dans le bios et desactivez bitlocker. amd64 pret usb / dual-boot laptop 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="Appareil">
-                <div class="hw-device-name">Dell Latitude / Inspiron / XPS (Intel)</div>
-                <p class="hw-device-note">Passez le disque de RAID (Intel RST) en AHCI dans le BIOS et désactivez BitLocker.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="Puce">Intel Core i3 / i5 / i7 (Gen 6–14) · UHD / Iris Xe</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / Dual-boot</span>
-              </td>
-              <td class="hw-cell-status" data-label="Statut">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Apple M1 / M2 / M3 / M4 (arm64 UEFI VM) &middot; 6 GB–8–16 GB &middot; VM</p>
+              <p class="hw-item-note">Vérifié sous VMware Fusion (Wayland, NidoOffice, IA locale). Via VMware Fusion, UTM ou Parallels uniquement.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="arm64"
+                data-default-label="arm64"
+                data-selected-label="Choisi"
+              >arm64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop"
+            data-arch="amd64"
+            data-device-id="dell-latitude-xps-intel"
+            data-device-name="Dell Latitude / Inspiron / XPS (Intel)"
+            data-method-label="USB / Dual-boot"
+            data-search-haystack="dell latitude / inspiron / xps (intel) dell latitude / inspiron / xps (intel) intel core i3 / i5 / i7 (gen 6–14) · uhd / iris xe passez le disque de raid (intel rst) en ahci dans le bios et desactivez bitlocker. amd64 pret usb / dual-boot laptop 6 gb 8–16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Dell Latitude / Inspiron / XPS (Intel)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">Prêt</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="Choisi"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop"
-              data-arch="amd64"
-              data-device-id="hp-probook-elitebook-intel"
-              data-device-name="HP ProBook / EliteBook / Pavilion (Intel)"
-              data-method-label="USB / Dual-boot"
-              data-search-haystack="hp probook / elitebook / pavilion (intel) hp probook / elitebook / pavilion (intel) intel core i3 / i5 / i7 (gen 6+) · core ultra demarrage uefi propre ; wi-fi intel ax et touches de luminosite/volume fonctionnels d&#x27;emblee. amd64 pret usb / dual-boot laptop 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="Appareil">
-                <div class="hw-device-name">HP ProBook / EliteBook / Pavilion (Intel)</div>
-                <p class="hw-device-note">Démarrage UEFI propre ; Wi-Fi Intel AX et touches de luminosité/volume fonctionnels d&#x27;emblée.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="Puce">Intel Core i3 / i5 / i7 (Gen 6+) · Core Ultra</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / Dual-boot</span>
-              </td>
-              <td class="hw-cell-status" data-label="Statut">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i3 / i5 / i7 (Gen 6–14) · UHD / Iris Xe &middot; 6 GB–8–16 GB &middot; USB / Dual-boot</p>
+              <p class="hw-item-note">Passez le disque de RAID (Intel RST) en AHCI dans le BIOS et désactivez BitLocker.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="Choisi"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop"
+            data-arch="amd64"
+            data-device-id="hp-probook-elitebook-intel"
+            data-device-name="HP ProBook / EliteBook / Pavilion (Intel)"
+            data-method-label="USB / Dual-boot"
+            data-search-haystack="hp probook / elitebook / pavilion (intel) hp probook / elitebook / pavilion (intel) intel core i3 / i5 / i7 (gen 6+) · core ultra demarrage uefi propre ; wi-fi intel ax et touches de luminosite/volume fonctionnels d&#x27;emblee. amd64 pret usb / dual-boot laptop 6 gb 8–16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">HP ProBook / EliteBook / Pavilion (Intel)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">Prêt</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="Choisi"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop ryzen"
-              data-arch="amd64"
-              data-device-id="thinkpad-t-x-l-series"
-              data-device-name="Lenovo ThinkPad séries T / X / L / E"
-              data-method-label="USB / Dual-boot"
-              data-search-haystack="lenovo thinkpad series t / x / l / e lenovo thinkpad t / x / l / e series intel core gen 6+ or amd ryzen pro 3000–8000 reference linux : trackpoint, veille s0ix et docks usb-c fonctionnent immediatement. amd64 pret usb / dual-boot laptop ryzen 6 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="Appareil">
-                <div class="hw-device-name">Lenovo ThinkPad séries T / X / L / E</div>
-                <p class="hw-device-note">Référence Linux : TrackPoint, veille S0ix et docks USB-C fonctionnent immédiatement.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="Puce">Intel Core Gen 6+ or AMD Ryzen Pro 3000–8000</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / Dual-boot</span>
-              </td>
-              <td class="hw-cell-status" data-label="Statut">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i3 / i5 / i7 (Gen 6+) · Core Ultra &middot; 6 GB–8–16 GB &middot; USB / Dual-boot</p>
+              <p class="hw-item-note">Démarrage UEFI propre ; Wi-Fi Intel AX et touches de luminosité/volume fonctionnels d&#x27;emblée.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="Choisi"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop ryzen"
+            data-arch="amd64"
+            data-device-id="thinkpad-t-x-l-series"
+            data-device-name="Lenovo ThinkPad séries T / X / L / E"
+            data-method-label="USB / Dual-boot"
+            data-search-haystack="lenovo thinkpad series t / x / l / e lenovo thinkpad t / x / l / e series intel core gen 6+ or amd ryzen pro 3000–8000 reference linux : trackpoint, veille s0ix et docks usb-c fonctionnent immediatement. amd64 pret usb / dual-boot laptop ryzen 6 gb 16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Lenovo ThinkPad séries T / X / L / E</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">Prêt</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="Choisi"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="laptop ryzen"
-              data-arch="amd64"
-              data-device-id="windows-laptop-ryzen"
-              data-device-name="Portables AMD Ryzen (HP / Dell / ASUS / Acer)"
-              data-method-label="USB / Dual-boot"
-              data-search-haystack="portables amd ryzen (hp / dell / asus / acer) amd ryzen laptops (hp / dell / asus / acer) amd ryzen 3 / 5 / 7 (3000–8000) · radeon vega / 780m pilote libre amdgpu inclus dans le noyau : wayland fluide et autonomie maitrisee. amd64 pret usb / dual-boot laptop ryzen 6 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="Appareil">
-                <div class="hw-device-name">Portables AMD Ryzen (HP / Dell / ASUS / Acer)</div>
-                <p class="hw-device-note">Pilote libre AMDGPU inclus dans le noyau : Wayland fluide et autonomie maîtrisée.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="Puce">AMD Ryzen 3 / 5 / 7 (3000–8000) · Radeon Vega / 780M</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / Dual-boot</span>
-              </td>
-              <td class="hw-cell-status" data-label="Statut">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core Gen 6+ or AMD Ryzen Pro 3000–8000 &middot; 6 GB–16 GB &middot; USB / Dual-boot</p>
+              <p class="hw-item-note">Référence Linux : TrackPoint, veille S0ix et docks USB-C fonctionnent immédiatement.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="Choisi"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="laptop ryzen"
+            data-arch="amd64"
+            data-device-id="windows-laptop-ryzen"
+            data-device-name="Portables AMD Ryzen (HP / Dell / ASUS / Acer)"
+            data-method-label="USB / Dual-boot"
+            data-search-haystack="portables amd ryzen (hp / dell / asus / acer) amd ryzen laptops (hp / dell / asus / acer) amd ryzen 3 / 5 / 7 (3000–8000) · radeon vega / 780m pilote libre amdgpu inclus dans le noyau : wayland fluide et autonomie maitrisee. amd64 pret usb / dual-boot laptop ryzen 6 gb 16 gb"
+            
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Portables AMD Ryzen (HP / Dell / ASUS / Acer)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">Prêt</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="Choisi"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="desktop-intel"
-              data-arch="amd64"
-              data-device-id="pc-intel-office"
-              data-device-name="PC de bureau Intel (Bureau &amp; École)"
-              data-method-label="USB / Dual-boot"
-              data-search-haystack="pc de bureau intel (bureau &amp; ecole) intel desktop pc (office &amp; school lab) intel core i3 / i5 / i7 / i9 (gen 6–14) · uhd / arc lan, imprimantes, audio usb et double ecran prets a l&#x27;emploi pour bureaux et salles de classe. amd64 pret usb / dual-boot desktop-intel 6 gb 8–16 gb"
-            >
-              <td class="hw-cell-device" data-label="Appareil">
-                <div class="hw-device-name">PC de bureau Intel (Bureau &amp; École)</div>
-                <p class="hw-device-note">LAN, imprimantes, audio USB et double écran prêts à l&#x27;emploi pour bureaux et salles de classe.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="Puce">Intel Core i3 / i5 / i7 / i9 (Gen 6–14) · UHD / Arc</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–8–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / Dual-boot</span>
-              </td>
-              <td class="hw-cell-status" data-label="Statut">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">AMD Ryzen 3 / 5 / 7 (3000–8000) · Radeon Vega / 780M &middot; 6 GB–16 GB &middot; USB / Dual-boot</p>
+              <p class="hw-item-note">Pilote libre AMDGPU inclus dans le noyau : Wayland fluide et autonomie maîtrisée.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="Choisi"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="desktop-intel"
+            data-arch="amd64"
+            data-device-id="pc-intel-office"
+            data-device-name="PC de bureau Intel (Bureau &amp; École)"
+            data-method-label="USB / Dual-boot"
+            data-search-haystack="pc de bureau intel (bureau &amp; ecole) intel desktop pc (office &amp; school lab) intel core i3 / i5 / i7 / i9 (gen 6–14) · uhd / arc lan, imprimantes, audio usb et double ecran prets a l&#x27;emploi pour bureaux et salles de classe. amd64 pret usb / dual-boot desktop-intel 6 gb 8–16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">PC de bureau Intel (Bureau &amp; École)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">Prêt</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="Choisi"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="desktop-intel"
-              data-arch="amd64"
-              data-device-id="minipc-intel-n100"
-              data-device-name="Mini-PC Intel (N100 / N200 / Core U)"
-              data-method-label="USB / Dual-boot"
-              data-search-haystack="mini-pc intel (n100 / n200 / core u) intel mini pc (n100 / n200 / core u) intel n100 / n200 or core i3 / i5 u · intel uhd silencieux et sobre avec decodage video intel va-api pour etudes et comptabilite. amd64 pret usb / dual-boot desktop-intel 8 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="Appareil">
-                <div class="hw-device-name">Mini-PC Intel (N100 / N200 / Core U)</div>
-                <p class="hw-device-note">Silencieux et sobre avec décodage vidéo Intel VA-API pour études et comptabilité.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="Puce">Intel N100 / N200 or Core i3 / i5 U · Intel UHD</td>
-              <td class="hw-cell-mem" data-label="RAM">8 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / Dual-boot</span>
-              </td>
-              <td class="hw-cell-status" data-label="Statut">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Core i3 / i5 / i7 / i9 (Gen 6–14) · UHD / Arc &middot; 6 GB–8–16 GB &middot; USB / Dual-boot</p>
+              <p class="hw-item-note">LAN, imprimantes, audio USB et double écran prêts à l&#x27;emploi pour bureaux et salles de classe.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="Choisi"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="desktop-intel"
+            data-arch="amd64"
+            data-device-id="minipc-intel-n100"
+            data-device-name="Mini-PC Intel (N100 / N200 / Core U)"
+            data-method-label="USB / Dual-boot"
+            data-search-haystack="mini-pc intel (n100 / n200 / core u) intel mini pc (n100 / n200 / core u) intel n100 / n200 or core i3 / i5 u · intel uhd silencieux et sobre avec decodage video intel va-api pour etudes et comptabilite. amd64 pret usb / dual-boot desktop-intel 8 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Mini-PC Intel (N100 / N200 / Core U)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">Prêt</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="Choisi"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="ryzen"
-              data-arch="amd64"
-              data-device-id="pc-amd-ryzen-desktop"
-              data-device-name="PC de bureau AMD Ryzen &amp; APU (AM4 / AM5)"
-              data-method-label="USB / Dual-boot"
-              data-search-haystack="pc de bureau amd ryzen &amp; apu (am4 / am5) amd ryzen desktop pc &amp; apu (am4 / am5) amd ryzen 3 / 5 / 7 (1000–8000g) · radeon vega / rdna plateforme am4/am5 eprouvee avec amdgpu integre ; solide puissance multicœur. amd64 pret usb / dual-boot ryzen 6 gb 16 gb"
-            >
-              <td class="hw-cell-device" data-label="Appareil">
-                <div class="hw-device-name">PC de bureau AMD Ryzen &amp; APU (AM4 / AM5)</div>
-                <p class="hw-device-note">Plateforme AM4/AM5 éprouvée avec AMDGPU intégré ; solide puissance multicœur.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="Puce">AMD Ryzen 3 / 5 / 7 (1000–8000G) · Radeon Vega / RDNA</td>
-              <td class="hw-cell-mem" data-label="RAM">6 GB–16 GB</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / Dual-boot</span>
-              </td>
-              <td class="hw-cell-status" data-label="Statut">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel N100 / N200 or Core i3 / i5 U · Intel UHD &middot; 8 GB–16 GB &middot; USB / Dual-boot</p>
+              <p class="hw-item-note">Silencieux et sobre avec décodage vidéo Intel VA-API pour études et comptabilité.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="Choisi"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="ryzen"
+            data-arch="amd64"
+            data-device-id="pc-amd-ryzen-desktop"
+            data-device-name="PC de bureau AMD Ryzen &amp; APU (AM4 / AM5)"
+            data-method-label="USB / Dual-boot"
+            data-search-haystack="pc de bureau amd ryzen &amp; apu (am4 / am5) amd ryzen desktop pc &amp; apu (am4 / am5) amd ryzen 3 / 5 / 7 (1000–8000g) · radeon vega / rdna plateforme am4/am5 eprouvee avec amdgpu integre ; solide puissance multicœur. amd64 pret usb / dual-boot ryzen 6 gb 16 gb"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">PC de bureau AMD Ryzen &amp; APU (AM4 / AM5)</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-supported">Prêt</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="Choisi"
-                >amd64</button>
-              </td>
-            </tr>
-            <tr
-              class="hw-row"
-              data-hw-row
-              data-categories="desktop-intel ryzen"
-              data-arch="amd64"
-              data-device-id="pc-workstation-local-ai"
-              data-device-name="Station Intel / Ryzen + GPU dédié"
-              data-method-label="USB / Dual-boot"
-              data-search-haystack="station intel / ryzen + gpu dedie intel / ryzen workstation + discrete gpu intel gen 10+ / ryzen 5000–9000 · radeon rx / nvidia rtx ideal pour l&#x27;ia locale rapide. radeon rx fonctionne d&#x27;emblee ; activez le pilote nvidia dans nidohub. amd64 note usb / dual-boot desktop-intel ryzen 16 gb 32 gb+"
-            >
-              <td class="hw-cell-device" data-label="Appareil">
-                <div class="hw-device-name">Station Intel / Ryzen + GPU dédié</div>
-                <p class="hw-device-note">Idéal pour l&#x27;IA locale rapide. Radeon RX fonctionne d&#x27;emblée ; activez le pilote NVIDIA dans NidoHub.</p>
-              </td>
-              <td class="hw-cell-platform" data-label="Puce">Intel Gen 10+ / Ryzen 5000–9000 · Radeon RX / NVIDIA RTX</td>
-              <td class="hw-cell-mem" data-label="RAM">16 GB–32 GB+</td>
-              <td class="hw-cell-build" data-label="ISO">
-                <code class="hw-arch-tag">amd64</code>
-                <span class="hw-method-text">USB / Dual-boot</span>
-              </td>
-              <td class="hw-cell-status" data-label="Statut">
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">AMD Ryzen 3 / 5 / 7 (1000–8000G) · Radeon Vega / RDNA &middot; 6 GB–16 GB &middot; USB / Dual-boot</p>
+              <p class="hw-item-note">Plateforme AM4/AM5 éprouvée avec AMDGPU intégré ; solide puissance multicœur.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="Choisi"
+              >amd64</button>
+            </div>
+          </details>
+          <details
+            class="hw-item"
+            data-hw-row
+            data-categories="desktop-intel ryzen"
+            data-arch="amd64"
+            data-device-id="pc-workstation-local-ai"
+            data-device-name="Station Intel / Ryzen + GPU dédié"
+            data-method-label="USB / Dual-boot"
+            data-search-haystack="station intel / ryzen + gpu dedie intel / ryzen workstation + discrete gpu intel gen 10+ / ryzen 5000–9000 · radeon rx / nvidia rtx ideal pour l&#x27;ia locale rapide. radeon rx fonctionne d&#x27;emblee ; activez le pilote nvidia dans nidohub. amd64 note usb / dual-boot desktop-intel ryzen 16 gb 32 gb+"
+            hidden
+          >
+            <summary class="hw-item-summary">
+              <span class="hw-item-name">Station Intel / Ryzen + GPU dédié</span>
+              <span class="hw-item-right">
                 <span class="hw-status hw-status-caution">Note</span>
-              </td>
-              <td class="hw-cell-action">
-                <button
-                  type="button"
-                  class="hw-select-btn"
-                  data-select-device
-                  data-arch="amd64"
-                  data-default-label="amd64"
-                  data-selected-label="Choisi"
-                >amd64</button>
-              </td>
-            </tr>
-            </tbody>
-          </table>
+                <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <div class="hw-item-body">
+              <p class="hw-item-spec">Intel Gen 10+ / Ryzen 5000–9000 · Radeon RX / NVIDIA RTX &middot; 16 GB–32 GB+ &middot; USB / Dual-boot</p>
+              <p class="hw-item-note">Idéal pour l&#x27;IA locale rapide. Radeon RX fonctionne d&#x27;emblée ; activez le pilote NVIDIA dans NidoHub.</p>
+              <button
+                type="button"
+                class="hw-select-btn"
+                data-select-device
+                data-arch="amd64"
+                data-default-label="amd64"
+                data-selected-label="Choisi"
+              >amd64</button>
+            </div>
+          </details>
           <p class="hw-empty" data-hw-empty hidden>Aucun appareil correspondant.</p>
         </div>
-      </div>
-    </section>
 
-    <section class="hw-guide-band" id="guide">
-      <div class="wrap">
-        <h2 class="hw-guide-title">Trois étapes</h2>
-        <ol class="hw-steps">
-          <li class="hw-step">
-            <span class="step-idx">01</span>
-            <strong>Clé USB ou VM</strong>
-            <span>Clé 8 Go+ (Etcher, Rufus, Ventoy) ou VM UEFI.</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">02</span>
-            <strong>Choisir la langue</strong>
-            <span>Français et clavier dès le premier écran.</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">03</span>
-            <strong>Commencer</strong>
-            <span>Branchez votre IA ou restez hors ligne. Mises à jour dans NidoHub.</span>
-          </li>
-        </ol>
-
-        <details class="hw-notes-drawer">
-          <summary>Notes BIOS, Windows &amp; Mac T2</summary>
-          <div class="hw-notes-grid">
+        <div class="hw-meta-foot">
+          <details class="hw-notes-drawer">
+            <summary>Notes BIOS, Windows, Mac T2 &amp; IA locale</summary>
+            <div class="hw-notes-grid">
             <div class="hw-note-item">
               <strong>Windows</strong>
               <span>Désactivez BitLocker et le démarrage rapide ; mode AHCI dans le BIOS.</span>
@@ -717,8 +621,15 @@
               <strong>NVIDIA</strong>
               <span>Activez le pilote dans NidoHub après le démarrage.</span>
             </div>
-          </div>
-        </details>
+            <div class="hw-note-item">
+              <strong>IA locale</strong>
+              <span>16 Go+ RAM et 50 Go SSD recommandés pour Ollama / Qwen hors ligne.</span>
+            </div>
+            </div>
+            <p class="hw-lab-note">Vérifié sur VM Apple Silicon (arm64) et KVM (amd64) ; base Ubuntu 26.04 LTS.</p>
+          </details>
+          <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/discussions" target="_blank" rel="noopener noreferrer">Signaler sur GitHub</a>
+        </div>
       </div>
     </section>
   </main>

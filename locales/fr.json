@@ -69,10 +69,10 @@
   "hardwarePage": {
     "metaTitle": "Matériel & téléchargements — NidoOS",
     "metaDescription": "Vérifiez 12 profils Mac, PC et ARM et téléchargez l'ISO NidoOS.",
-    "title": "Matériel & téléchargements",
-    "lead": "Choisissez un appareil ou téléchargez l'ISO directement.",
+    "title": "Obtenir NidoOS.",
+    "lead": "Dès 6 Go RAM · 25 Go SSD · Gratuit.",
     "downloadTitle": "NidoOS {version}",
-    "selectedHintDefault": "Gratuit · Base Ubuntu 26.04 LTS · Choisir ci-dessous.",
+    "selectedHintDefault": "NidoOS {version} · Base Ubuntu 26.04 LTS",
     "selectedHintActive": "{device} — {arch} ({method})",
     "archAmd64": "PC & Mac Intel (amd64)",
     "archArm64": "VM Apple Silicon & ARM (arm64)",
@@ -100,7 +100,7 @@
         "note": "Ollama / Qwen hors ligne (GPU optionnel)"
       }
     ],
-    "matrixTitle": "Appareils pris en charge",
+    "matrixTitle": "Vérifier votre appareil",
     "searchPlaceholder": "Rechercher un appareil…",
     "emptyState": "Aucun appareil correspondant.",
     "reportCta": "Signaler sur GitHub",
@@ -145,7 +145,7 @@
         "desc": "Branchez votre IA ou restez hors ligne. Mises à jour dans NidoHub."
       }
     ],
-    "notesSummary": "Notes BIOS, Windows & Mac T2",
+    "notesSummary": "Notes BIOS, Windows, Mac T2 & IA locale",
     "notes": [
       {
         "title": "Windows",
@@ -158,6 +158,10 @@
       {
         "title": "NVIDIA",
         "desc": "Activez le pilote dans NidoHub après le démarrage."
+      },
+      {
+        "title": "IA locale",
+        "desc": "16 Go+ RAM et 50 Go SSD recommandés pour Ollama / Qwen hors ligne."
       }
     ]
   },
