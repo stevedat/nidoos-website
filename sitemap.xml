@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nidoos.nido-holdings.com/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/" />
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/vi</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/" />
@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/ja</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/" />
@@ -48,7 +48,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/ko</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/" />
@@ -63,7 +63,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/zh</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/" />
@@ -78,7 +78,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/de</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/" />
@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/fr</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/" />
@@ -108,7 +108,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/es</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/" />
@@ -123,7 +123,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/hardware</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
@@ -138,7 +138,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/vi/hardware</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
@@ -153,7 +153,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/ja/hardware</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
@@ -168,7 +168,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/ko/hardware</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
@@ -183,7 +183,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/zh/hardware</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
@@ -198,7 +198,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/de/hardware</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
@@ -213,7 +213,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/fr/hardware</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
@@ -228,7 +228,7 @@
   </url>
   <url>
     <loc>https://nidoos.nido-holdings.com/es/hardware</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />

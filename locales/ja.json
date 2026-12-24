@@ -122,6 +122,8 @@
     "archAmd64": "PC・Intel Mac (amd64)",
     "archArm64": "Apple Silicon VM・ARM (arm64)",
     "downloadBtn": "インストーラーをダウンロード",
+    "comingSoonBtn": "近日公開",
+    "comingSoonMeta": "Appleチップ版を準備中です。",
     "techSummary": "技術詳細・互換性を確認しますか？",
     "verifySummary": "SHA-256・検証",
     "copySha": "SHA-256をコピー",

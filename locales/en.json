@@ -122,6 +122,8 @@
     "archAmd64": "PC & Intel Mac (amd64)",
     "archArm64": "Apple Silicon VM & ARM (arm64)",
     "downloadBtn": "Download NidoOS",
+    "comingSoonBtn": "Coming soon",
+    "comingSoonMeta": "Apple Silicon build is being prepared.",
     "techSummary": "Need technical details?",
     "verifySummary": "SHA-256 & verification",
     "copySha": "Copy SHA-256",

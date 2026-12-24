@@ -122,6 +122,8 @@
     "archAmd64": "PC y Mac Intel (amd64)",
     "archArm64": "VM Apple Silicon y ARM (arm64)",
     "downloadBtn": "Descargar NidoOS",
+    "comingSoonBtn": "Próximamente",
+    "comingSoonMeta": "La versión para chip Apple está en preparación.",
     "techSummary": "¿Detalles técnicos y compatibilidad?",
     "verifySummary": "SHA-256 y verificación",
     "copySha": "Copiar SHA-256",

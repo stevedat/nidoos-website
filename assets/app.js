@@ -13,16 +13,11 @@
     artifacts: {
       amd64: {
         url: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso",
-        sizeBytes: 5637007360,
-        sha256: "0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5",
+        sizeBytes: 4706646016,
+        sha256: "7582b640122db77a4dce789fc219853cd2fcb9e5d2224ccc322baddd92bb1c2a",
         pkgManifestUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest",
       },
-      arm64: {
-        url: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-arm64.iso",
-        sizeBytes: 3760787456,
-        sha256: "e6bd9d59e65cdc18527332b039cabd8f47b551cfc5301687c65094f0508638cc",
-        pkgManifestUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-arm64.manifest",
-      },
+      arm64: null,
     },
   };
 
@@ -40,9 +35,10 @@
   }
 
   function renderDownloadState() {
-    const art = state.artifacts[state.arch] || state.artifacts.amd64;
+    const art = state.artifacts[state.arch] || null;
+    const isAvailable = Boolean(art && art.url);
     const dl = document.querySelector("[data-primary-download]");
-    const sizeEl = document.querySelector("[data-primary-size]");
+    const dlMeta = document.querySelector("[data-dl-meta]");
     const shaEl = document.querySelector("[data-active-sha]");
     const copyShaBtn = document.querySelector("[data-copy-active-sha]");
     const pkgMfLink = document.querySelector("[data-active-pkg-manifest]");
@@ -57,13 +53,48 @@
       el.setAttribute("href", state.manifestUrl);
     });
 
-    if (dl && art.url) dl.setAttribute("href", art.url);
-    if (sizeEl && art.sizeBytes) sizeEl.textContent = formatGiB(art.sizeBytes);
-    if (shaEl && art.sha256) shaEl.textContent = art.sha256;
-    if (copyShaBtn && art.sha256) copyShaBtn.setAttribute("data-copy-value", art.sha256);
+    if (dl) {
+      if (isAvailable) {
+        dl.setAttribute("href", art.url);
+        dl.removeAttribute("aria-disabled");
+        dl.removeAttribute("tabindex");
+        dl.classList.remove("is-disabled");
+        if (dl.hasAttribute("data-available-label")) {
+          dl.textContent = dl.getAttribute("data-available-label") || "";
+        }
+      } else {
+        dl.removeAttribute("href");
+        dl.setAttribute("aria-disabled", "true");
+        dl.setAttribute("tabindex", "-1");
+        dl.classList.add("is-disabled");
+        if (dl.hasAttribute("data-coming-soon-label")) {
+          dl.textContent = dl.getAttribute("data-coming-soon-label") || "";
+        }
+      }
+    }
+
+    if (dlMeta) {
+      if (isAvailable) {
+        const sizeLabel = art.sizeBytes ? formatGiB(art.sizeBytes) : "";
+        dlMeta.textContent = sizeLabel ? `NidoOS ${state.version} · ${sizeLabel}` : `NidoOS ${state.version}`;
+      } else {
+        dlMeta.textContent = dlMeta.getAttribute("data-coming-soon-meta") || "";
+      }
+    }
+
+    if (shaEl) shaEl.textContent = isAvailable && art.sha256 ? art.sha256 : "—";
+    if (copyShaBtn) {
+      if (isAvailable && art.sha256) {
+        copyShaBtn.setAttribute("data-copy-value", art.sha256);
+        copyShaBtn.disabled = false;
+      } else {
+        copyShaBtn.setAttribute("data-copy-value", "");
+        copyShaBtn.disabled = true;
+      }
+    }
 
     if (pkgMfLink) {
-      if (art.pkgManifestUrl) {
+      if (isAvailable && art.pkgManifestUrl) {
         pkgMfLink.setAttribute("href", art.pkgManifestUrl);
         pkgMfLink.removeAttribute("hidden");
       } else {
@@ -693,16 +724,18 @@
         state.releaseId = ptr.release_id || state.releaseId;
         state.checksumsUrl = ptr.checksums_url || state.checksumsUrl;
         state.manifestUrl = ptr.manifest_url || state.manifestUrl;
+        const nextArtifacts = { amd64: null, arm64: null };
         ["amd64", "arm64"].forEach((arch) => {
           const a = ptr.artifacts[arch];
-          if (!a) return;
-          state.artifacts[arch] = {
-            url: a.url || state.artifacts[arch].url,
-            sizeBytes: a.size_bytes || state.artifacts[arch].sizeBytes,
-            sha256: a.sha256 || state.artifacts[arch].sha256,
-            pkgManifestUrl: a.package_manifest_url || state.artifacts[arch].pkgManifestUrl,
+          if (!a || !a.url) return;
+          nextArtifacts[arch] = {
+            url: a.url,
+            sizeBytes: a.size_bytes || 0,
+            sha256: a.sha256 || "",
+            pkgManifestUrl: a.package_manifest_url || "",
           };
         });
+        state.artifacts = nextArtifacts;
         renderDownloadState();
       })
       .catch(() => {

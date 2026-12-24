@@ -915,6 +915,16 @@ a:hover {
   transform: scale(0.985);
 }
 
+.btn-download.is-disabled {
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+  transform: none;
+}
+
 .btn-size {
   font-weight: 400;
   opacity: 0.88;
@@ -994,6 +1004,12 @@ a:hover {
 
 .copy-btn:hover {
   border-color: var(--accent);
+}
+
+.copy-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  border-color: var(--border);
 }
 
 .verify-links {

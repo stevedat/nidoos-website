@@ -153,7 +153,13 @@
             </button>
           </div>
 
-          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">설치 파일 받기</a>
+          <a
+            class="btn-download"
+            data-primary-download
+            data-available-label="설치 파일 받기"
+            data-coming-soon-label="곧 제공 예정"
+            href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso"
+          >설치 파일 받기</a>
 
           <p
             class="hw-selected-hint"
@@ -162,7 +168,11 @@
             data-hint-template="{device} — {arch} ({method})"
           >USB로 설치하거나 기존 환경과 함께 사용할 수 있습니다.</p>
 
-          <p class="hw-dl-meta">NidoOS <span data-release-version>0.2.1</span> &middot; <span data-primary-size>5.25 GiB</span></p>
+          <p
+            class="hw-dl-meta"
+            data-dl-meta
+            data-coming-soon-meta="Apple 칩 버전을 준비 중입니다."
+          >NidoOS <span data-release-version>0.2.1</span> &middot; <span data-primary-size>4.38 GiB</span></p>
         </div>
 
         <ol class="hw-steps" aria-label="세 단계">
@@ -198,8 +208,8 @@
               <p class="tech-subhead">SHA-256 및 검증</p>
               <p class="tech-base-note">NidoOS <span data-release-version>0.2.1</span> · Ubuntu 26.04 LTS 기반</p>
               <div class="verify-row">
-                <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
-                <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5" data-copied-label="복사됨">SHA-256 복사</button>
+                <span class="mono" data-active-sha>7582b640122db77a4dce789fc219853cd2fcb9e5d2224ccc322baddd92bb1c2a</span>
+                <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="7582b640122db77a4dce789fc219853cd2fcb9e5d2224ccc322baddd92bb1c2a" data-copied-label="복사됨">SHA-256 복사</button>
               </div>
               <div class="verify-row">
                 <span class="mono">sha256sum --ignore-missing -c SHA256SUMS.txt</span>

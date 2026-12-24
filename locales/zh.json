@@ -122,6 +122,8 @@
     "archAmd64": "PC 与 Intel Mac (amd64)",
     "archArm64": "Apple Silicon 虚拟机与 ARM (arm64)",
     "downloadBtn": "下载安装包",
+    "comingSoonBtn": "即将推出",
+    "comingSoonMeta": "Apple 芯片版本正在准备中。",
     "techSummary": "需要查看技术细节与兼容性？",
     "verifySummary": "SHA-256 与校验",
     "copySha": "复制 SHA-256",

@@ -122,6 +122,8 @@
     "archAmd64": "PC & Mac Intel (amd64)",
     "archArm64": "Apple Silicon VM & ARM (arm64)",
     "downloadBtn": "Tải bộ cài",
+    "comingSoonBtn": "Sắp có bản tải",
+    "comingSoonMeta": "Đang hoàn thiện bản cài cho Mac chip Apple.",
     "techSummary": "Cần kiểm tra kỹ thuật?",
     "verifySummary": "Mã SHA-256 & kiểm chứng",
     "copySha": "Sao chép SHA-256",

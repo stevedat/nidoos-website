@@ -122,6 +122,8 @@
     "archAmd64": "PC & Intel Mac (amd64)",
     "archArm64": "Apple Silicon VM & ARM (arm64)",
     "downloadBtn": "설치 파일 받기",
+    "comingSoonBtn": "곧 제공 예정",
+    "comingSoonMeta": "Apple 칩 버전을 준비 중입니다.",
     "techSummary": "기술 정보 및 호환성이 필요하신가요?",
     "verifySummary": "SHA-256 및 검증",
     "copySha": "SHA-256 복사",
