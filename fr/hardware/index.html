@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F6F7F5" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <title>Matériel &amp; téléchargements — NidoOS</title>
-  <meta name="description" content="Vérifiez 12 profils Mac, PC et ARM et téléchargez l&#x27;ISO NidoOS." />
+  <title>Commencer — NidoOS</title>
+  <meta name="description" content="Choisissez votre ordinateur et téléchargez NidoOS gratuitement, sans publicité." />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/fr/hardware" />
   <link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
   <link rel="alternate" hreflang="vi" href="https://nidoos.nido-holdings.com/vi/hardware" />
@@ -23,8 +23,8 @@
   <meta property="og:site_name" content="NidoOS" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nidoos.nido-holdings.com/fr/hardware" />
-  <meta property="og:title" content="Matériel &amp; téléchargements — NidoOS" />
-  <meta property="og:description" content="Vérifiez 12 profils Mac, PC et ARM et téléchargez l&#x27;ISO NidoOS." />
+  <meta property="og:title" content="Commencer — NidoOS" />
+  <meta property="og:description" content="Choisissez votre ordinateur et téléchargez NidoOS gratuitement, sans publicité." />
   <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -72,7 +72,7 @@
       </a>
 
       <div class="nav-controls">
-        <a href="/fr/hardware" aria-current="page" class="nav-link active">Matériel</a>
+        <a href="/fr/hardware" aria-current="page" class="nav-link active">Commencer</a>
 
         <a class="icon-btn" href="https://github.com/stevedat/Nido_OS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -112,31 +112,91 @@
     <section class="hw-hero" id="get-iso">
       <div class="wrap hw-narrow">
         <div class="hw-hero-head">
-          <h1>Obtenir NidoOS.</h1>
-          <p class="hw-hero-lead">Dès 6 Go RAM · 25 Go SSD · Gratuit.</p>
+          <h1>Commencer avec NidoOS.</h1>
+          <p class="hw-hero-lead">Choisissez votre ordinateur — gratuit et sans publicité.</p>
         </div>
 
-        <div class="hw-stage" role="region" aria-label="Télécharger">
-          <div class="capsule-dock hw-arch-dock" role="group" aria-label="Architecture">
-            <button type="button" class="capsule-tab arch-btn" data-arch="amd64" aria-pressed="true">PC &amp; Mac Intel (amd64)</button>
-            <button type="button" class="capsule-tab arch-btn" data-arch="arm64" aria-pressed="false">VM Apple Silicon &amp; ARM (arm64)</button>
+        <div class="hw-stage" role="region" aria-label="Télécharger NidoOS">
+          <div class="choice-grid" role="group" aria-label="Choisir votre ordinateur">
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="windows-pc"
+              data-arch="amd64"
+              data-hint="À installer depuis une clé USB ou à côté de votre système actuel."
+              aria-pressed="true"
+            >
+              <span class="choice-title">PC &amp; portable Windows</span>
+              <span class="choice-sub">Dell, HP, Lenovo, ASUS, bureaux…</span>
+            </button>
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="intel-mac"
+              data-arch="amd64"
+              data-hint="Wi-Fi, clavier et caméra se règlent directement dans NidoHub."
+              aria-pressed="false"
+            >
+              <span class="choice-title">MacBook Intel</span>
+              <span class="choice-sub">Modèles 2015–2020</span>
+            </button>
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="apple-silicon"
+              data-arch="arm64"
+              data-hint="Tourne simplement sous macOS via VMware Fusion, UTM ou Parallels."
+              aria-pressed="false"
+            >
+              <span class="choice-title">Mac puce Apple (M1–M4)</span>
+              <span class="choice-sub">Dans une fenêtre virtuelle</span>
+            </button>
           </div>
 
-          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-            <span>Télécharger</span>
-            <span class="btn-size" data-primary-size>5.25 GiB</span>
-          </a>
+          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">Télécharger NidoOS</a>
 
           <p
             class="hw-selected-hint"
             data-selected-hint
             data-default-hint="NidoOS 0.2.1 · Base Ubuntu 26.04 LTS"
             data-hint-template="{device} — {arch} ({method})"
-          >NidoOS <span data-release-version>0.2.1</span> · Base Ubuntu 26.04 LTS</p>
+          >À installer depuis une clé USB ou à côté de votre système actuel.</p>
 
-          <details class="verify-drawer">
-            <summary>SHA-256 &amp; vérification</summary>
-            <div class="verify-panel">
+          <p class="hw-dl-meta">NidoOS <span data-release-version>0.2.1</span> &middot; <span data-primary-size>5.25 GiB</span></p>
+        </div>
+
+        <ol class="hw-steps" aria-label="Trois étapes">
+          <li class="hw-step">
+            <span class="step-idx">01</span>
+            <strong>Copiez sur USB</strong>
+            <span>Avec une clé de 8 Go ou dans une machine virtuelle.</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">02</span>
+            <strong>Choisissez la langue</strong>
+            <span>Sélectionnez dès le premier écran et terminez en quelques minutes.</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">03</span>
+            <strong>Ouvrez et travaillez</strong>
+            <span>Branchez votre IA ou restez hors ligne. Tout est prêt.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="tech-band" id="details">
+      <div class="wrap hw-narrow">
+        <details class="tech-drawer" data-tech-drawer>
+          <summary class="tech-drawer-summary">
+            <span>Détails techniques et compatibilité ?</span>
+            <svg class="hw-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+
+          <div class="tech-drawer-body">
+            <div class="verify-panel tech-verify-panel">
+              <p class="tech-subhead">SHA-256 &amp; vérification</p>
+              <p class="tech-base-note">NidoOS <span data-release-version>0.2.1</span> · Base Ubuntu 26.04 LTS</p>
               <div class="verify-row">
                 <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
                 <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5" data-copied-label="Copié">Copier SHA-256</button>
@@ -150,44 +210,21 @@
                 <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">Liste paquets</a>
               </div>
             </div>
-          </details>
-        </div>
 
-        <ol class="hw-steps" aria-label="Trois étapes">
-          <li class="hw-step">
-            <span class="step-idx">01</span>
-            <strong>Clé USB ou VM</strong>
-            <span>Clé 8 Go+ (Etcher, Rufus, Ventoy) ou VM UEFI.</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">02</span>
-            <strong>Choisir la langue</strong>
-            <span>Français et clavier dès le premier écran.</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">03</span>
-            <strong>Commencer</strong>
-            <span>Branchez votre IA ou restez hors ligne. Mises à jour dans NidoHub.</span>
-          </li>
-        </ol>
-      </div>
-    </section>
+            <div class="hw-matrix-inner" id="matrix" data-hw-matrix data-default-cat="laptop">
+              <div class="hw-matrix-head">
+                <h2>Vérifier votre appareil</h2>
+                <input
+                  type="search"
+                  class="hw-search-input"
+                  data-hw-search
+                  placeholder="Rechercher un appareil…"
+                  aria-label="Rechercher un appareil…"
+                  autocomplete="off"
+                />
+              </div>
 
-    <section class="hw-matrix-band" id="matrix" data-hw-matrix data-default-cat="laptop">
-      <div class="wrap hw-narrow">
-        <div class="hw-matrix-head">
-          <h2>Vérifier votre appareil</h2>
-          <input
-            type="search"
-            class="hw-search-input"
-            data-hw-search
-            placeholder="Rechercher un appareil…"
-            aria-label="Rechercher un appareil…"
-            autocomplete="off"
-          />
-        </div>
-
-        <div class="hw-filters" role="group" aria-label="Vérifier votre appareil">
+              <div class="hw-filters" role="group" aria-label="Vérifier votre appareil">
             <button
               type="button"
               class="hw-filter-btn"
@@ -224,9 +261,9 @@
               <span>AMD Ryzen</span>
               <span class="hw-filter-count">4</span>
             </button>
-        </div>
+              </div>
 
-        <div class="hw-list">
+              <div class="hw-list">
           <details
             class="hw-item"
             data-hw-row
@@ -599,13 +636,13 @@
               >amd64</button>
             </div>
           </details>
-          <p class="hw-empty" data-hw-empty hidden>Aucun appareil correspondant.</p>
-        </div>
+                <p class="hw-empty" data-hw-empty hidden>Aucun appareil correspondant.</p>
+              </div>
+            </div>
 
-        <div class="hw-meta-foot">
-          <details class="hw-notes-drawer">
-            <summary>Notes BIOS, Windows, Mac T2 &amp; IA locale</summary>
-            <div class="hw-notes-grid">
+            <div class="hw-notes-block">
+              <p class="tech-subhead">Notes BIOS, Windows, Mac T2 &amp; IA locale</p>
+              <div class="hw-notes-grid">
             <div class="hw-note-item">
               <strong>Windows</strong>
               <span>Désactivez BitLocker et le démarrage rapide ; mode AHCI dans le BIOS.</span>
@@ -622,11 +659,14 @@
               <strong>IA locale</strong>
               <span>16 Go+ RAM et 50 Go SSD recommandés pour Ollama / Qwen hors ligne.</span>
             </div>
+              </div>
+              <div class="hw-meta-foot">
+                <p class="hw-lab-note">Vérifié sur VM Apple Silicon (arm64) et KVM (amd64) ; base Ubuntu 26.04 LTS.</p>
+                <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">Signaler sur GitHub</a>
+              </div>
             </div>
-            <p class="hw-lab-note">Vérifié sur VM Apple Silicon (arm64) et KVM (amd64) ; base Ubuntu 26.04 LTS.</p>
-          </details>
-          <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">Signaler sur GitHub</a>
-        </div>
+          </div>
+        </details>
       </div>
     </section>
   </main>

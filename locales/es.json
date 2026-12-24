@@ -10,18 +10,18 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — Escritorio sereno",
-  "metaDescription": "Un escritorio gratuito y sin anuncios, con NidoOffice y tu IA habitual.",
+  "metaTitle": "NidoOS — Calma, y todo listo",
+  "metaDescription": "Un escritorio sereno y sin anuncios. Oficina, IA y todo lo esencial ya están listos.",
   "nav": {
     "homeLabel": "Inicio NidoOS",
-    "hardware": "Equipos",
+    "hardware": "Empezar",
     "themeLabel": "Cambiar tema",
     "langLabel": "Idioma"
   },
   "hero": {
     "title": "Calma para trabajar.",
-    "sub": "Oficina e IA, sin ruido.",
-    "primaryCta": "Obtener NidoOS",
+    "sub": "Todo lo que necesitas ya está listo. Nada estorba.",
+    "primaryCta": "Empezar",
     "secondaryCta": "Ver",
     "heroVideoAlt": "Escritorio NidoOS"
   },
@@ -61,22 +61,68 @@
       }
     ]
   },
+  "everyday": {
+    "title": "Listo en cuanto despierta.",
+    "items": [
+      {
+        "title": "Oficina lista",
+        "desc": "Documentos, hojas, presentaciones, PDF y escritura ya están ahí."
+      },
+      {
+        "title": "IA a tu manera",
+        "desc": "Usa tu cuenta habitual o ejecútala en tu equipo. Apágala cuando quieras."
+      },
+      {
+        "title": "Nada de sobra",
+        "desc": "Sin anuncios, sin avisos molestos, sin apps inútiles preinstaladas."
+      },
+      {
+        "title": "Todo en segundo plano",
+        "desc": "Impresoras, compartir archivos, copias y actualizaciones fluyen en silencio."
+      }
+    ]
+  },
   "ready": {
-    "title": "Corre en el equipo que tienes.",
-    "sub": "Mac Intel, portátil Windows, PC o VM ARM — desde 6 GB de RAM.",
-    "cta": "Elegir equipo y descargar"
+    "title": "En el equipo que ya tienes.",
+    "sub": "Portátil, PC de casa o MacBook antiguo — configúralo una vez y olvídate de los ajustes.",
+    "cta": "Empezar"
   },
   "hardwarePage": {
-    "metaTitle": "Equipos y descargas — NidoOS",
-    "metaDescription": "Revisa 12 perfiles Mac, portátil, PC y ARM y descarga NidoOS.",
-    "title": "Obtener NidoOS.",
-    "lead": "Desde 6 GB RAM · 25 GB SSD · Gratis.",
+    "metaTitle": "Empezar — NidoOS",
+    "metaDescription": "Elige tu equipo y descarga NidoOS gratis y sin anuncios.",
+    "title": "Empieza con NidoOS.",
+    "lead": "Elige el equipo que usas — gratis y sin anuncios.",
+    "choiceGroupLabel": "Elige tu equipo",
+    "presets": [
+      {
+        "id": "windows-pc",
+        "arch": "amd64",
+        "label": "PC y portátil Windows",
+        "sub": "Dell, HP, Lenovo, ASUS, escritorio…",
+        "hint": "Instálalo desde un USB o junto a tu sistema actual."
+      },
+      {
+        "id": "intel-mac",
+        "arch": "amd64",
+        "label": "MacBook Intel antiguo",
+        "sub": "Modelos 2015–2020",
+        "hint": "Wi-Fi, teclado y cámara se configuran fácilmente dentro de NidoHub."
+      },
+      {
+        "id": "apple-silicon",
+        "arch": "arm64",
+        "label": "Mac con chip Apple (M1–M4)",
+        "sub": "En una ventana virtual",
+        "hint": "Funciona con fluidez en macOS usando VMware Fusion, UTM o Parallels."
+      }
+    ],
     "downloadTitle": "NidoOS {version}",
     "selectedHintDefault": "NidoOS {version} · Base Ubuntu 26.04 LTS",
     "selectedHintActive": "{device} — {arch} ({method})",
     "archAmd64": "PC y Mac Intel (amd64)",
     "archArm64": "VM Apple Silicon y ARM (arm64)",
-    "downloadBtn": "Descargar ISO",
+    "downloadBtn": "Descargar NidoOS",
+    "techSummary": "¿Detalles técnicos y compatibilidad?",
     "verifySummary": "SHA-256 y verificación",
     "copySha": "Copiar SHA-256",
     "copyCmd": "Copiar comando",
@@ -133,16 +179,16 @@
     "stepsTitle": "Tres pasos",
     "steps": [
       {
-        "title": "USB o VM",
-        "desc": "USB de 8 GB+ (Etcher, Rufus, Ventoy) o VM UEFI."
+        "title": "Copia a un USB",
+        "desc": "Usa un USB de 8 GB o ábrelo en una máquina virtual."
       },
       {
-        "title": "Elige idioma",
-        "desc": "Español y teclado en la primera pantalla."
+        "title": "Elige tu idioma",
+        "desc": "Selecciónalo en la primera pantalla y termina en minutos."
       },
       {
-        "title": "A trabajar",
-        "desc": "Conecta tu IA o trabaja offline. Actualiza en NidoHub."
+        "title": "Abre y trabaja",
+        "desc": "Conecta tu IA o trabaja offline. Todo está listo."
       }
     ],
     "notesSummary": "Notas de BIOS, Windows, Mac T2 e IA local",
@@ -166,7 +212,7 @@
     ]
   },
   "footer": {
-    "hardware": "Equipos",
+    "hardware": "Empezar",
     "changelog": "Cambios",
     "apt": "APT",
     "license": "Apache 2.0",

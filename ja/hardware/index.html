@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F6F7F5" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <title>対応端末と入手 — NidoOS</title>
-  <meta name="description" content="Mac・Windows・PC・ARMの12構成を確認して最適なNidoOSをダウンロード。" />
+  <title>はじめる — NidoOS</title>
+  <meta name="description" content="お使いのパソコンを選んで、広告ゼロのNidoOSを無料でダウンロード。" />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/ja/hardware" />
   <link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
   <link rel="alternate" hreflang="vi" href="https://nidoos.nido-holdings.com/vi/hardware" />
@@ -23,8 +23,8 @@
   <meta property="og:site_name" content="NidoOS" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nidoos.nido-holdings.com/ja/hardware" />
-  <meta property="og:title" content="対応端末と入手 — NidoOS" />
-  <meta property="og:description" content="Mac・Windows・PC・ARMの12構成を確認して最適なNidoOSをダウンロード。" />
+  <meta property="og:title" content="はじめる — NidoOS" />
+  <meta property="og:description" content="お使いのパソコンを選んで、広告ゼロのNidoOSを無料でダウンロード。" />
   <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -72,7 +72,7 @@
       </a>
 
       <div class="nav-controls">
-        <a href="/ja/hardware" aria-current="page" class="nav-link active">対応端末</a>
+        <a href="/ja/hardware" aria-current="page" class="nav-link active">はじめる</a>
 
         <a class="icon-btn" href="https://github.com/stevedat/Nido_OS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -112,31 +112,91 @@
     <section class="hw-hero" id="get-iso">
       <div class="wrap hw-narrow">
         <div class="hw-hero-head">
-          <h1>NidoOSを入手。</h1>
-          <p class="hw-hero-lead">RAM 6 GB・SSD 25 GB から・無料。</p>
+          <h1>NidoOSをはじめる。</h1>
+          <p class="hw-hero-lead">お使いのパソコンを選んでください。無料・広告なし。</p>
         </div>
 
-        <div class="hw-stage" role="region" aria-label="ISOを入手">
-          <div class="capsule-dock hw-arch-dock" role="group" aria-label="Architecture">
-            <button type="button" class="capsule-tab arch-btn" data-arch="amd64" aria-pressed="true">PC・Intel Mac (amd64)</button>
-            <button type="button" class="capsule-tab arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon VM・ARM (arm64)</button>
+        <div class="hw-stage" role="region" aria-label="インストーラーをダウンロード">
+          <div class="choice-grid" role="group" aria-label="お使いのパソコンを選択">
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="windows-pc"
+              data-arch="amd64"
+              data-hint="USBメモリから、または今の環境と並べて導入できます。"
+              aria-pressed="true"
+            >
+              <span class="choice-title">PC・Windowsノート</span>
+              <span class="choice-sub">Dell、HP、Lenovo、ASUS、デスクトップなど</span>
+            </button>
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="intel-mac"
+              data-arch="amd64"
+              data-hint="Wi-Fiやカメラなどの設定は、導入後にNidoHubが案内します。"
+              aria-pressed="false"
+            >
+              <span class="choice-title">Intel MacBook</span>
+              <span class="choice-sub">2015–2020年モデル</span>
+            </button>
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="apple-silicon"
+              data-arch="arm64"
+              data-hint="macOS上のVMware Fusion、UTM、Parallelsで快適に動きます。"
+              aria-pressed="false"
+            >
+              <span class="choice-title">AppleチップのMac (M1–M4)</span>
+              <span class="choice-sub">仮想ウィンドウで動作</span>
+            </button>
           </div>
 
-          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-            <span>ISOを入手</span>
-            <span class="btn-size" data-primary-size>5.25 GiB</span>
-          </a>
+          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">インストーラーをダウンロード</a>
 
           <p
             class="hw-selected-hint"
             data-selected-hint
             data-default-hint="NidoOS 0.2.1 · Ubuntu 26.04 LTS 基盤"
             data-hint-template="{device} — {arch}（{method}）"
-          >NidoOS <span data-release-version>0.2.1</span> · Ubuntu 26.04 LTS 基盤</p>
+          >USBメモリから、または今の環境と並べて導入できます。</p>
 
-          <details class="verify-drawer">
-            <summary>SHA-256・検証</summary>
-            <div class="verify-panel">
+          <p class="hw-dl-meta">NidoOS <span data-release-version>0.2.1</span> &middot; <span data-primary-size>5.25 GiB</span></p>
+        </div>
+
+        <ol class="hw-steps" aria-label="3ステップ">
+          <li class="hw-step">
+            <span class="step-idx">01</span>
+            <strong>USBにコピー</strong>
+            <span>8 GB以上のUSBメモリに書き込むか、仮想マシンで開きます。</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">02</span>
+            <strong>言語を選ぶ</strong>
+            <span>最初の画面で言語を選んで、数分で準備できます。</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">03</span>
+            <strong>そのまま仕事へ</strong>
+            <span>AIをつないでも、オフラインでも。すぐに使えます。</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="tech-band" id="details">
+      <div class="wrap hw-narrow">
+        <details class="tech-drawer" data-tech-drawer>
+          <summary class="tech-drawer-summary">
+            <span>技術詳細・互換性を確認しますか？</span>
+            <svg class="hw-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+
+          <div class="tech-drawer-body">
+            <div class="verify-panel tech-verify-panel">
+              <p class="tech-subhead">SHA-256・検証</p>
+              <p class="tech-base-note">NidoOS <span data-release-version>0.2.1</span> · Ubuntu 26.04 LTS 基盤</p>
               <div class="verify-row">
                 <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
                 <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5" data-copied-label="コピー済">SHA-256をコピー</button>
@@ -150,44 +210,21 @@
                 <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">パッケージ一覧</a>
               </div>
             </div>
-          </details>
-        </div>
 
-        <ol class="hw-steps" aria-label="3ステップ">
-          <li class="hw-step">
-            <span class="step-idx">01</span>
-            <strong>USBまたはVM</strong>
-            <span>8 GB以上のUSB（Etcher・Rufus・Ventoy）かUEFI VM。</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">02</span>
-            <strong>言語を選ぶ</strong>
-            <span>最初の画面で日本語とキーボードを選択。</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">03</span>
-            <strong>すぐ開始</strong>
-            <span>AI連携もオフラインも自由。更新はNidoHubで。</span>
-          </li>
-        </ol>
-      </div>
-    </section>
+            <div class="hw-matrix-inner" id="matrix" data-hw-matrix data-default-cat="laptop">
+              <div class="hw-matrix-head">
+                <h2>対応端末を確認</h2>
+                <input
+                  type="search"
+                  class="hw-search-input"
+                  data-hw-search
+                  placeholder="機種・CPUを検索…"
+                  aria-label="機種・CPUを検索…"
+                  autocomplete="off"
+                />
+              </div>
 
-    <section class="hw-matrix-band" id="matrix" data-hw-matrix data-default-cat="laptop">
-      <div class="wrap hw-narrow">
-        <div class="hw-matrix-head">
-          <h2>対応端末を確認</h2>
-          <input
-            type="search"
-            class="hw-search-input"
-            data-hw-search
-            placeholder="機種・CPUを検索…"
-            aria-label="機種・CPUを検索…"
-            autocomplete="off"
-          />
-        </div>
-
-        <div class="hw-filters" role="group" aria-label="対応端末を確認">
+              <div class="hw-filters" role="group" aria-label="対応端末を確認">
             <button
               type="button"
               class="hw-filter-btn"
@@ -224,9 +261,9 @@
               <span>AMD Ryzen</span>
               <span class="hw-filter-count">4</span>
             </button>
-        </div>
+              </div>
 
-        <div class="hw-list">
+              <div class="hw-list">
           <details
             class="hw-item"
             data-hw-row
@@ -599,13 +636,13 @@
               >amd64</button>
             </div>
           </details>
-          <p class="hw-empty" data-hw-empty hidden>一致する構成がありません。</p>
-        </div>
+                <p class="hw-empty" data-hw-empty hidden>一致する構成がありません。</p>
+              </div>
+            </div>
 
-        <div class="hw-meta-foot">
-          <details class="hw-notes-drawer">
-            <summary>BIOS・Windows・Mac T2・ローカルAIの注意点</summary>
-            <div class="hw-notes-grid">
+            <div class="hw-notes-block">
+              <p class="tech-subhead">BIOS・Windows・Mac T2・ローカルAIの注意点</p>
+              <div class="hw-notes-grid">
             <div class="hw-note-item">
               <strong>Windows</strong>
               <span>BitLockerと高速スタートアップをオフ、BIOSをAHCIに。</span>
@@ -622,11 +659,14 @@
               <strong>ローカルAI</strong>
               <span>Ollama / Qwen のオフライン実行は 16 GB+ RAM・50 GB SSD 推奨。</span>
             </div>
+              </div>
+              <div class="hw-meta-foot">
+                <p class="hw-lab-note">Apple Silicon VM（arm64）と KVM（amd64）で検証済。実機は Ubuntu 26.04 LTS 基準。</p>
+                <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">GitHubで報告</a>
+              </div>
             </div>
-            <p class="hw-lab-note">Apple Silicon VM（arm64）と KVM（amd64）で検証済。実機は Ubuntu 26.04 LTS 基準。</p>
-          </details>
-          <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">GitHubで報告</a>
-        </div>
+          </div>
+        </details>
       </div>
     </section>
   </main>

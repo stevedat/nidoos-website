@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F6F7F5" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <title>设备与下载 — NidoOS</title>
-  <meta name="description" content="查看 12 组 Mac、笔记本、台式机与 ARM 配置并下载 NidoOS。" />
+  <title>开始使用 — NidoOS</title>
+  <meta name="description" content="选择你的电脑，免费下载无广告的 NidoOS。" />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/zh/hardware" />
   <link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
   <link rel="alternate" hreflang="vi" href="https://nidoos.nido-holdings.com/vi/hardware" />
@@ -23,8 +23,8 @@
   <meta property="og:site_name" content="NidoOS" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nidoos.nido-holdings.com/zh/hardware" />
-  <meta property="og:title" content="设备与下载 — NidoOS" />
-  <meta property="og:description" content="查看 12 组 Mac、笔记本、台式机与 ARM 配置并下载 NidoOS。" />
+  <meta property="og:title" content="开始使用 — NidoOS" />
+  <meta property="og:description" content="选择你的电脑，免费下载无广告的 NidoOS。" />
   <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -72,7 +72,7 @@
       </a>
 
       <div class="nav-controls">
-        <a href="/zh/hardware" aria-current="page" class="nav-link active">设备</a>
+        <a href="/zh/hardware" aria-current="page" class="nav-link active">开始</a>
 
         <a class="icon-btn" href="https://github.com/stevedat/Nido_OS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -112,31 +112,91 @@
     <section class="hw-hero" id="get-iso">
       <div class="wrap hw-narrow">
         <div class="hw-hero-head">
-          <h1>获取 NidoOS。</h1>
-          <p class="hw-hero-lead">6 GB 内存 · 25 GB SSD 起 · 免费。</p>
+          <h1>开始使用 NidoOS。</h1>
+          <p class="hw-hero-lead">选择你正在使用的电脑 — 免费、无广告。</p>
         </div>
 
-        <div class="hw-stage" role="region" aria-label="下载 ISO">
-          <div class="capsule-dock hw-arch-dock" role="group" aria-label="Architecture">
-            <button type="button" class="capsule-tab arch-btn" data-arch="amd64" aria-pressed="true">PC 与 Intel Mac (amd64)</button>
-            <button type="button" class="capsule-tab arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon 虚拟机与 ARM (arm64)</button>
+        <div class="hw-stage" role="region" aria-label="下载安装包">
+          <div class="choice-grid" role="group" aria-label="选择你的电脑">
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="windows-pc"
+              data-arch="amd64"
+              data-hint="可通过 U 盘安装，或与现有系统并存。"
+              aria-pressed="true"
+            >
+              <span class="choice-title">PC 与 Windows 笔记本</span>
+              <span class="choice-sub">Dell、HP、Lenovo、ASUS、台式机…</span>
+            </button>
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="intel-mac"
+              data-arch="amd64"
+              data-hint="安装后在 NidoHub 内即可引导完成 Wi-Fi 与摄像头配置。"
+              aria-pressed="false"
+            >
+              <span class="choice-title">旧款 Intel MacBook</span>
+              <span class="choice-sub">2015–2020 年机型</span>
+            </button>
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="apple-silicon"
+              data-arch="arm64"
+              data-hint="在 macOS 中通过 VMware Fusion、UTM 或 Parallels 流畅体验。"
+              aria-pressed="false"
+            >
+              <span class="choice-title">Apple 芯片 Mac (M1–M4)</span>
+              <span class="choice-sub">在虚拟机窗口中运行</span>
+            </button>
           </div>
 
-          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-            <span>下载 ISO</span>
-            <span class="btn-size" data-primary-size>5.25 GiB</span>
-          </a>
+          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">下载安装包</a>
 
           <p
             class="hw-selected-hint"
             data-selected-hint
             data-default-hint="NidoOS 0.2.1 · 基于 Ubuntu 26.04 LTS"
             data-hint-template="{device} — {arch}（{method}）"
-          >NidoOS <span data-release-version>0.2.1</span> · 基于 Ubuntu 26.04 LTS</p>
+          >可通过 U 盘安装，或与现有系统并存。</p>
 
-          <details class="verify-drawer">
-            <summary>SHA-256 与校验</summary>
-            <div class="verify-panel">
+          <p class="hw-dl-meta">NidoOS <span data-release-version>0.2.1</span> &middot; <span data-primary-size>5.25 GiB</span></p>
+        </div>
+
+        <ol class="hw-steps" aria-label="三步开始">
+          <li class="hw-step">
+            <span class="step-idx">01</span>
+            <strong>写入 U 盘</strong>
+            <span>准备一个 8 GB 以上的 U 盘，或在虚拟机中直接打开。</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">02</span>
+            <strong>选择语言</strong>
+            <span>在首屏选择你的语言，几分钟即可完成。</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">03</span>
+            <strong>打开即用</strong>
+            <span>连接你的 AI，或离线安心工作，一切已准备就绪。</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="tech-band" id="details">
+      <div class="wrap hw-narrow">
+        <details class="tech-drawer" data-tech-drawer>
+          <summary class="tech-drawer-summary">
+            <span>需要查看技术细节与兼容性？</span>
+            <svg class="hw-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+
+          <div class="tech-drawer-body">
+            <div class="verify-panel tech-verify-panel">
+              <p class="tech-subhead">SHA-256 与校验</p>
+              <p class="tech-base-note">NidoOS <span data-release-version>0.2.1</span> · 基于 Ubuntu 26.04 LTS</p>
               <div class="verify-row">
                 <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
                 <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5" data-copied-label="已复制">复制 SHA-256</button>
@@ -150,44 +210,21 @@
                 <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">软件包清单</a>
               </div>
             </div>
-          </details>
-        </div>
 
-        <ol class="hw-steps" aria-label="三步开始">
-          <li class="hw-step">
-            <span class="step-idx">01</span>
-            <strong>制作 U 盘或虚拟机</strong>
-            <span>8 GB+ U 盘（Etcher、Rufus、Ventoy）或 UEFI 虚拟机。</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">02</span>
-            <strong>选择语言</strong>
-            <span>首屏选择简体中文与键盘布局。</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">03</span>
-            <strong>开始工作</strong>
-            <span>接入 AI 或离线使用，在 NidoHub 保持更新。</span>
-          </li>
-        </ol>
-      </div>
-    </section>
+            <div class="hw-matrix-inner" id="matrix" data-hw-matrix data-default-cat="laptop">
+              <div class="hw-matrix-head">
+                <h2>检查你的设备</h2>
+                <input
+                  type="search"
+                  class="hw-search-input"
+                  data-hw-search
+                  placeholder="搜索机型或芯片…"
+                  aria-label="搜索机型或芯片…"
+                  autocomplete="off"
+                />
+              </div>
 
-    <section class="hw-matrix-band" id="matrix" data-hw-matrix data-default-cat="laptop">
-      <div class="wrap hw-narrow">
-        <div class="hw-matrix-head">
-          <h2>检查你的设备</h2>
-          <input
-            type="search"
-            class="hw-search-input"
-            data-hw-search
-            placeholder="搜索机型或芯片…"
-            aria-label="搜索机型或芯片…"
-            autocomplete="off"
-          />
-        </div>
-
-        <div class="hw-filters" role="group" aria-label="检查你的设备">
+              <div class="hw-filters" role="group" aria-label="检查你的设备">
             <button
               type="button"
               class="hw-filter-btn"
@@ -224,9 +261,9 @@
               <span>AMD 锐龙</span>
               <span class="hw-filter-count">4</span>
             </button>
-        </div>
+              </div>
 
-        <div class="hw-list">
+              <div class="hw-list">
           <details
             class="hw-item"
             data-hw-row
@@ -599,13 +636,13 @@
               >amd64</button>
             </div>
           </details>
-          <p class="hw-empty" data-hw-empty hidden>没有匹配的设备。</p>
-        </div>
+                <p class="hw-empty" data-hw-empty hidden>没有匹配的设备。</p>
+              </div>
+            </div>
 
-        <div class="hw-meta-foot">
-          <details class="hw-notes-drawer">
-            <summary>BIOS、Windows、Mac T2 与本地 AI 说明</summary>
-            <div class="hw-notes-grid">
+            <div class="hw-notes-block">
+              <p class="tech-subhead">BIOS、Windows、Mac T2 与本地 AI 说明</p>
+              <div class="hw-notes-grid">
             <div class="hw-note-item">
               <strong>Windows</strong>
               <span>关闭 BitLocker 与快速启动；BIOS 硬盘模式设为 AHCI。</span>
@@ -622,11 +659,14 @@
               <strong>本地 AI</strong>
               <span>离线运行 Ollama / Qwen 推荐 16 GB+ 内存与 50 GB SSD。</span>
             </div>
+              </div>
+              <div class="hw-meta-foot">
+                <p class="hw-lab-note">已在 Apple Silicon 虚拟机（arm64）与 KVM（amd64）验证；实机遵循 Ubuntu 26.04 LTS。</p>
+                <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">在 GitHub 反馈设备</a>
+              </div>
             </div>
-            <p class="hw-lab-note">已在 Apple Silicon 虚拟机（arm64）与 KVM（amd64）验证；实机遵循 Ubuntu 26.04 LTS。</p>
-          </details>
-          <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">在 GitHub 反馈设备</a>
-        </div>
+          </div>
+        </details>
       </div>
     </section>
   </main>

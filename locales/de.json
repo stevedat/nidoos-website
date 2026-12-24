@@ -10,18 +10,18 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — Ruhiges Desktop-OS",
-  "metaDescription": "Kostenloses, werbefreies Desktop-OS mit NidoOffice und deiner gewohnten KI.",
+  "metaTitle": "NidoOS — Ruhig und sofort bereit",
+  "metaDescription": "Ein ruhiger, werbefreier Desktop. Büroprogramme, KI und alles Wichtige stehen schon bereit.",
   "nav": {
     "homeLabel": "NidoOS Startseite",
-    "hardware": "Hardware",
+    "hardware": "Starten",
     "themeLabel": "Design wechseln",
     "langLabel": "Sprache"
   },
   "hero": {
     "title": "Ruhe zum Arbeiten.",
-    "sub": "Office und KI, ohne Ablenkung.",
-    "primaryCta": "NidoOS holen",
+    "sub": "Alles Wichtige ist schon da. Nichts steht im Weg.",
+    "primaryCta": "Starten",
     "secondaryCta": "Vorschau",
     "heroVideoAlt": "NidoOS Desktop-Arbeitsfläche"
   },
@@ -61,22 +61,68 @@
       }
     ]
   },
+  "everyday": {
+    "title": "Bereit, sobald es aufwacht.",
+    "items": [
+      {
+        "title": "Office inklusive",
+        "desc": "Dokumente, Tabellen, Folien, PDF und Schreiben warten schon auf dich."
+      },
+      {
+        "title": "KI nach deinen Regeln",
+        "desc": "Nutze dein bestehendes Konto oder lokal auf dem Gerät. Jederzeit abschaltbar."
+      },
+      {
+        "title": "Nichts Überflüssiges",
+        "desc": "Keine Werbung, keine Kaufhinweise, keine vorinstallierten Störenfriede."
+      },
+      {
+        "title": "Im Hintergrund geregelt",
+        "desc": "Drucker, Dateifreigabe, Backups und Updates laufen still von selbst."
+      }
+    ]
+  },
   "ready": {
-    "title": "Läuft auf deinem Rechner.",
-    "sub": "Intel-Mac, Windows-Laptop, PC oder ARM-VM — ab 6 GB RAM.",
-    "cta": "Gerät wählen & laden"
+    "title": "Auf dem Computer, den du schon hast.",
+    "sub": "Laptop, Heim-PC oder älteres MacBook — einmal einrichten und Ruhe haben.",
+    "cta": "Starten"
   },
   "hardwarePage": {
-    "metaTitle": "Hardware & Downloads — NidoOS",
-    "metaDescription": "12 unterstützte Mac-, Laptop-, PC- und ARM-Profile prüfen und NidoOS laden.",
-    "title": "NidoOS laden.",
-    "lead": "Ab 6 GB RAM · 25 GB SSD · Kostenlos.",
+    "metaTitle": "Starten — NidoOS",
+    "metaDescription": "Wähle deinen Computer und lade NidoOS kostenlos und ohne Werbung herunter.",
+    "title": "Mit NidoOS starten.",
+    "lead": "Wähle deinen Computer — kostenlos und ohne Werbung.",
+    "choiceGroupLabel": "Computer auswählen",
+    "presets": [
+      {
+        "id": "windows-pc",
+        "arch": "amd64",
+        "label": "PC & Windows-Laptop",
+        "sub": "Dell, HP, Lenovo, ASUS, Desktops…",
+        "hint": "Vom USB-Stick oder neben deinem bestehenden System installieren."
+      },
+      {
+        "id": "intel-mac",
+        "arch": "amd64",
+        "label": "Älteres Intel-MacBook",
+        "sub": "Modelle 2015–2020",
+        "hint": "WLAN, Tastatur und Kamera richtest du bequem direkt in NidoHub ein."
+      },
+      {
+        "id": "apple-silicon",
+        "arch": "arm64",
+        "label": "Mac mit Apple-Chip (M1–M4)",
+        "sub": "Läuft im virtuellen Fenster",
+        "hint": "Läuft sauber unter macOS in VMware Fusion, UTM oder Parallels."
+      }
+    ],
     "downloadTitle": "NidoOS {version}",
     "selectedHintDefault": "NidoOS {version} · Basis Ubuntu 26.04 LTS",
     "selectedHintActive": "{device} — {arch} ({method})",
     "archAmd64": "PC & Intel-Mac (amd64)",
     "archArm64": "Apple Silicon VM & ARM (arm64)",
-    "downloadBtn": "ISO laden",
+    "downloadBtn": "NidoOS herunterladen",
+    "techSummary": "Technische Details & Kompatibilität?",
     "verifySummary": "SHA-256 & Prüfung",
     "copySha": "SHA-256 kopieren",
     "copyCmd": "Befehl kopieren",
@@ -133,16 +179,16 @@
     "stepsTitle": "Drei Schritte",
     "steps": [
       {
-        "title": "USB oder VM",
-        "desc": "8 GB+ USB (Etcher, Rufus, Ventoy) oder UEFI-VM."
+        "title": "Auf USB kopieren",
+        "desc": "Mit einem 8-GB-Stick oder direkt in einer virtuellen Maschine starten."
       },
       {
         "title": "Sprache wählen",
-        "desc": "Deutsch und Tastatur auf dem ersten Bildschirm."
+        "desc": "Auf dem ersten Bildschirm auswählen und in wenigen Minuten starten."
       },
       {
-        "title": "Loslegen",
-        "desc": "KI verbinden oder offline bleiben. Updates in NidoHub."
+        "title": "Öffnen und arbeiten",
+        "desc": "KI verbinden oder offline bleiben. Alles ist bereit."
       }
     ],
     "notesSummary": "Hinweise zu BIOS, Windows, Mac T2 & lokaler KI",
@@ -166,7 +212,7 @@
     ]
   },
   "footer": {
-    "hardware": "Hardware",
+    "hardware": "Starten",
     "changelog": "Changelog",
     "apt": "APT",
     "license": "Apache 2.0",

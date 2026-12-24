@@ -10,18 +10,18 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — 静かなデスクトップOS",
-  "metaDescription": "広告ゼロの無料デスクトップOS。NidoOfficeといつものAIを、静かな画面で。",
+  "metaTitle": "NidoOS — 静かで、すぐ使える",
+  "metaDescription": "広告ゼロの静かなデスクトップ。オフィスもAIも、開いた瞬間から使えます。",
   "nav": {
     "homeLabel": "NidoOS ホーム",
-    "hardware": "対応端末",
+    "hardware": "はじめる",
     "themeLabel": "テーマ切替",
     "langLabel": "言語"
   },
   "hero": {
     "title": "静かに、仕事へ。",
-    "sub": "オフィスとAIを、余計なものなしで。",
-    "primaryCta": "NidoOSを入手",
+    "sub": "必要なものはもう揃っています。余計な邪魔はありません。",
+    "primaryCta": "はじめる",
     "secondaryCta": "見る",
     "heroVideoAlt": "NidoOS デスクトップ画面"
   },
@@ -61,22 +61,68 @@
       }
     ]
   },
+  "everyday": {
+    "title": "開いた瞬間から、もう準備完了。",
+    "items": [
+      {
+        "title": "オフィスが最初から",
+        "desc": "文書、表計算、スライド、PDF、文字入力まで最初から揃っています。"
+      },
+      {
+        "title": "AIはあなたのペースで",
+        "desc": "お使いのアカウントでも、端末内でも。静かにしたい時はいつでもオフに。"
+      },
+      {
+        "title": "余計なものなし",
+        "desc": "広告も、購入の催促も、気を取られる不要なアプリもありません。"
+      },
+      {
+        "title": "裏側はおまかせ",
+        "desc": "印刷、ファイル共有、バックアップ、更新は静かに自動で整います。"
+      }
+    ]
+  },
   "ready": {
-    "title": "今あるパソコンで。",
-    "sub": "Intel Mac・Windows・PC・ARM VM — RAM 6 GB から。",
-    "cta": "対応端末を選んで入手"
+    "title": "今お使いのパソコンで。",
+    "sub": "ノートPCも、家のデスクトップも、古いMacBookも。一度入れれば、設定に悩むことはありません。",
+    "cta": "はじめる"
   },
   "hardwarePage": {
-    "metaTitle": "対応端末と入手 — NidoOS",
-    "metaDescription": "Mac・Windows・PC・ARMの12構成を確認して最適なNidoOSをダウンロード。",
-    "title": "NidoOSを入手。",
-    "lead": "RAM 6 GB・SSD 25 GB から・無料。",
+    "metaTitle": "はじめる — NidoOS",
+    "metaDescription": "お使いのパソコンを選んで、広告ゼロのNidoOSを無料でダウンロード。",
+    "title": "NidoOSをはじめる。",
+    "lead": "お使いのパソコンを選んでください。無料・広告なし。",
+    "choiceGroupLabel": "お使いのパソコンを選択",
+    "presets": [
+      {
+        "id": "windows-pc",
+        "arch": "amd64",
+        "label": "PC・Windowsノート",
+        "sub": "Dell、HP、Lenovo、ASUS、デスクトップなど",
+        "hint": "USBメモリから、または今の環境と並べて導入できます。"
+      },
+      {
+        "id": "intel-mac",
+        "arch": "amd64",
+        "label": "Intel MacBook",
+        "sub": "2015–2020年モデル",
+        "hint": "Wi-Fiやカメラなどの設定は、導入後にNidoHubが案内します。"
+      },
+      {
+        "id": "apple-silicon",
+        "arch": "arm64",
+        "label": "AppleチップのMac (M1–M4)",
+        "sub": "仮想ウィンドウで動作",
+        "hint": "macOS上のVMware Fusion、UTM、Parallelsで快適に動きます。"
+      }
+    ],
     "downloadTitle": "NidoOS {version}",
     "selectedHintDefault": "NidoOS {version} · Ubuntu 26.04 LTS 基盤",
     "selectedHintActive": "{device} — {arch}（{method}）",
     "archAmd64": "PC・Intel Mac (amd64)",
     "archArm64": "Apple Silicon VM・ARM (arm64)",
-    "downloadBtn": "ISOを入手",
+    "downloadBtn": "インストーラーをダウンロード",
+    "techSummary": "技術詳細・互換性を確認しますか？",
     "verifySummary": "SHA-256・検証",
     "copySha": "SHA-256をコピー",
     "copyCmd": "コマンドをコピー",
@@ -133,16 +179,16 @@
     "stepsTitle": "3ステップ",
     "steps": [
       {
-        "title": "USBまたはVM",
-        "desc": "8 GB以上のUSB（Etcher・Rufus・Ventoy）かUEFI VM。"
+        "title": "USBにコピー",
+        "desc": "8 GB以上のUSBメモリに書き込むか、仮想マシンで開きます。"
       },
       {
         "title": "言語を選ぶ",
-        "desc": "最初の画面で日本語とキーボードを選択。"
+        "desc": "最初の画面で言語を選んで、数分で準備できます。"
       },
       {
-        "title": "すぐ開始",
-        "desc": "AI連携もオフラインも自由。更新はNidoHubで。"
+        "title": "そのまま仕事へ",
+        "desc": "AIをつないでも、オフラインでも。すぐに使えます。"
       }
     ],
     "notesSummary": "BIOS・Windows・Mac T2・ローカルAIの注意点",
@@ -166,7 +212,7 @@
     ]
   },
   "footer": {
-    "hardware": "対応端末",
+    "hardware": "はじめる",
     "changelog": "変更履歴",
     "apt": "APT",
     "license": "Apache 2.0",

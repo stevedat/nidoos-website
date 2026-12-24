@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F6F7F5" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <title>Thiết bị &amp; Tải về — NidoOS</title>
-  <meta name="description" content="Tra cứu 12 cấu hình MacBook, laptop Windows, PC Intel/Ryzen và tải đúng bộ cài NidoOS." />
+  <title>Bắt đầu — NidoOS</title>
+  <meta name="description" content="Chọn chiếc máy bạn đang dùng và tải NidoOS miễn phí, không quảng cáo." />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/vi/hardware" />
   <link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
   <link rel="alternate" hreflang="vi" href="https://nidoos.nido-holdings.com/vi/hardware" />
@@ -23,8 +23,8 @@
   <meta property="og:site_name" content="NidoOS" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nidoos.nido-holdings.com/vi/hardware" />
-  <meta property="og:title" content="Thiết bị &amp; Tải về — NidoOS" />
-  <meta property="og:description" content="Tra cứu 12 cấu hình MacBook, laptop Windows, PC Intel/Ryzen và tải đúng bộ cài NidoOS." />
+  <meta property="og:title" content="Bắt đầu — NidoOS" />
+  <meta property="og:description" content="Chọn chiếc máy bạn đang dùng và tải NidoOS miễn phí, không quảng cáo." />
   <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-vi.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -72,7 +72,7 @@
       </a>
 
       <div class="nav-controls">
-        <a href="/vi/hardware" aria-current="page" class="nav-link active">Thiết bị</a>
+        <a href="/vi/hardware" aria-current="page" class="nav-link active">Bắt đầu</a>
 
         <a class="icon-btn" href="https://github.com/stevedat/Nido_OS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -112,31 +112,91 @@
     <section class="hw-hero" id="get-iso">
       <div class="wrap hw-narrow">
         <div class="hw-hero-head">
-          <h1>Tải NidoOS.</h1>
-          <p class="hw-hero-lead">Từ 6 GB RAM · 25 GB SSD · Miễn phí.</p>
+          <h1>Bắt đầu với NidoOS.</h1>
+          <p class="hw-hero-lead">Chọn chiếc máy bạn đang dùng — miễn phí và không quảng cáo.</p>
         </div>
 
-        <div class="hw-stage" role="region" aria-label="Tải ISO">
-          <div class="capsule-dock hw-arch-dock" role="group" aria-label="Architecture">
-            <button type="button" class="capsule-tab arch-btn" data-arch="amd64" aria-pressed="true">PC &amp; Mac Intel (amd64)</button>
-            <button type="button" class="capsule-tab arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon VM &amp; ARM (arm64)</button>
+        <div class="hw-stage" role="region" aria-label="Tải bộ cài">
+          <div class="choice-grid" role="group" aria-label="Chọn loại máy tính">
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="windows-pc"
+              data-arch="amd64"
+              data-hint="Cài đặt qua USB hoặc song song cùng hệ điều hành hiện tại."
+              aria-pressed="true"
+            >
+              <span class="choice-title">PC &amp; Laptop Windows</span>
+              <span class="choice-sub">Dell, HP, Lenovo, ASUS, máy bàn…</span>
+            </button>
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="intel-mac"
+              data-arch="amd64"
+              data-hint="Hỗ trợ Wi-Fi, bàn phím và camera ngay trong NidoHub sau khi cài."
+              aria-pressed="false"
+            >
+              <span class="choice-title">MacBook Intel cũ</span>
+              <span class="choice-sub">Đời 2015–2020</span>
+            </button>
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="apple-silicon"
+              data-arch="arm64"
+              data-hint="Trải nghiệm gọn gàng ngay trên macOS qua VMware Fusion, UTM hoặc Parallels."
+              aria-pressed="false"
+            >
+              <span class="choice-title">Mac chip Apple (M1–M4)</span>
+              <span class="choice-sub">Chạy trong cửa sổ máy ảo</span>
+            </button>
           </div>
 
-          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-            <span>Tải ISO</span>
-            <span class="btn-size" data-primary-size>5.25 GiB</span>
-          </a>
+          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">Tải bộ cài</a>
 
           <p
             class="hw-selected-hint"
             data-selected-hint
             data-default-hint="NidoOS 0.2.1 · Nền Ubuntu 26.04 LTS"
             data-hint-template="{device} — {arch} ({method})"
-          >NidoOS <span data-release-version>0.2.1</span> · Nền Ubuntu 26.04 LTS</p>
+          >Cài đặt qua USB hoặc song song cùng hệ điều hành hiện tại.</p>
 
-          <details class="verify-drawer">
-            <summary>Mã SHA-256 &amp; kiểm chứng</summary>
-            <div class="verify-panel">
+          <p class="hw-dl-meta">NidoOS <span data-release-version>0.2.1</span> &middot; <span data-primary-size>5.25 GiB</span></p>
+        </div>
+
+        <ol class="hw-steps" aria-label="Ba bước cài đặt">
+          <li class="hw-step">
+            <span class="step-idx">01</span>
+            <strong>Chép vào USB</strong>
+            <span>Dùng một chiếc USB từ 8 GB hoặc mở trong máy ảo.</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">02</span>
+            <strong>Chọn ngôn ngữ</strong>
+            <span>Chọn tiếng Việt ngay màn hình đầu và cài trong vài phút.</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">03</span>
+            <strong>Mở lên và làm việc</strong>
+            <span>Kết nối AI bạn có hoặc dùng ngoại tuyến. Mọi thứ đã sẵn sàng.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="tech-band" id="details">
+      <div class="wrap hw-narrow">
+        <details class="tech-drawer" data-tech-drawer>
+          <summary class="tech-drawer-summary">
+            <span>Cần kiểm tra kỹ thuật?</span>
+            <svg class="hw-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+
+          <div class="tech-drawer-body">
+            <div class="verify-panel tech-verify-panel">
+              <p class="tech-subhead">Mã SHA-256 &amp; kiểm chứng</p>
+              <p class="tech-base-note">NidoOS <span data-release-version>0.2.1</span> · Nền Ubuntu 26.04 LTS</p>
               <div class="verify-row">
                 <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
                 <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5" data-copied-label="Đã chép">Sao chép SHA-256</button>
@@ -150,44 +210,21 @@
                 <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">Danh sách gói</a>
               </div>
             </div>
-          </details>
-        </div>
 
-        <ol class="hw-steps" aria-label="Ba bước cài đặt">
-          <li class="hw-step">
-            <span class="step-idx">01</span>
-            <strong>Tạo USB hoặc máy ảo</strong>
-            <span>USB từ 8 GB (Etcher, Rufus, Ventoy) hoặc VM bật UEFI.</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">02</span>
-            <strong>Chọn tiếng Việt</strong>
-            <span>Chọn ngay màn hình đầu; có sẵn Telex/VNI và ký số.</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">03</span>
-            <strong>Bắt đầu làm việc</strong>
-            <span>Kết nối AI hoặc dùng ngoại tuyến. Cập nhật trong NidoHub.</span>
-          </li>
-        </ol>
-      </div>
-    </section>
+            <div class="hw-matrix-inner" id="matrix" data-hw-matrix data-default-cat="laptop">
+              <div class="hw-matrix-head">
+                <h2>Kiểm tra thiết bị</h2>
+                <input
+                  type="search"
+                  class="hw-search-input"
+                  data-hw-search
+                  placeholder="Tìm máy hoặc chip…"
+                  aria-label="Tìm máy hoặc chip…"
+                  autocomplete="off"
+                />
+              </div>
 
-    <section class="hw-matrix-band" id="matrix" data-hw-matrix data-default-cat="laptop">
-      <div class="wrap hw-narrow">
-        <div class="hw-matrix-head">
-          <h2>Kiểm tra thiết bị</h2>
-          <input
-            type="search"
-            class="hw-search-input"
-            data-hw-search
-            placeholder="Tìm máy hoặc chip…"
-            aria-label="Tìm máy hoặc chip…"
-            autocomplete="off"
-          />
-        </div>
-
-        <div class="hw-filters" role="group" aria-label="Kiểm tra thiết bị">
+              <div class="hw-filters" role="group" aria-label="Kiểm tra thiết bị">
             <button
               type="button"
               class="hw-filter-btn"
@@ -224,9 +261,9 @@
               <span>AMD Ryzen</span>
               <span class="hw-filter-count">4</span>
             </button>
-        </div>
+              </div>
 
-        <div class="hw-list">
+              <div class="hw-list">
           <details
             class="hw-item"
             data-hw-row
@@ -599,13 +636,13 @@
               >Dùng amd64</button>
             </div>
           </details>
-          <p class="hw-empty" data-hw-empty hidden>Không có thiết bị phù hợp.</p>
-        </div>
+                <p class="hw-empty" data-hw-empty hidden>Không có thiết bị phù hợp.</p>
+              </div>
+            </div>
 
-        <div class="hw-meta-foot">
-          <details class="hw-notes-drawer">
-            <summary>Lưu ý BIOS, Windows, Mac T2 &amp; AI cục bộ</summary>
-            <div class="hw-notes-grid">
+            <div class="hw-notes-block">
+              <p class="tech-subhead">Lưu ý BIOS, Windows, Mac T2 &amp; AI cục bộ</p>
+              <div class="hw-notes-grid">
             <div class="hw-note-item">
               <strong>Windows</strong>
               <span>Tắt BitLocker và Fast Startup; đặt ổ đĩa BIOS về AHCI.</span>
@@ -622,11 +659,14 @@
               <strong>AI cục bộ</strong>
               <span>Khuyên dùng từ 16 GB RAM &amp; 50 GB SSD khi chạy Ollama / Qwen ngoại tuyến.</span>
             </div>
+              </div>
+              <div class="hw-meta-foot">
+                <p class="hw-lab-note">Đã kiểm thử trên Apple Silicon VM (arm64) và KVM (amd64); máy thật theo chuẩn Ubuntu 26.04 LTS.</p>
+                <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">Gửi báo cáo trên GitHub</a>
+              </div>
             </div>
-            <p class="hw-lab-note">Đã kiểm thử trên Apple Silicon VM (arm64) và KVM (amd64); máy thật theo chuẩn Ubuntu 26.04 LTS.</p>
-          </details>
-          <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">Gửi báo cáo trên GitHub</a>
-        </div>
+          </div>
+        </details>
       </div>
     </section>
   </main>

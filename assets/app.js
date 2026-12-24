@@ -81,23 +81,38 @@
       .trim();
   }
 
-  function setActiveArch(arch) {
+  function setActiveArch(arch, preferredPresetId) {
     state.arch = arch === "arm64" ? "arm64" : "amd64";
-    document.querySelectorAll(".arch-btn[data-arch]").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-arch") === state.arch));
-    });
+    const presetBtns = Array.from(document.querySelectorAll("[data-device-preset]"));
+    if (presetBtns.length) {
+      let chosen = null;
+      if (preferredPresetId) {
+        chosen = presetBtns.find((b) => b.getAttribute("data-device-preset") === preferredPresetId) || null;
+      }
+      if (!chosen) {
+        chosen = presetBtns.find((b) => b.getAttribute("data-arch") === state.arch) || presetBtns[0];
+      }
+      presetBtns.forEach((b) => {
+        b.setAttribute("aria-pressed", String(b === chosen));
+      });
+      const hintEl = document.querySelector("[data-selected-hint]");
+      if (hintEl && chosen && chosen.hasAttribute("data-hint")) {
+        hintEl.textContent = chosen.getAttribute("data-hint") || "";
+        hintEl.classList.remove("is-active");
+      }
+    } else {
+      document.querySelectorAll(".arch-btn[data-arch]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-arch") === state.arch));
+      });
+    }
     renderDownloadState();
   }
 
   function initArchSwitch() {
     document.querySelectorAll(".arch-btn[data-arch]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        setActiveArch(btn.getAttribute("data-arch") || "amd64");
-        const hintEl = document.querySelector("[data-selected-hint]");
-        if (hintEl && hintEl.hasAttribute("data-default-hint")) {
-          hintEl.textContent = hintEl.getAttribute("data-default-hint") || "";
-          hintEl.classList.remove("is-active");
-        }
+        const presetId = btn.getAttribute("data-device-preset") || "";
+        setActiveArch(btn.getAttribute("data-arch") || "amd64", presetId);
         document.querySelectorAll("[data-hw-row].is-selected").forEach((r) => r.classList.remove("is-selected"));
         document.querySelectorAll("[data-select-device]").forEach((sb) => {
           sb.textContent = sb.getAttribute("data-default-label") || sb.textContent;
@@ -150,7 +165,14 @@
       if (!row) return;
       const btn = row.querySelector("[data-select-device]");
       const arch = row.getAttribute("data-arch") || "amd64";
-      setActiveArch(arch);
+      const cats = (row.getAttribute("data-categories") || "").split(/\s+/).filter(Boolean);
+      const mappedPreset =
+        arch === "arm64"
+          ? "apple-silicon"
+          : cats.includes("macbook")
+            ? "intel-mac"
+            : "windows-pc";
+      setActiveArch(arch, mappedPreset);
 
       rows.forEach((r) => r.classList.toggle("is-selected", r === row));
       matrix.querySelectorAll("[data-select-device]").forEach((sb) => {
@@ -211,7 +233,11 @@
       const params = new URLSearchParams(window.location.search);
       const qCat = params.get("cat");
       const qArch = params.get("arch");
-      if (qCat) setCategory(qCat);
+      const techDrawer = document.querySelector("[data-tech-drawer]");
+      if (qCat) {
+        setCategory(qCat);
+        if (techDrawer) techDrawer.open = true;
+      }
       if (qArch === "amd64" || qArch === "arm64") setActiveArch(qArch);
     } catch {
       // Ignore malformed query
@@ -387,7 +413,108 @@
     if (featureStage && featurePoster && featureButtons.length) {
       wirePlaybackToggle(featureStage);
 
-      const activateFeature = (btn, loadVideo) => {
+      // Sliding active capsule indicator (works on both desktop row & mobile 2x2 grid)
+      const dock = document.querySelector(".capsule-dock");
+      let indicator = null;
+      if (dock) {
+        indicator = document.createElement("span");
+        indicator.className = "capsule-indicator";
+        indicator.setAttribute("aria-hidden", "true");
+        dock.insertBefore(indicator, dock.firstChild);
+        dock.classList.add("has-indicator");
+      }
+
+      const syncIndicator = (targetBtn, instant) => {
+        if (!indicator || !targetBtn) return;
+        const prevTrans = indicator.style.transition;
+        if (instant) indicator.style.transition = "none";
+        indicator.style.width = `${targetBtn.offsetWidth}px`;
+        indicator.style.height = `${targetBtn.offsetHeight}px`;
+        indicator.style.transform = `translate3d(${targetBtn.offsetLeft}px, ${targetBtn.offsetTop}px, 0)`;
+        if (instant) {
+          void indicator.offsetWidth;
+          indicator.style.transition = prevTrans;
+        }
+        indicator.classList.add("is-ready");
+      };
+
+      // Preload remaining screenshots cleanly during browser idle time for zero-flash switches
+      const idlePreload = () => {
+        featureButtons.forEach((b) => {
+          const pName = b.getAttribute("data-poster");
+          if (!pName) return;
+          const img = new Image();
+          img.decoding = "async";
+          img.src = `${shotBase}/${pName}.webp`;
+        });
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(idlePreload, { timeout: 1500 });
+      } else {
+        window.setTimeout(idlePreload, 400);
+      }
+
+      let posterReqId = 0;
+      const swapPosterSmooth = (posterUrl, alt) => {
+        const currentSrc = featurePoster.getAttribute("src") || "";
+        if (currentSrc === posterUrl) {
+          if (alt) featurePoster.setAttribute("alt", alt);
+          return;
+        }
+        if (prefersReducedMotion()) {
+          featurePoster.setAttribute("src", posterUrl);
+          if (alt) featurePoster.setAttribute("alt", alt);
+          return;
+        }
+        const myReq = ++posterReqId;
+        const pre = new Image();
+        pre.decoding = "async";
+        pre.src = posterUrl;
+        const applySwap = () => {
+          if (myReq !== posterReqId) return;
+          const ghost = featurePoster.cloneNode(false);
+          ghost.removeAttribute("data-feature-poster");
+          ghost.removeAttribute("fetchpriority");
+          ghost.setAttribute("aria-hidden", "true");
+          ghost.className = "stage-poster-ghost";
+          featureStage.appendChild(ghost);
+
+          featurePoster.classList.add("is-entering");
+          featurePoster.setAttribute("src", posterUrl);
+          if (alt) featurePoster.setAttribute("alt", alt);
+
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              featurePoster.classList.remove("is-entering");
+              ghost.classList.add("is-fading");
+            });
+          });
+          window.setTimeout(() => ghost.remove(), 340);
+        };
+        if (typeof pre.decode === "function") {
+          pre.decode().then(applySwap).catch(applySwap);
+        } else {
+          pre.addEventListener("load", applySwap, { once: true });
+          pre.addEventListener("error", applySwap, { once: true });
+        }
+      };
+
+      let captionTimer = 0;
+      const swapCaptionSmooth = (desc) => {
+        if (!featureCaption || !desc || featureCaption.textContent === desc) return;
+        if (prefersReducedMotion()) {
+          featureCaption.textContent = desc;
+          return;
+        }
+        window.clearTimeout(captionTimer);
+        featureCaption.classList.add("is-swapping");
+        captionTimer = window.setTimeout(() => {
+          featureCaption.textContent = desc;
+          featureCaption.classList.remove("is-swapping");
+        }, 140);
+      };
+
+      const activateFeature = (btn, loadVideo, instantIndicator) => {
         const clip = btn.getAttribute("data-clip") || "";
         const posterName = btn.getAttribute("data-poster") || "desktop";
         const desc = btn.getAttribute("data-desc") || "";
@@ -400,9 +527,9 @@
           b.setAttribute("tabindex", active ? "0" : "-1");
         });
 
-        featurePoster.setAttribute("src", posterUrl);
-        if (alt) featurePoster.setAttribute("alt", alt);
-        if (featureCaption && desc) featureCaption.textContent = desc;
+        syncIndicator(btn, Boolean(instantIndicator));
+        swapPosterSmooth(posterUrl, alt);
+        swapCaptionSmooth(desc);
         featureStage.setAttribute("data-clip", clip);
 
         if (loadVideo) {
@@ -411,7 +538,7 @@
       };
 
       featureButtons.forEach((btn, idx) => {
-        btn.addEventListener("click", () => activateFeature(btn, true));
+        btn.addEventListener("click", () => activateFeature(btn, true, false));
         btn.addEventListener("keydown", (evt) => {
           if (evt.key !== "ArrowRight" && evt.key !== "ArrowLeft") return;
           evt.preventDefault();
@@ -420,13 +547,26 @@
               ? (idx + 1) % featureButtons.length
               : (idx - 1 + featureButtons.length) % featureButtons.length;
           featureButtons[nextIdx].focus();
-          activateFeature(featureButtons[nextIdx], true);
+          activateFeature(featureButtons[nextIdx], true, false);
         });
       });
 
       const activeBtn =
         document.querySelector('[data-feature-btn][aria-selected="true"]') || featureButtons[0];
-      activateFeature(activeBtn, true);
+      activateFeature(activeBtn, true, true);
+
+      const resync = () => {
+        const cur = document.querySelector('[data-feature-btn][aria-selected="true"]') || featureButtons[0];
+        syncIndicator(cur, true);
+      };
+      window.addEventListener("resize", resync, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(resync).catch(() => {});
+      }
+      if (dock && typeof window.ResizeObserver === "function") {
+        const ro = new ResizeObserver(resync);
+        ro.observe(dock);
+      }
     }
   }
 
@@ -450,12 +590,95 @@
     });
   }
 
+  function initCalmChromeAndMotion() {
+    const nav = document.querySelector(".nav");
+    const heroSection = document.querySelector(".hero");
+    const heroStage = document.querySelector('[data-media-stage="feature"]');
+    const reduced = prefersReducedMotion();
+
+    // 1. Hairline + surface depth on sticky header once scrolled
+    if (nav) {
+      const syncNav = () => {
+        nav.classList.toggle("is-scrolled", window.scrollY > 12);
+      };
+      syncNav();
+      window.addEventListener("scroll", syncNav, { passive: true });
+    }
+
+    // 2. Micro-depth settle on Hero screen canvas (desktop only, rAF-throttled)
+    if (heroSection && heroStage && !reduced) {
+      let ticking = false;
+      const updateDepth = () => {
+        ticking = false;
+        if (window.innerWidth <= 720) {
+          heroStage.style.removeProperty("--hero-shift");
+          heroStage.style.removeProperty("--hero-scale");
+          return;
+        }
+        const rect = heroSection.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+        const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height * 0.85)));
+        heroStage.style.setProperty("--hero-shift", `${(progress * 18).toFixed(2)}px`);
+        heroStage.style.setProperty("--hero-scale", (1 - progress * 0.016).toFixed(4));
+      };
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateDepth);
+        }
+      };
+      updateDepth();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+    }
+
+    // 3. One-shot gentle scroll reveal (progressive: HTML stays visible without JS)
+    if (!reduced && typeof window.IntersectionObserver === "function") {
+      const targets = [
+        { el: document.querySelector(".everyday-inner > .quiet-heading"), delay: 0 },
+        ...Array.from(document.querySelectorAll(".everyday-item")).map((el, i) => ({
+          el,
+          delay: i * 65,
+        })),
+        { el: document.querySelector(".ready-inner"), delay: 0 },
+        { el: document.querySelector(".hw-stage"), delay: 0 },
+        ...Array.from(document.querySelectorAll(".hw-step")).map((el, i) => ({
+          el,
+          delay: i * 60,
+        })),
+      ].filter((item) => Boolean(item.el));
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
+      );
+
+      targets.forEach(({ el, delay }) => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty("--reveal-delay", `${delay}ms`);
+        el.classList.add("reveal-init");
+        if (rect.top < window.innerHeight * 0.96) {
+          window.requestAnimationFrame(() => el.classList.add("is-visible"));
+        } else {
+          io.observe(el);
+        }
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initThemeToggle();
     initLangMenu();
     initArchSwitch();
     initHardwareMatrix();
     initMediaStages();
+    initCalmChromeAndMotion();
     initCopyButtons();
     renderDownloadState();
 

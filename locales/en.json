@@ -10,18 +10,18 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — Quiet Desktop OS",
-  "metaDescription": "A quiet, ad-free desktop OS with NidoOffice and the AI you already use.",
+  "metaTitle": "NidoOS — Calm, and ready",
+  "metaDescription": "A calm, ad-free desktop where your office tools, AI, and everyday essentials are already ready.",
   "nav": {
     "homeLabel": "NidoOS home",
-    "hardware": "Hardware",
+    "hardware": "Get started",
     "themeLabel": "Toggle theme",
     "langLabel": "Language"
   },
   "hero": {
     "title": "A calmer desktop.",
-    "sub": "Office and AI, without the noise.",
-    "primaryCta": "Get NidoOS",
+    "sub": "Everything you need is already here. Nothing gets in the way.",
+    "primaryCta": "Get started",
     "secondaryCta": "Preview",
     "heroVideoAlt": "NidoOS desktop workspace"
   },
@@ -35,7 +35,7 @@
         "id": "desktop",
         "poster": "desktop",
         "label": "Desktop",
-        "desc": "No ads. No tracking. Open and focus.",
+        "desc": "Quiet from the first moment. No ads, no tracking.",
         "alt": "Calm NidoOS desktop"
       },
       {
@@ -49,34 +49,80 @@
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "Use Claude, ChatGPT, Gemini, or local AI in any app.",
+        "desc": "Use Claude, ChatGPT, Gemini, or run privately on your device — only when you want it.",
         "alt": "NidoAI connected to cloud and local AI"
       },
       {
         "id": "hub",
         "poster": "about",
         "label": "NidoHub",
-        "desc": "Security, backups, updates, and apps in one place.",
+        "desc": "Apps, backups, security, and updates quietly in one place.",
         "alt": "NidoHub system controls and apps"
       }
     ]
   },
+  "everyday": {
+    "title": "Ready from the moment it wakes.",
+    "items": [
+      {
+        "title": "Office, ready",
+        "desc": "Documents, spreadsheets, slides, PDFs, and everyday writing are already waiting."
+      },
+      {
+        "title": "AI on your terms",
+        "desc": "Bring an account you already use, or run right on your computer. Turn it off anytime."
+      },
+      {
+        "title": "Nothing extra",
+        "desc": "No ads, no upgrade nags, no preloaded apps competing for your attention."
+      },
+      {
+        "title": "Quietly handled",
+        "desc": "Printers, file sharing, backups, and updates take care of themselves in the background."
+      }
+    ]
+  },
   "ready": {
-    "title": "Runs on the machine you own.",
-    "sub": "Intel Mac, Windows laptop, PC, or ARM VM — from 6 GB RAM.",
-    "cta": "Choose device & download"
+    "title": "On the computer you already have.",
+    "sub": "A laptop, home PC, or older MacBook — set it up once and stop thinking about setup.",
+    "cta": "Get started"
   },
   "hardwarePage": {
-    "metaTitle": "Hardware & Downloads — NidoOS",
-    "metaDescription": "Check 12 supported Mac, laptop, PC, and ARM profiles and download NidoOS.",
-    "title": "Get NidoOS.",
-    "lead": "From 6 GB RAM · 25 GB SSD · Free.",
+    "metaTitle": "Get started — NidoOS",
+    "metaDescription": "Choose the computer you use and download NidoOS free, with zero ads.",
+    "title": "Start with NidoOS.",
+    "lead": "Choose the computer you use — free and ad-free.",
+    "choiceGroupLabel": "Choose your computer",
+    "presets": [
+      {
+        "id": "windows-pc",
+        "arch": "amd64",
+        "label": "PC & Windows laptop",
+        "sub": "Dell, HP, Lenovo, ASUS, desktops…",
+        "hint": "Install from a USB stick or alongside your current system."
+      },
+      {
+        "id": "intel-mac",
+        "arch": "amd64",
+        "label": "Older Intel MacBook",
+        "sub": "2015–2020 models",
+        "hint": "Wi-Fi, keyboard, and camera setup are guided inside NidoHub."
+      },
+      {
+        "id": "apple-silicon",
+        "arch": "arm64",
+        "label": "Apple Silicon Mac (M1–M4)",
+        "sub": "Runs in a virtual window",
+        "hint": "Enjoy NidoOS neatly inside macOS via VMware Fusion, UTM, or Parallels."
+      }
+    ],
     "downloadTitle": "NidoOS {version}",
     "selectedHintDefault": "NidoOS {version} · Ubuntu 26.04 LTS base",
     "selectedHintActive": "{device} — {arch} ({method})",
     "archAmd64": "PC & Intel Mac (amd64)",
     "archArm64": "Apple Silicon VM & ARM (arm64)",
-    "downloadBtn": "Download ISO",
+    "downloadBtn": "Download NidoOS",
+    "techSummary": "Need technical details?",
     "verifySummary": "SHA-256 & verification",
     "copySha": "Copy SHA-256",
     "copyCmd": "Copy command",
@@ -133,16 +179,16 @@
     "stepsTitle": "Three steps",
     "steps": [
       {
-        "title": "Flash USB or VM",
-        "desc": "8 GB+ USB (Etcher, Rufus, Ventoy) or UEFI VM."
+        "title": "Copy to USB",
+        "desc": "Use an 8 GB+ USB stick, or open in a virtual machine."
       },
       {
-        "title": "Choose language",
-        "desc": "Pick language and keyboard on screen one."
+        "title": "Pick your language",
+        "desc": "Choose your language on screen one and finish in minutes."
       },
       {
-        "title": "Start working",
-        "desc": "Connect AI, stay offline, or update in NidoHub."
+        "title": "Open and work",
+        "desc": "Connect your AI or stay offline. Everything is ready."
       }
     ],
     "notesSummary": "BIOS, Windows, Mac T2 & Local AI notes",
@@ -166,7 +212,7 @@
     ]
   },
   "footer": {
-    "hardware": "Hardware",
+    "hardware": "Get started",
     "changelog": "Changelog",
     "apt": "APT",
     "license": "Apache 2.0",

@@ -10,18 +10,18 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — Bureau calme",
-  "metaDescription": "Un système desktop gratuit et sans publicité, avec NidoOffice et votre IA habituelle.",
+  "metaTitle": "NidoOS — Calme, et déjà prêt",
+  "metaDescription": "Un bureau apaisé et sans publicité. Bureautique, IA et essentiels sont déjà prêts.",
   "nav": {
     "homeLabel": "Accueil NidoOS",
-    "hardware": "Matériel",
+    "hardware": "Commencer",
     "themeLabel": "Changer de thème",
     "langLabel": "Langue"
   },
   "hero": {
     "title": "Le calme pour travailler.",
-    "sub": "Bureautique et IA, sans le bruit.",
-    "primaryCta": "Obtenir NidoOS",
+    "sub": "Tout est déjà prêt. Rien ne vous interrompt.",
+    "primaryCta": "Commencer",
     "secondaryCta": "Aperçu",
     "heroVideoAlt": "Bureau NidoOS"
   },
@@ -61,22 +61,68 @@
       }
     ]
   },
+  "everyday": {
+    "title": "Prêt dès le réveil.",
+    "items": [
+      {
+        "title": "Bureautique prête",
+        "desc": "Textes, tableaux, diapos, PDF et écriture sont déjà en place."
+      },
+      {
+        "title": "L'IA selon vos envies",
+        "desc": "Utilisez votre compte actuel ou en local. Désactivable à tout moment."
+      },
+      {
+        "title": "Rien de superflu",
+        "desc": "Zéro publicité, zéro relance, aucune application inutile."
+      },
+      {
+        "title": "Géré en silence",
+        "desc": "Imprimantes, partage de fichiers, sauvegardes et mises à jour suivent tout seuls."
+      }
+    ]
+  },
   "ready": {
-    "title": "Prêt pour votre ordinateur.",
-    "sub": "Mac Intel, portable Windows, PC ou VM ARM — dès 6 Go de RAM.",
-    "cta": "Choisir l'appareil & télécharger"
+    "title": "Sur l'ordinateur que vous avez déjà.",
+    "sub": "Portable, PC familial ou ancien MacBook — installez-le une fois et oubliez la technique.",
+    "cta": "Commencer"
   },
   "hardwarePage": {
-    "metaTitle": "Matériel & téléchargements — NidoOS",
-    "metaDescription": "Vérifiez 12 profils Mac, PC et ARM et téléchargez l'ISO NidoOS.",
-    "title": "Obtenir NidoOS.",
-    "lead": "Dès 6 Go RAM · 25 Go SSD · Gratuit.",
+    "metaTitle": "Commencer — NidoOS",
+    "metaDescription": "Choisissez votre ordinateur et téléchargez NidoOS gratuitement, sans publicité.",
+    "title": "Commencer avec NidoOS.",
+    "lead": "Choisissez votre ordinateur — gratuit et sans publicité.",
+    "choiceGroupLabel": "Choisir votre ordinateur",
+    "presets": [
+      {
+        "id": "windows-pc",
+        "arch": "amd64",
+        "label": "PC & portable Windows",
+        "sub": "Dell, HP, Lenovo, ASUS, bureaux…",
+        "hint": "À installer depuis une clé USB ou à côté de votre système actuel."
+      },
+      {
+        "id": "intel-mac",
+        "arch": "amd64",
+        "label": "MacBook Intel",
+        "sub": "Modèles 2015–2020",
+        "hint": "Wi-Fi, clavier et caméra se règlent directement dans NidoHub."
+      },
+      {
+        "id": "apple-silicon",
+        "arch": "arm64",
+        "label": "Mac puce Apple (M1–M4)",
+        "sub": "Dans une fenêtre virtuelle",
+        "hint": "Tourne simplement sous macOS via VMware Fusion, UTM ou Parallels."
+      }
+    ],
     "downloadTitle": "NidoOS {version}",
     "selectedHintDefault": "NidoOS {version} · Base Ubuntu 26.04 LTS",
     "selectedHintActive": "{device} — {arch} ({method})",
     "archAmd64": "PC & Mac Intel (amd64)",
     "archArm64": "VM Apple Silicon & ARM (arm64)",
-    "downloadBtn": "Télécharger",
+    "downloadBtn": "Télécharger NidoOS",
+    "techSummary": "Détails techniques et compatibilité ?",
     "verifySummary": "SHA-256 & vérification",
     "copySha": "Copier SHA-256",
     "copyCmd": "Copier commande",
@@ -133,16 +179,16 @@
     "stepsTitle": "Trois étapes",
     "steps": [
       {
-        "title": "Clé USB ou VM",
-        "desc": "Clé 8 Go+ (Etcher, Rufus, Ventoy) ou VM UEFI."
+        "title": "Copiez sur USB",
+        "desc": "Avec une clé de 8 Go ou dans une machine virtuelle."
       },
       {
-        "title": "Choisir la langue",
-        "desc": "Français et clavier dès le premier écran."
+        "title": "Choisissez la langue",
+        "desc": "Sélectionnez dès le premier écran et terminez en quelques minutes."
       },
       {
-        "title": "Commencer",
-        "desc": "Branchez votre IA ou restez hors ligne. Mises à jour dans NidoHub."
+        "title": "Ouvrez et travaillez",
+        "desc": "Branchez votre IA ou restez hors ligne. Tout est prêt."
       }
     ],
     "notesSummary": "Notes BIOS, Windows, Mac T2 & IA locale",
@@ -166,7 +212,7 @@
     ]
   },
   "footer": {
-    "hardware": "Matériel",
+    "hardware": "Commencer",
     "changelog": "Journal",
     "apt": "APT",
     "license": "Apache 2.0",

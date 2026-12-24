@@ -267,6 +267,15 @@ def render_home_page(loc: dict, all_locales: list[dict]) -> str:
         for idx, item in enumerate(touch_items)
     )
 
+    everyday = loc["everyday"]
+    everyday_items_html = "\n".join(
+        f"""          <li class="everyday-item">
+            <h3>{esc(item['title'])}</h3>
+            <p>{esc(item['desc'])}</p>
+          </li>"""
+        for item in everyday["items"]
+    )
+
     json_ld = ""
     if lang == "en":
         json_ld = f"""
@@ -367,11 +376,20 @@ def render_home_page(loc: dict, all_locales: list[dict]) -> str:
       </div>
     </section>
 
+    <section class="everyday-section" id="everyday">
+      <div class="wrap everyday-inner">
+        <h2 class="quiet-heading">{esc(everyday['title'])}</h2>
+        <ul class="everyday-grid">
+{everyday_items_html}
+        </ul>
+      </div>
+    </section>
+
     <section class="ready-section" id="ready">
       <div class="wrap ready-inner">
         <h2 class="quiet-heading">{esc(loc['ready']['title'])}</h2>
         <p class="ready-sub">{esc(loc['ready']['sub'])}</p>
-        <a class="btn-primary" href="{esc(loc['hardwarePath'])}">{esc(loc['hero']['primaryCta'])}</a>
+        <a class="btn-primary" href="{esc(loc['hardwarePath'])}">{esc(loc['ready']['cta'])}</a>
       </div>
     </section>
   </main>
@@ -495,6 +513,23 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
     )
     lab_note = hardware["labVerifiedNote"].get(lang) or hardware["labVerifiedNote"]["en"]
 
+    presets = hw["presets"]
+    presets_html = "\n".join(
+        f"""            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="{esc(p['id'])}"
+              data-arch="{esc(p['arch'])}"
+              data-hint="{esc(p['hint'])}"
+              aria-pressed="{'true' if idx == 0 else 'false'}"
+            >
+              <span class="choice-title">{esc(p['label'])}</span>
+              <span class="choice-sub">{esc(p['sub'])}</span>
+            </button>"""
+        for idx, p in enumerate(presets)
+    )
+    first_preset = presets[0]
+
     json_ld = ""
     if lang == "en":
         json_ld = f"""
@@ -547,26 +582,40 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
         </div>
 
         <div class="hw-stage" role="region" aria-label="{esc(hw['downloadBtn'])}">
-          <div class="capsule-dock hw-arch-dock" role="group" aria-label="Architecture">
-            <button type="button" class="capsule-tab arch-btn" data-arch="amd64" aria-pressed="true">{esc(hw['archAmd64'])}</button>
-            <button type="button" class="capsule-tab arch-btn" data-arch="arm64" aria-pressed="false">{esc(hw['archArm64'])}</button>
+          <div class="choice-grid" role="group" aria-label="{esc(hw['choiceGroupLabel'])}">
+{presets_html}
           </div>
 
-          <a class="btn-download" data-primary-download href="{RELEASE['amd64']['url']}">
-            <span>{esc(hw['downloadBtn'])}</span>
-            <span class="btn-size" data-primary-size>{RELEASE['amd64']['size_label']}</span>
-          </a>
+          <a class="btn-download" data-primary-download href="{RELEASE['amd64']['url']}">{esc(hw['downloadBtn'])}</a>
 
           <p
             class="hw-selected-hint"
             data-selected-hint
             data-default-hint="{esc(default_hint_raw)}"
             data-hint-template="{esc(hw['selectedHintActive'])}"
-          >{default_hint_html}</p>
+          >{esc(first_preset['hint'])}</p>
 
-          <details class="verify-drawer">
-            <summary>{esc(hw['verifySummary'])}</summary>
-            <div class="verify-panel">
+          <p class="hw-dl-meta">NidoOS <span data-release-version>{RELEASE['version']}</span> &middot; <span data-primary-size>{RELEASE['amd64']['size_label']}</span></p>
+        </div>
+
+        <ol class="hw-steps" aria-label="{esc(hw['stepsTitle'])}">
+{steps_html}
+        </ol>
+      </div>
+    </section>
+
+    <section class="tech-band" id="details">
+      <div class="wrap hw-narrow">
+        <details class="tech-drawer" data-tech-drawer>
+          <summary class="tech-drawer-summary">
+            <span>{esc(hw['techSummary'])}</span>
+            <svg class="hw-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+
+          <div class="tech-drawer-body">
+            <div class="verify-panel tech-verify-panel">
+              <p class="tech-subhead">{esc(hw['verifySummary'])}</p>
+              <p class="tech-base-note">{default_hint_html}</p>
               <div class="verify-row">
                 <span class="mono" data-active-sha>{RELEASE['amd64']['sha256']}</span>
                 <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="{RELEASE['amd64']['sha256']}" data-copied-label="{esc(hw['copied'])}">{esc(hw['copySha'])}</button>
@@ -580,48 +629,42 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
                 <a data-active-pkg-manifest href="{RELEASE['amd64']['manifest_url']}">{esc(hw['pkgManifestLabel'])}</a>
               </div>
             </div>
-          </details>
-        </div>
 
-        <ol class="hw-steps" aria-label="{esc(hw['stepsTitle'])}">
-{steps_html}
-        </ol>
-      </div>
-    </section>
+            <div class="hw-matrix-inner" id="matrix" data-hw-matrix data-default-cat="{esc(default_cat)}">
+              <div class="hw-matrix-head">
+                <h2>{esc(hw['matrixTitle'])}</h2>
+                <input
+                  type="search"
+                  class="hw-search-input"
+                  data-hw-search
+                  placeholder="{esc(hw['searchPlaceholder'])}"
+                  aria-label="{esc(hw['searchPlaceholder'])}"
+                  autocomplete="off"
+                />
+              </div>
 
-    <section class="hw-matrix-band" id="matrix" data-hw-matrix data-default-cat="{esc(default_cat)}">
-      <div class="wrap hw-narrow">
-        <div class="hw-matrix-head">
-          <h2>{esc(hw['matrixTitle'])}</h2>
-          <input
-            type="search"
-            class="hw-search-input"
-            data-hw-search
-            placeholder="{esc(hw['searchPlaceholder'])}"
-            aria-label="{esc(hw['searchPlaceholder'])}"
-            autocomplete="off"
-          />
-        </div>
-
-        <div class="hw-filters" role="group" aria-label="{esc(hw['matrixTitle'])}">
+              <div class="hw-filters" role="group" aria-label="{esc(hw['matrixTitle'])}">
 {filter_buttons_html}
-        </div>
+              </div>
 
-        <div class="hw-list">
+              <div class="hw-list">
 {chr(10).join(items_html)}
-          <p class="hw-empty" data-hw-empty hidden>{esc(hw['emptyState'])}</p>
-        </div>
-
-        <div class="hw-meta-foot">
-          <details class="hw-notes-drawer">
-            <summary>{esc(hw['notesSummary'])}</summary>
-            <div class="hw-notes-grid">
-{notes_html}
+                <p class="hw-empty" data-hw-empty hidden>{esc(hw['emptyState'])}</p>
+              </div>
             </div>
-            <p class="hw-lab-note">{esc(lab_note)}</p>
-          </details>
-          <a class="hw-report-link" href="{REPO_URL}/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">{esc(hw['reportCta'])}</a>
-        </div>
+
+            <div class="hw-notes-block">
+              <p class="tech-subhead">{esc(hw['notesSummary'])}</p>
+              <div class="hw-notes-grid">
+{notes_html}
+              </div>
+              <div class="hw-meta-foot">
+                <p class="hw-lab-note">{esc(lab_note)}</p>
+                <a class="hw-report-link" href="{REPO_URL}/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">{esc(hw['reportCta'])}</a>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
   </main>

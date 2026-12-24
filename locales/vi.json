@@ -10,18 +10,18 @@
   "mediaLang": "vi",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-vi.jpg",
   "rssPath": "/vi/rss.xml",
-  "metaTitle": "NidoOS — Hệ điều hành tĩnh tại",
-  "metaDescription": "Hệ điều hành máy tính miễn phí, không quảng cáo. Có sẵn NidoOffice và AI bạn đang dùng.",
+  "metaTitle": "NidoOS — Tĩnh tại & Sẵn sàng",
+  "metaDescription": "Không gian làm việc tĩnh tại trên máy tính, miễn phí và không quảng cáo. Văn phòng, AI và mọi thứ cần dùng đã ở sẵn.",
   "nav": {
     "homeLabel": "Trang chủ NidoOS",
-    "hardware": "Thiết bị",
+    "hardware": "Bắt đầu",
     "themeLabel": "Đổi sáng tối",
     "langLabel": "Ngôn ngữ"
   },
   "hero": {
     "title": "Tĩnh tại để làm việc.",
-    "sub": "Văn phòng và AI, không gì làm phiền.",
-    "primaryCta": "Tải NidoOS",
+    "sub": "Mọi thứ đã sẵn sàng. Không gì làm phiền.",
+    "primaryCta": "Bắt đầu",
     "secondaryCta": "Xem qua",
     "heroVideoAlt": "Không gian làm việc NidoOS"
   },
@@ -35,48 +35,94 @@
         "id": "desktop",
         "poster": "desktop",
         "label": "Màn hình",
-        "desc": "Không quảng cáo. Không theo dõi. Mở máy là làm việc.",
+        "desc": "Gọn gàng ngay từ lần mở đầu. Không quảng cáo, không theo dõi.",
         "alt": "Màn hình NidoOS gọn gàng"
       },
       {
         "id": "office",
         "poster": "nidooffice",
         "label": "NidoOffice",
-        "desc": "Word, Excel, Slide, PDF và AI trong một cửa sổ.",
+        "desc": "Tài liệu, bảng tính, trình chiếu, PDF và AI trong một cửa sổ.",
         "alt": "NidoOffice soạn thảo tài liệu kèm trợ lý AI"
       },
       {
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "Dùng Claude, ChatGPT, Gemini hoặc AI cục bộ xuyên suốt.",
+        "desc": "Dùng Claude, ChatGPT, Gemini hoặc chạy ngay trên máy — bật khi cần.",
         "alt": "NidoAI kết nối AI đám mây và AI cục bộ"
       },
       {
         "id": "hub",
         "poster": "about",
         "label": "NidoHub",
-        "desc": "Bảo mật, sao lưu, cập nhật và ứng dụng tại một nơi.",
+        "desc": "Ứng dụng, sao lưu, bảo mật và cập nhật gọn trong một nơi.",
         "alt": "NidoHub quản lý hệ thống và ứng dụng"
       }
     ]
   },
+  "everyday": {
+    "title": "Sẵn sàng ngay khi mở máy.",
+    "items": [
+      {
+        "title": "Văn phòng sẵn sàng",
+        "desc": "Tài liệu, bảng tính, trình chiếu, PDF và gõ tiếng Việt đã ở sẵn đó."
+      },
+      {
+        "title": "AI theo cách của bạn",
+        "desc": "Dùng tài khoản sẵn có hoặc chạy ngay trên máy. Tắt bất cứ lúc nào muốn yên tĩnh."
+      },
+      {
+        "title": "Không thừa thãi",
+        "desc": "Không quảng cáo, không thông báo mời mua, không ứng dụng cài sẵn vô ích."
+      },
+      {
+        "title": "Lo sẵn việc nền",
+        "desc": "Máy in, chia sẻ tệp, sao lưu và cập nhật tự chạy trong im lặng."
+      }
+    ]
+  },
   "ready": {
-    "title": "Chạy trên máy bạn đang có.",
-    "sub": "MacBook Intel, laptop Windows, PC và máy ảo ARM — từ 6 GB RAM.",
-    "cta": "Chọn thiết bị & tải về"
+    "title": "Trên chính chiếc máy bạn đang dùng.",
+    "sub": "Laptop, PC ở nhà hay MacBook cũ — cài một lần rồi thôi lo chuyện cài đặt.",
+    "cta": "Bắt đầu"
   },
   "hardwarePage": {
-    "metaTitle": "Thiết bị & Tải về — NidoOS",
-    "metaDescription": "Tra cứu 12 cấu hình MacBook, laptop Windows, PC Intel/Ryzen và tải đúng bộ cài NidoOS.",
-    "title": "Tải NidoOS.",
-    "lead": "Từ 6 GB RAM · 25 GB SSD · Miễn phí.",
+    "metaTitle": "Bắt đầu — NidoOS",
+    "metaDescription": "Chọn chiếc máy bạn đang dùng và tải NidoOS miễn phí, không quảng cáo.",
+    "title": "Bắt đầu với NidoOS.",
+    "lead": "Chọn chiếc máy bạn đang dùng — miễn phí và không quảng cáo.",
+    "choiceGroupLabel": "Chọn loại máy tính",
+    "presets": [
+      {
+        "id": "windows-pc",
+        "arch": "amd64",
+        "label": "PC & Laptop Windows",
+        "sub": "Dell, HP, Lenovo, ASUS, máy bàn…",
+        "hint": "Cài đặt qua USB hoặc song song cùng hệ điều hành hiện tại."
+      },
+      {
+        "id": "intel-mac",
+        "arch": "amd64",
+        "label": "MacBook Intel cũ",
+        "sub": "Đời 2015–2020",
+        "hint": "Hỗ trợ Wi-Fi, bàn phím và camera ngay trong NidoHub sau khi cài."
+      },
+      {
+        "id": "apple-silicon",
+        "arch": "arm64",
+        "label": "Mac chip Apple (M1–M4)",
+        "sub": "Chạy trong cửa sổ máy ảo",
+        "hint": "Trải nghiệm gọn gàng ngay trên macOS qua VMware Fusion, UTM hoặc Parallels."
+      }
+    ],
     "downloadTitle": "NidoOS {version}",
     "selectedHintDefault": "NidoOS {version} · Nền Ubuntu 26.04 LTS",
     "selectedHintActive": "{device} — {arch} ({method})",
     "archAmd64": "PC & Mac Intel (amd64)",
     "archArm64": "Apple Silicon VM & ARM (arm64)",
-    "downloadBtn": "Tải ISO",
+    "downloadBtn": "Tải bộ cài",
+    "techSummary": "Cần kiểm tra kỹ thuật?",
     "verifySummary": "Mã SHA-256 & kiểm chứng",
     "copySha": "Sao chép SHA-256",
     "copyCmd": "Sao chép lệnh",
@@ -133,16 +179,16 @@
     "stepsTitle": "Ba bước cài đặt",
     "steps": [
       {
-        "title": "Tạo USB hoặc máy ảo",
-        "desc": "USB từ 8 GB (Etcher, Rufus, Ventoy) hoặc VM bật UEFI."
+        "title": "Chép vào USB",
+        "desc": "Dùng một chiếc USB từ 8 GB hoặc mở trong máy ảo."
       },
       {
-        "title": "Chọn tiếng Việt",
-        "desc": "Chọn ngay màn hình đầu; có sẵn Telex/VNI và ký số."
+        "title": "Chọn ngôn ngữ",
+        "desc": "Chọn tiếng Việt ngay màn hình đầu và cài trong vài phút."
       },
       {
-        "title": "Bắt đầu làm việc",
-        "desc": "Kết nối AI hoặc dùng ngoại tuyến. Cập nhật trong NidoHub."
+        "title": "Mở lên và làm việc",
+        "desc": "Kết nối AI bạn có hoặc dùng ngoại tuyến. Mọi thứ đã sẵn sàng."
       }
     ],
     "notesSummary": "Lưu ý BIOS, Windows, Mac T2 & AI cục bộ",
@@ -166,7 +212,7 @@
     ]
   },
   "footer": {
-    "hardware": "Thiết bị",
+    "hardware": "Bắt đầu",
     "changelog": "Nhật ký",
     "apt": "Kho APT",
     "license": "Apache 2.0",

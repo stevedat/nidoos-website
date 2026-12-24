@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F6F7F5" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <title>지원 기기 및 다운로드 — NidoOS</title>
-  <meta name="description" content="Mac, 노트북, PC, ARM 12개 구성을 확인하고 NidoOS ISO를 받으세요." />
+  <title>시작하기 — NidoOS</title>
+  <meta name="description" content="사용 중인 컴퓨터를 고르고 광고 없는 NidoOS를 무료로 받으세요." />
   <link rel="canonical" href="https://nidoos.nido-holdings.com/ko/hardware" />
   <link rel="alternate" hreflang="en" href="https://nidoos.nido-holdings.com/hardware" />
   <link rel="alternate" hreflang="vi" href="https://nidoos.nido-holdings.com/vi/hardware" />
@@ -23,8 +23,8 @@
   <meta property="og:site_name" content="NidoOS" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nidoos.nido-holdings.com/ko/hardware" />
-  <meta property="og:title" content="지원 기기 및 다운로드 — NidoOS" />
-  <meta property="og:description" content="Mac, 노트북, PC, ARM 12개 구성을 확인하고 NidoOS ISO를 받으세요." />
+  <meta property="og:title" content="시작하기 — NidoOS" />
+  <meta property="og:description" content="사용 중인 컴퓨터를 고르고 광고 없는 NidoOS를 무료로 받으세요." />
   <meta property="og:image" content="https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -72,7 +72,7 @@
       </a>
 
       <div class="nav-controls">
-        <a href="/ko/hardware" aria-current="page" class="nav-link active">지원 기기</a>
+        <a href="/ko/hardware" aria-current="page" class="nav-link active">시작하기</a>
 
         <a class="icon-btn" href="https://github.com/stevedat/Nido_OS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -112,31 +112,91 @@
     <section class="hw-hero" id="get-iso">
       <div class="wrap hw-narrow">
         <div class="hw-hero-head">
-          <h1>NidoOS 받기.</h1>
-          <p class="hw-hero-lead">RAM 6 GB · SSD 25 GB부터 · 무료.</p>
+          <h1>NidoOS 시작하기.</h1>
+          <p class="hw-hero-lead">사용 중인 컴퓨터를 선택하세요. 무료이며 광고가 없습니다.</p>
         </div>
 
-        <div class="hw-stage" role="region" aria-label="ISO 받기">
-          <div class="capsule-dock hw-arch-dock" role="group" aria-label="Architecture">
-            <button type="button" class="capsule-tab arch-btn" data-arch="amd64" aria-pressed="true">PC &amp; Intel Mac (amd64)</button>
-            <button type="button" class="capsule-tab arch-btn" data-arch="arm64" aria-pressed="false">Apple Silicon VM &amp; ARM (arm64)</button>
+        <div class="hw-stage" role="region" aria-label="설치 파일 받기">
+          <div class="choice-grid" role="group" aria-label="컴퓨터 종류 선택">
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="windows-pc"
+              data-arch="amd64"
+              data-hint="USB로 설치하거나 기존 환경과 함께 사용할 수 있습니다."
+              aria-pressed="true"
+            >
+              <span class="choice-title">PC 및 Windows 노트북</span>
+              <span class="choice-sub">Dell, HP, Lenovo, ASUS, 데스크톱…</span>
+            </button>
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="intel-mac"
+              data-arch="amd64"
+              data-hint="설치 후 NidoHub에서 Wi-Fi·카메라·키보드 설정을 안내합니다."
+              aria-pressed="false"
+            >
+              <span class="choice-title">구형 Intel MacBook</span>
+              <span class="choice-sub">2015–2020년 모델</span>
+            </button>
+            <button
+              type="button"
+              class="choice-card arch-btn"
+              data-device-preset="apple-silicon"
+              data-arch="arm64"
+              data-hint="macOS에서 VMware Fusion, UTM, Parallels로 깔끔하게 실행됩니다."
+              aria-pressed="false"
+            >
+              <span class="choice-title">Apple 칩 Mac (M1–M4)</span>
+              <span class="choice-sub">가상 창으로 실행</span>
+            </button>
           </div>
 
-          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">
-            <span>ISO 받기</span>
-            <span class="btn-size" data-primary-size>5.25 GiB</span>
-          </a>
+          <a class="btn-download" data-primary-download href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso">설치 파일 받기</a>
 
           <p
             class="hw-selected-hint"
             data-selected-hint
             data-default-hint="NidoOS 0.2.1 · Ubuntu 26.04 LTS 기반"
             data-hint-template="{device} — {arch} ({method})"
-          >NidoOS <span data-release-version>0.2.1</span> · Ubuntu 26.04 LTS 기반</p>
+          >USB로 설치하거나 기존 환경과 함께 사용할 수 있습니다.</p>
 
-          <details class="verify-drawer">
-            <summary>SHA-256 및 검증</summary>
-            <div class="verify-panel">
+          <p class="hw-dl-meta">NidoOS <span data-release-version>0.2.1</span> &middot; <span data-primary-size>5.25 GiB</span></p>
+        </div>
+
+        <ol class="hw-steps" aria-label="세 단계">
+          <li class="hw-step">
+            <span class="step-idx">01</span>
+            <strong>USB에 복사</strong>
+            <span>8 GB 이상 USB에 담거나 가상 머신에서 여세요.</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">02</span>
+            <strong>언어 선택</strong>
+            <span>첫 화면에서 언어를 고르면 몇 분 안에 끝납니다.</span>
+          </li>
+          <li class="hw-step">
+            <span class="step-idx">03</span>
+            <strong>바로 시작</strong>
+            <span>AI를 연결하거나 오프라인으로 쓰세요. 모든 준비가 끝났습니다.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="tech-band" id="details">
+      <div class="wrap hw-narrow">
+        <details class="tech-drawer" data-tech-drawer>
+          <summary class="tech-drawer-summary">
+            <span>기술 정보 및 호환성이 필요하신가요?</span>
+            <svg class="hw-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+
+          <div class="tech-drawer-body">
+            <div class="verify-panel tech-verify-panel">
+              <p class="tech-subhead">SHA-256 및 검증</p>
+              <p class="tech-base-note">NidoOS <span data-release-version>0.2.1</span> · Ubuntu 26.04 LTS 기반</p>
               <div class="verify-row">
                 <span class="mono" data-active-sha>0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5</span>
                 <button type="button" class="copy-btn" data-copy-active-sha data-copy-value="0fc91cbfbd7305d29fb2905239d01cad6c73226af3b3124e93ba283c1bf2aed5" data-copied-label="복사됨">SHA-256 복사</button>
@@ -150,44 +210,21 @@
                 <a data-active-pkg-manifest href="https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest">패키지 목록</a>
               </div>
             </div>
-          </details>
-        </div>
 
-        <ol class="hw-steps" aria-label="세 단계">
-          <li class="hw-step">
-            <span class="step-idx">01</span>
-            <strong>USB 또는 VM</strong>
-            <span>8 GB+ USB(Etcher, Rufus, Ventoy) 또는 UEFI VM.</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">02</span>
-            <strong>언어 선택</strong>
-            <span>첫 화면에서 한국어와 키보드 선택.</span>
-          </li>
-          <li class="hw-step">
-            <span class="step-idx">03</span>
-            <strong>바로 시작</strong>
-            <span>AI 연결 또는 오프라인 사용. 업데이트는 NidoHub에서.</span>
-          </li>
-        </ol>
-      </div>
-    </section>
+            <div class="hw-matrix-inner" id="matrix" data-hw-matrix data-default-cat="laptop">
+              <div class="hw-matrix-head">
+                <h2>내 기기 확인</h2>
+                <input
+                  type="search"
+                  class="hw-search-input"
+                  data-hw-search
+                  placeholder="모델 또는 칩 검색…"
+                  aria-label="모델 또는 칩 검색…"
+                  autocomplete="off"
+                />
+              </div>
 
-    <section class="hw-matrix-band" id="matrix" data-hw-matrix data-default-cat="laptop">
-      <div class="wrap hw-narrow">
-        <div class="hw-matrix-head">
-          <h2>내 기기 확인</h2>
-          <input
-            type="search"
-            class="hw-search-input"
-            data-hw-search
-            placeholder="모델 또는 칩 검색…"
-            aria-label="모델 또는 칩 검색…"
-            autocomplete="off"
-          />
-        </div>
-
-        <div class="hw-filters" role="group" aria-label="내 기기 확인">
+              <div class="hw-filters" role="group" aria-label="내 기기 확인">
             <button
               type="button"
               class="hw-filter-btn"
@@ -224,9 +261,9 @@
               <span>AMD Ryzen</span>
               <span class="hw-filter-count">4</span>
             </button>
-        </div>
+              </div>
 
-        <div class="hw-list">
+              <div class="hw-list">
           <details
             class="hw-item"
             data-hw-row
@@ -599,13 +636,13 @@
               >amd64</button>
             </div>
           </details>
-          <p class="hw-empty" data-hw-empty hidden>일치하는 기기가 없습니다.</p>
-        </div>
+                <p class="hw-empty" data-hw-empty hidden>일치하는 기기가 없습니다.</p>
+              </div>
+            </div>
 
-        <div class="hw-meta-foot">
-          <details class="hw-notes-drawer">
-            <summary>BIOS · Windows · Mac T2 · 로컬 AI 참고</summary>
-            <div class="hw-notes-grid">
+            <div class="hw-notes-block">
+              <p class="tech-subhead">BIOS · Windows · Mac T2 · 로컬 AI 참고</p>
+              <div class="hw-notes-grid">
             <div class="hw-note-item">
               <strong>Windows</strong>
               <span>BitLocker·빠른 시작 끄기, BIOS 디스크 AHCI 설정.</span>
@@ -622,11 +659,14 @@
               <strong>로컬 AI</strong>
               <span>오프라인 Ollama / Qwen 실행 시 16 GB+ RAM · 50 GB SSD 권장.</span>
             </div>
+              </div>
+              <div class="hw-meta-foot">
+                <p class="hw-lab-note">Apple Silicon VM(arm64)과 KVM(amd64) 검증됨. 실기기는 Ubuntu 26.04 LTS 기준.</p>
+                <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">GitHub에 보고</a>
+              </div>
             </div>
-            <p class="hw-lab-note">Apple Silicon VM(arm64)과 KVM(amd64) 검증됨. 실기기는 Ubuntu 26.04 LTS 기준.</p>
-          </details>
-          <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">GitHub에 보고</a>
-        </div>
+          </div>
+        </details>
       </div>
     </section>
   </main>

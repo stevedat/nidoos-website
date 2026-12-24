@@ -10,18 +10,18 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — 静谧纯净的桌面系统",
-  "metaDescription": "免费、无广告的桌面操作系统，内置 NidoOffice 与你常用的 AI。",
+  "metaTitle": "NidoOS — 静谧，且已就绪",
+  "metaDescription": "免费、无广告的静谧桌面。办公与 AI 一切所需，打开即用。",
   "nav": {
     "homeLabel": "NidoOS 首页",
-    "hardware": "设备",
+    "hardware": "开始",
     "themeLabel": "切换主题",
     "langLabel": "语言"
   },
   "hero": {
     "title": "静下来，专注工作。",
-    "sub": "办公与 AI，毫无打扰。",
-    "primaryCta": "获取 NidoOS",
+    "sub": "你所需的一切都已就绪，毫无打扰。",
+    "primaryCta": "开始",
     "secondaryCta": "预览",
     "heroVideoAlt": "NidoOS 桌面工作空间"
   },
@@ -61,22 +61,68 @@
       }
     ]
   },
+  "everyday": {
+    "title": "开机那一刻，一切都已备好。",
+    "items": [
+      {
+        "title": "办公开箱即用",
+        "desc": "文档、表格、演示、PDF 与日常书写，早已为你准备妥当。"
+      },
+      {
+        "title": "AI 由你做主",
+        "desc": "连接已有账号，或直接在本机运行；想安静时随时关闭。"
+      },
+      {
+        "title": "不多不少",
+        "desc": "没有广告，没有付费弹窗，也没有抢占注意力的多余软件。"
+      },
+      {
+        "title": "后台默默打理",
+        "desc": "打印、文件共享、备份与更新，都在安静中自动完成。"
+      }
+    ]
+  },
   "ready": {
-    "title": "在你现有的电脑上运行。",
-    "sub": "Intel Mac、Windows 笔记本、台式机与 ARM 虚拟机 — 6 GB 内存起。",
-    "cta": "选择设备并下载"
+    "title": "就在你现有的电脑上。",
+    "sub": "笔记本、家用台式机或旧 MacBook — 装一次，从此不必再折腾设置。",
+    "cta": "开始"
   },
   "hardwarePage": {
-    "metaTitle": "设备与下载 — NidoOS",
-    "metaDescription": "查看 12 组 Mac、笔记本、台式机与 ARM 配置并下载 NidoOS。",
-    "title": "获取 NidoOS。",
-    "lead": "6 GB 内存 · 25 GB SSD 起 · 免费。",
+    "metaTitle": "开始使用 — NidoOS",
+    "metaDescription": "选择你的电脑，免费下载无广告的 NidoOS。",
+    "title": "开始使用 NidoOS。",
+    "lead": "选择你正在使用的电脑 — 免费、无广告。",
+    "choiceGroupLabel": "选择你的电脑",
+    "presets": [
+      {
+        "id": "windows-pc",
+        "arch": "amd64",
+        "label": "PC 与 Windows 笔记本",
+        "sub": "Dell、HP、Lenovo、ASUS、台式机…",
+        "hint": "可通过 U 盘安装，或与现有系统并存。"
+      },
+      {
+        "id": "intel-mac",
+        "arch": "amd64",
+        "label": "旧款 Intel MacBook",
+        "sub": "2015–2020 年机型",
+        "hint": "安装后在 NidoHub 内即可引导完成 Wi-Fi 与摄像头配置。"
+      },
+      {
+        "id": "apple-silicon",
+        "arch": "arm64",
+        "label": "Apple 芯片 Mac (M1–M4)",
+        "sub": "在虚拟机窗口中运行",
+        "hint": "在 macOS 中通过 VMware Fusion、UTM 或 Parallels 流畅体验。"
+      }
+    ],
     "downloadTitle": "NidoOS {version}",
     "selectedHintDefault": "NidoOS {version} · 基于 Ubuntu 26.04 LTS",
     "selectedHintActive": "{device} — {arch}（{method}）",
     "archAmd64": "PC 与 Intel Mac (amd64)",
     "archArm64": "Apple Silicon 虚拟机与 ARM (arm64)",
-    "downloadBtn": "下载 ISO",
+    "downloadBtn": "下载安装包",
+    "techSummary": "需要查看技术细节与兼容性？",
     "verifySummary": "SHA-256 与校验",
     "copySha": "复制 SHA-256",
     "copyCmd": "复制命令",
@@ -133,16 +179,16 @@
     "stepsTitle": "三步开始",
     "steps": [
       {
-        "title": "制作 U 盘或虚拟机",
-        "desc": "8 GB+ U 盘（Etcher、Rufus、Ventoy）或 UEFI 虚拟机。"
+        "title": "写入 U 盘",
+        "desc": "准备一个 8 GB 以上的 U 盘，或在虚拟机中直接打开。"
       },
       {
         "title": "选择语言",
-        "desc": "首屏选择简体中文与键盘布局。"
+        "desc": "在首屏选择你的语言，几分钟即可完成。"
       },
       {
-        "title": "开始工作",
-        "desc": "接入 AI 或离线使用，在 NidoHub 保持更新。"
+        "title": "打开即用",
+        "desc": "连接你的 AI，或离线安心工作，一切已准备就绪。"
       }
     ],
     "notesSummary": "BIOS、Windows、Mac T2 与本地 AI 说明",
@@ -166,7 +212,7 @@
     ]
   },
   "footer": {
-    "hardware": "设备",
+    "hardware": "开始",
     "changelog": "更新日志",
     "apt": "APT",
     "license": "Apache 2.0",
