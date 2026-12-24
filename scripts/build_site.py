@@ -32,21 +32,25 @@ SITE_URL = "https://nidoos.nido-holdings.com"
 LANG_ORDER = ("en", "vi", "ja", "ko", "zh", "de", "fr", "es")
 FILTER_ORDER = ("laptop", "macbook", "desktop-intel", "ryzen")
 
-# Live promoted v0.2.1 fallback metadata (hydrated live from latest.json at runtime on /hardware).
-# Keep arm64 set to None until an arm64 ISO is published in R2 latest.json so the site never links to a 404.
+# Live promoted v0.2.1 dual-arch fallback metadata (hydrated live from latest.json at runtime on /hardware).
 RELEASE = {
     "version": "0.2.1",
     "ubuntu_version": "26.04",
     "release_id": "v0.2.1",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "cdn_base": "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev",
     "amd64": {
         "url": "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso",
-        "size_label": "4.38 GiB",
-        "sha256": "7582b640122db77a4dce789fc219853cd2fcb9e5d2224ccc322baddd92bb1c2a",
+        "size_label": "4.39 GiB",
+        "sha256": "08b17e9f3915151513d9d3c47060033b1fa71e6f2c397b4e655f0c645598ae57",
         "manifest_url": "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest",
     },
-    "arm64": None,
+    "arm64": {
+        "url": "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-arm64.iso",
+        "size_label": "2.87 GiB",
+        "sha256": "98f79701497dfca1f42e82d2210cbe54f580010c6fc3fb750d58092b3cbd6a74",
+        "manifest_url": "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-arm64.manifest",
+    },
     "checksums_url": "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/SHA256SUMS.txt",
     "release_manifest_url": "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/release-manifest.json",
     "video_base": "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/web-media/v1",

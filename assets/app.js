@@ -13,11 +13,16 @@
     artifacts: {
       amd64: {
         url: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso",
-        sizeBytes: 4706646016,
-        sha256: "7582b640122db77a4dce789fc219853cd2fcb9e5d2224ccc322baddd92bb1c2a",
+        sizeBytes: 4709046272,
+        sha256: "08b17e9f3915151513d9d3c47060033b1fa71e6f2c397b4e655f0c645598ae57",
         pkgManifestUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest",
       },
-      arm64: null,
+      arm64: {
+        url: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-arm64.iso",
+        sizeBytes: 3082553344,
+        sha256: "98f79701497dfca1f42e82d2210cbe54f580010c6fc3fb750d58092b3cbd6a74",
+        pkgManifestUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-arm64.manifest",
+      },
     },
   };
 
