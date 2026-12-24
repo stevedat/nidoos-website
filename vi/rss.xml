@@ -6,13 +6,13 @@
     <atom:link href="https://nidoos.nido-holdings.com/vi/rss.xml" rel="self" type="application/rss+xml" />
     <description>Thông báo phát hành chính thức, cập nhật ISO và nhật ký thay đổi của NidoOS — hệ điều hành Linux máy tính để bàn tích hợp AI dựa trên Ubuntu 26.04 LTS.</description>
     <language>vi-VN</language>
-    <lastBuildDate>Mon, 21 Dec 2026 03:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 09:50:00 +0000</lastBuildDate>
     <item>
-      <title>NidoOS 0.2.1 (Nền Ubuntu 26.04 LTS — Hỗ trợ amd64 &amp; arm64)</title>
+      <title>NidoOS 0.2.1 (Nền Ubuntu 26.04 LTS — ISO amd64)</title>
       <link>https://github.com/stevedat/Nido_OS/releases/tag/v0.2.1</link>
-      <guid isPermaLink="false">nidoos-release-v0.2.1-20261217-vi</guid>
-      <pubDate>Thu, 17 Dec 2026 15:06:32 +0000</pubDate>
-      <description>NidoOS 0.2.1 phát hành ISO amd64 và arm64 kèm danh sách gói .manifest, NidoOffice đa định dạng có kho mẫu và trợ lý AI, kết nối nhanh Claude/ChatGPT/Gemini/Ollama, NidoHub bảo mật sao lưu &amp; kho ứng dụng một chạm cùng không gian học tập làm việc không quảng cáo.</description>
+      <guid isPermaLink="false">nidoos-release-v0.2.1-20261223-vi</guid>
+      <pubDate>Wed, 23 Dec 2026 06:58:17 +0000</pubDate>
+      <description>NidoOS 0.2.1 phát hành bản cập nhật ISO amd64 (4.38 GiB) kèm danh sách 1.692 gói .manifest, NidoOffice 0.13.6 đa định dạng có kho mẫu và trợ lý AI, kết nối nhanh Claude/ChatGPT/Gemini/Ollama, NidoHub bảo mật sao lưu &amp; kho ứng dụng một chạm cùng không gian học tập làm việc không quảng cáo.</description>
     </item>
     <item>
       <title>NidoOS 0.2.0 — Nền tảng Ubuntu 26.04 LTS &amp; Nido Calm Shell</title>

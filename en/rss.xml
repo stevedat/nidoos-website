@@ -6,13 +6,13 @@
     <atom:link href="https://nidoos.nido-holdings.com/en/rss.xml" rel="self" type="application/rss+xml" />
     <description>Official release announcements, ISO updates, and changelog notes for NidoOS — an Ubuntu 26.04 LTS based AI-native Linux desktop distribution.</description>
     <language>en-US</language>
-    <lastBuildDate>Mon, 21 Dec 2026 03:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 09:50:00 +0000</lastBuildDate>
     <item>
-      <title>NidoOS 0.2.1 (Ubuntu 26.04 LTS Base — Dual-Arch amd64 &amp; arm64)</title>
+      <title>NidoOS 0.2.1 (Ubuntu 26.04 LTS Base — amd64 Desktop ISO)</title>
       <link>https://github.com/stevedat/Nido_OS/releases/tag/v0.2.1</link>
-      <guid isPermaLink="false">nidoos-release-v0.2.1-20261217</guid>
-      <pubDate>Thu, 17 Dec 2026 15:06:32 +0000</pubDate>
-      <description>NidoOS 0.2.1 ships dual-arch amd64 and arm64 desktop ISOs with sorted Debian package manifests, NidoOffice multi-format document suite with templates and built-in AI, unified bring-your-own AI gateway (Claude, ChatGPT/Codex, Gemini, Ollama), NidoHub security/backup/app catalog, and an ad-free out-of-the-box desktop.</description>
+      <guid isPermaLink="false">nidoos-release-v0.2.1-20261223</guid>
+      <pubDate>Wed, 23 Dec 2026 06:58:17 +0000</pubDate>
+      <description>NidoOS 0.2.1 ships an updated Ubuntu 26.04 LTS amd64 desktop ISO (4.38 GiB) with sorted Debian package manifest (1,692 packages), NidoOffice 0.13.6 multi-format suite with templates and built-in AI, unified bring-your-own AI gateway (Claude, ChatGPT, Gemini, Ollama), NidoHub security/backup/app catalog, and an ad-free out-of-the-box desktop.</description>
     </item>
     <item>
       <title>NidoOS 0.2.0 — Nido Calm Shell &amp; Ubuntu 26.04 LTS Foundation</title>
