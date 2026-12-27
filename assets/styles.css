@@ -1,4 +1,4 @@
-/* NidoOS — Feel First, Then Touch (Ha Long Mist & Deep Inkstone) */
+/* NidoOS — Airbnb Clean × Ha Long Mist & Deep Inkstone (90% Neutral / 10% Brand) */
 :root {
   color-scheme: light;
   --bg: #f6f7f5;
@@ -15,17 +15,18 @@
   --accent-hover: #0c5f58;
   --accent-ink: #ffffff;
   --accent-soft: rgba(15, 118, 110, 0.09);
-  --mist-jade: rgba(15, 118, 110, 0.085);
-  --mist-warm: rgba(180, 198, 191, 0.28);
-  --mist-glow: rgba(15, 118, 110, 0.06);
-  --grain-opacity: 0.022;
+  --mist-jade: rgba(15, 118, 110, 0.036);
+  --mist-warm: rgba(180, 198, 191, 0.14);
+  --mist-glow: rgba(15, 118, 110, 0.028);
   --dot-tested: #059669;
   --dot-supported: #0f766e;
   --dot-caution: #b45309;
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-stage: 0 40px 96px -34px rgba(14, 24, 21, 0.26), 0 12px 32px -18px rgba(15, 118, 110, 0.14), 0 0 0 1px rgba(18, 25, 23, 0.08);
-  --shadow-capsule: 0 14px 36px -14px rgba(14, 24, 21, 0.15), 0 0 0 1px rgba(18, 25, 23, 0.08);
-  --shadow-menu: 0 18px 42px -12px rgba(14, 24, 21, 0.16), 0 0 0 1px rgba(18, 25, 23, 0.08);
+  --shadow-card: 0 2px 12px -2px rgba(18, 25, 23, 0.045), 0 1px 2px rgba(18, 25, 23, 0.03);
+  --shadow-card-hover: 0 12px 30px -10px rgba(18, 25, 23, 0.1), 0 2px 6px rgba(18, 25, 23, 0.04);
+  --shadow-stage: 0 32px 84px -28px rgba(14, 24, 21, 0.24), 0 8px 24px -12px rgba(14, 24, 21, 0.1), 0 0 0 1px rgba(18, 25, 23, 0.08);
+  --shadow-capsule: 0 8px 24px -8px rgba(14, 24, 21, 0.11), 0 1px 3px rgba(14, 24, 21, 0.05), 0 0 0 1px rgba(18, 25, 23, 0.08);
+  --shadow-menu: 0 18px 42px -12px rgba(14, 24, 21, 0.15), 0 0 0 1px rgba(18, 25, 23, 0.08);
   --font-sans: "Be Vietnam Pro", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -46,15 +47,16 @@
   --accent-hover: #5eead4;
   --accent-ink: #071412;
   --accent-soft: rgba(45, 212, 191, 0.12);
-  --mist-jade: rgba(45, 212, 191, 0.11);
-  --mist-warm: rgba(30, 58, 52, 0.24);
-  --mist-glow: rgba(45, 212, 191, 0.09);
-  --grain-opacity: 0.028;
+  --mist-jade: rgba(45, 212, 191, 0.05);
+  --mist-warm: rgba(30, 58, 52, 0.12);
+  --mist-glow: rgba(45, 212, 191, 0.04);
   --dot-tested: #34d399;
   --dot-supported: #2dd4bf;
   --dot-caution: #fbbf24;
-  --shadow-stage: 0 46px 110px -30px rgba(0, 0, 0, 0.82), 0 0 80px -24px rgba(45, 212, 191, 0.14), 0 0 0 1px rgba(237, 242, 239, 0.12);
-  --shadow-capsule: 0 18px 42px -14px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(237, 242, 239, 0.11);
+  --shadow-card: 0 4px 16px -6px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --shadow-card-hover: 0 16px 36px -12px rgba(0, 0, 0, 0.62), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  --shadow-stage: 0 42px 96px -28px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(237, 242, 239, 0.11);
+  --shadow-capsule: 0 12px 32px -10px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(237, 242, 239, 0.1);
   --shadow-menu: 0 22px 48px -12px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(237, 242, 239, 0.12);
 }
 
@@ -97,18 +99,6 @@ body {
   color: var(--ink);
   overflow-x: clip;
   transition: background-color 220ms ease, color 220ms ease;
-}
-
-/* Feather-light paper grain rasterized once (zero scroll/blur cost) */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
 }
 
 main,
@@ -162,7 +152,7 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 60px;
+  height: 64px;
 }
 
 .brand {
@@ -188,25 +178,35 @@ a:hover {
 .nav-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
   height: 36px;
-  padding: 0 12px;
+  padding: 0 16px;
   border-radius: 999px;
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: color 140ms ease, background-color 140ms ease;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(18, 25, 23, 0.04);
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 160ms ease;
 }
 
-.nav-link:hover,
+.nav-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 4px 12px -4px rgba(18, 25, 23, 0.1);
+  text-decoration: none;
+}
+
 .nav-link.active {
-  color: var(--ink);
-  background: var(--surface-subtle);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -612,7 +612,7 @@ a:hover {
   transform: translate3d(0, 4px, 0);
 }
 
-/* Moment 2 — QUIET READINESS (Tonal mist chapter band, anchored jade ticks) */
+/* Moment 2 — QUIET READINESS (Airbnb Clean 2x2 Elevated Card Grid) */
 .everyday-section {
   padding: 88px 0 92px;
   background: var(--band-tint);
@@ -621,31 +621,46 @@ a:hover {
 }
 
 .everyday-inner {
-  max-width: 980px;
+  max-width: 1040px;
 }
 
 .everyday-grid {
   list-style: none;
-  margin: 46px 0 0;
+  margin: 44px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .everyday-item {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
+  padding: 28px 30px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 220ms var(--ease-calm),
+    border-color 180ms ease,
+    box-shadow 220ms var(--ease-calm);
+}
+
+.everyday-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .everyday-item h3 {
   position: relative;
   margin: 0;
   padding-top: 16px;
-  font-size: 0.98rem;
+  font-size: 1.04rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.018em;
   color: var(--ink);
 }
 
@@ -654,34 +669,34 @@ a:hover {
   position: absolute;
   top: 0;
   left: 0;
-  width: 20px;
-  height: 2px;
+  width: 24px;
+  height: 2.5px;
   border-radius: 999px;
   background: var(--accent);
-  opacity: 0.72;
+  opacity: 0.78;
   transition: width 260ms var(--ease-calm), opacity 220ms ease;
 }
 
 .everyday-item:hover h3::before {
-  width: 30px;
+  width: 36px;
   opacity: 1;
 }
 
 .everyday-item p {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.58;
+  font-size: 0.93rem;
+  line-height: 1.62;
   color: var(--ink-soft);
 }
 
-/* Moment 2B — EDITORIAL PROOF & ARCHITECTURE SPEC (Airbnb-calm hairline rhythm) */
+/* Moment 2B — EDITORIAL PROOF & ARCHITECTURE SPEC (Airbnb Clean surface rhythm) */
 .proof-section {
-  padding: 88px 0 84px;
+  padding: 88px 0 88px;
   background: var(--bg);
 }
 
 .proof-inner {
-  max-width: 980px;
+  max-width: 1040px;
 }
 
 .proof-lead {
@@ -696,17 +711,28 @@ a:hover {
 .proof-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .proof-card {
-  border-radius: 16px;
+  border-radius: 20px;
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 24px 24px 22px;
+  box-shadow: var(--shadow-card);
+  padding: 26px 26px 24px;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  transition:
+    transform 220ms var(--ease-calm),
+    border-color 180ms ease,
+    box-shadow 220ms var(--ease-calm);
+}
+
+.proof-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .proof-num {
@@ -720,10 +746,10 @@ a:hover {
 }
 
 .proof-label {
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--ink);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
 }
 
 .proof-detail {
@@ -733,18 +759,26 @@ a:hover {
 }
 
 .spec-list {
-  margin: 36px 0 0;
+  margin: 28px 0 0;
   padding: 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
 }
 
 .spec-row {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: 16px 28px;
-  padding: 20px 8px;
+  padding: 22px 28px;
   align-items: baseline;
+  transition: background-color 140ms ease;
+}
+
+.spec-row:hover {
+  background: color-mix(in srgb, var(--surface-subtle) 55%, transparent);
 }
 
 .spec-row + .spec-row {
@@ -907,11 +941,11 @@ a:hover {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 28px 28px 26px;
+  padding: 30px 30px 28px;
   border-radius: 24px;
   background: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-capsule);
+  box-shadow: var(--shadow-card);
 }
 
 .choice-grid {
@@ -1195,10 +1229,11 @@ a:hover {
 
 .tech-verify-panel {
   margin-top: 0;
-  padding: 20px 22px;
+  padding: 22px 24px;
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 20px;
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .tech-subhead {
@@ -1324,7 +1359,8 @@ a:hover {
 .hw-list {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
@@ -1503,7 +1539,11 @@ a:hover {
 @media (max-width: 900px) {
   .everyday-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 28px;
+    gap: 16px;
+  }
+
+  .everyday-item {
+    padding: 24px;
   }
 }
 
@@ -1526,8 +1566,13 @@ a:hover {
 
   .everyday-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 14px;
     margin-top: 32px;
+  }
+
+  .everyday-item {
+    padding: 22px;
+    border-radius: 18px;
   }
 
   .proof-section {
@@ -1540,13 +1585,18 @@ a:hover {
   }
 
   .proof-card {
-    padding: 20px;
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .spec-list {
+    border-radius: 18px;
   }
 
   .spec-row {
     grid-template-columns: 1fr;
     gap: 6px;
-    padding: 18px 4px;
+    padding: 18px 20px;
   }
 
   .ready-section {
@@ -1645,7 +1695,10 @@ a:hover {
   .btn-download,
   .capsule-tab,
   .touch-caption,
+  .everyday-item,
   .everyday-item h3::before,
+  .proof-card,
+  .spec-row,
   .hw-filter-btn,
   .hw-select-btn,
   .choice-card,

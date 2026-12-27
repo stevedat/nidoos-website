@@ -49,8 +49,8 @@
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "Connect Claude, ChatGPT, or Gemini once, or run offline across files and apps — turn off in one switch.",
-        "alt": "NidoAI connected to cloud and local AI"
+        "desc": "Connect Claude, ChatGPT, or Gemini once, or run offline — translate, set reminders, open results in NidoOffice, or switch AI off anytime.",
+        "alt": "Clean NidoAI workspace connected to cloud and local AI"
       },
       {
         "id": "hub",
@@ -65,7 +65,7 @@
     "title": "Built like an operating system should be.",
     "items": [
       {
-        "title": "Revive the computer you own",
+        "title": "Smooth on the computer you own",
         "desc": "Runs smoothly from 6 GB RAM on Windows laptops, desktop PCs, and older Intel MacBooks — with safe dual-boot and guided Wi-Fi & driver setup."
       },
       {
@@ -73,7 +73,7 @@
         "desc": "NidoOffice handles Word, Excel, slides, and PDFs out of the box; NidoBox sends files over LAN to iPhone, Android, Mac, and Windows plus offline OCR."
       },
       {
-        "title": "System AI, on your terms",
+        "title": "Built-in AI, on your terms",
         "desc": "Bring your existing Claude, ChatGPT, or Gemini account, or run locally offline. Works across apps and files — or switch AI completely off anytime."
       },
       {
@@ -145,7 +145,7 @@
         "arch": "amd64",
         "label": "Older Intel MacBook",
         "sub": "2015–2020 models",
-        "hint": "Wi-Fi, keyboard, and camera setup are guided inside NidoHub."
+        "hint": "Wi-Fi, camera, and hardware drivers are guided inside NidoHub."
       },
       {
         "id": "apple-silicon",

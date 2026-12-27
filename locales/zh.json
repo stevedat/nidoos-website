@@ -49,7 +49,7 @@
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "一次连接 Claude、ChatGPT、Gemini 或离线本地 AI，跨应用与文件协作，一键彻底关闭。",
+        "desc": "一次连接 Claude、ChatGPT、Gemini 或离线运行 — 支持翻译、提醒与直达 NidoOffice，随时一键关闭。",
         "alt": "连接云端与本地 AI 的 NidoAI"
       },
       {
@@ -145,7 +145,7 @@
         "arch": "amd64",
         "label": "旧款 Intel MacBook",
         "sub": "2015–2020 年机型",
-        "hint": "安装后在 NidoHub 内即可引导完成 Wi-Fi 与摄像头配置。"
+        "hint": "安装后在 NidoHub 内即可引导完成 Wi-Fi、摄像头与硬件驱动配置。"
       },
       {
         "id": "apple-silicon",

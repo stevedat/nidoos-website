@@ -11,7 +11,7 @@
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-vi.jpg",
   "rssPath": "/vi/rss.xml",
   "metaTitle": "NidoOS — Tĩnh tại & Sẵn sàng",
-  "metaDescription": "Hệ điều hành máy tính tĩnh tại, không quảng cáo trên nền Ubuntu 26.04 LTS — hồi sinh laptop & MacBook cũ, sẵn NidoOffice, gửi tệp đa thiết bị và AI do bạn làm chủ.",
+  "metaDescription": "Hệ điều hành máy tính tĩnh tại, không quảng cáo trên nền Ubuntu 26.04 LTS — chạy mượt trên laptop & MacBook cũ, sẵn NidoOffice, gửi tệp đa thiết bị và AI do bạn làm chủ.",
   "nav": {
     "homeLabel": "Trang chủ NidoOS",
     "hardware": "Bắt đầu",
@@ -49,8 +49,8 @@
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "Kết nối Claude, ChatGPT, Gemini hoặc chạy ngoại tuyến xuyên suốt tệp và ứng dụng — tắt hẳn trong một chạm.",
-        "alt": "NidoAI kết nối AI đám mây và AI cục bộ"
+        "desc": "Kết nối Claude, ChatGPT, Gemini hoặc chạy ngoại tuyến — dịch thuật, nhắc việc, mở kết quả sang NidoOffice, hoặc tắt hẳn trong một chạm.",
+        "alt": "NidoAI giao diện gọn sạch kết nối AI đám mây và ngoại tuyến"
       },
       {
         "id": "hub",
@@ -65,20 +65,20 @@
     "title": "Đủ đầy cho công việc, nhẹ cho chiếc máy.",
     "items": [
       {
-        "title": "Tái sinh chiếc máy bạn đang có",
-        "desc": "Chạy mượt từ 6 GB RAM trên laptop Windows, PC và MacBook Intel cũ — hỗ trợ cài song song an toàn cùng hướng dẫn Wi-Fi & driver trong NidoHub."
+        "title": "Chạy mượt trên máy bạn đang có",
+        "desc": "Khởi chạy nhẹ từ 6 GB RAM trên laptop Windows, PC và MacBook Intel cũ — cài song song an toàn cùng hướng dẫn Wi-Fi & driver sẵn trong NidoHub."
       },
       {
         "title": "Làm việc & gửi tệp đa thiết bị",
         "desc": "NidoOffice mở trọn Word, Excel, trình chiếu và PDF không cần thuê bao; NidoBox gửi tệp LAN sang iPhone, Android, Mac, Windows kèm đọc chữ ảnh ngoại tuyến."
       },
       {
-        "title": "AI cấp hệ thống do bạn làm chủ",
-        "desc": "Kết nối tài khoản Claude, ChatGPT, Gemini sẵn có hoặc chạy cục bộ ngoại tuyến. Dùng xuyên suốt ứng dụng và tệp tin, hoặc tắt hẳn bất cứ lúc nào."
+        "title": "Trợ lý AI do bạn làm chủ",
+        "desc": "Kết nối tài khoản Claude, ChatGPT, Gemini sẵn có hoặc chạy cục bộ ngoại tuyến. Hỗ trợ xuyên suốt ứng dụng và tệp tin, hoặc tắt hẳn bất cứ lúc nào."
       },
       {
-        "title": "Sạch sẽ, an toàn & dễ khôi phục",
-        "desc": "Không quảng cáo, không thông báo mời mua, không theo dõi mặc định. Bản vá bảo mật Ubuntu LTS chuẩn, sao lưu nhanh và khôi phục độc lập tích hợp sẵn."
+        "title": "Không phiền nhiễu & dễ khôi phục",
+        "desc": "Không quảng cáo, không lời mời mua thêm, không theo dõi mặc định. Bản vá bảo mật Ubuntu LTS chuẩn, sao lưu nhanh và khôi phục độc lập tích hợp sẵn."
       }
     ]
   },
@@ -145,7 +145,7 @@
         "arch": "amd64",
         "label": "MacBook Intel cũ",
         "sub": "Đời 2015–2020",
-        "hint": "Hỗ trợ Wi-Fi, bàn phím và camera ngay trong NidoHub sau khi cài."
+        "hint": "Hỗ trợ Wi-Fi, camera và driver phần cứng ngay trong NidoHub sau khi cài."
       },
       {
         "id": "apple-silicon",

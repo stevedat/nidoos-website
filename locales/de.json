@@ -49,7 +49,7 @@
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "Claude, ChatGPT, Gemini oder lokale Offline-KI systemweit nutzen — per Schalter komplett abschaltbar.",
+        "desc": "Claude, ChatGPT, Gemini oder lokale Offline-KI — übersetzen, erinnern, direkt in NidoOffice öffnen oder per Schalter abschalten.",
         "alt": "NidoAI mit Cloud- und lokaler KI"
       },
       {
@@ -145,7 +145,7 @@
         "arch": "amd64",
         "label": "Älteres Intel-MacBook",
         "sub": "Modelle 2015–2020",
-        "hint": "WLAN, Tastatur und Kamera richtest du bequem direkt in NidoHub ein."
+        "hint": "WLAN, Kamera und Hardware-Treiber richtest du direkt in NidoHub ein."
       },
       {
         "id": "apple-silicon",

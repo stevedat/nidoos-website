@@ -134,7 +134,7 @@
               class="choice-card arch-btn"
               data-device-preset="intel-mac"
               data-arch="amd64"
-              data-hint="安装后在 NidoHub 内即可引导完成 Wi-Fi 与摄像头配置。"
+              data-hint="安装后在 NidoHub 内即可引导完成 Wi-Fi、摄像头与硬件驱动配置。"
               aria-pressed="false"
             >
               <span class="choice-title">旧款 Intel MacBook</span>
@@ -282,19 +282,19 @@
             data-device-id="macbook-air-2015-2017"
             data-device-name="MacBook Air（2015–2017 · Intel）"
             data-method-label="U 盘 / 双系统"
-            data-search-haystack="macbook air（2015–2017 · intel） macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 无 t2 芯片，usb uefi 直装（内置 broadcom wi-fi 与风扇控制）。 amd64 支持 u 盘 / 双系统 macbook 6 gb 8 gb"
+            data-search-haystack="macbook air（2015–2017 · intel） macbook air (2015–2017 · intel) intel core i5 / i7 (gen 5–6) · hd 6000 已实机验证（无 t2 芯片）。usb uefi 直装，内置 broadcom wi-fi 与风扇控制。 amd64 已实测 u 盘 / 双系统 macbook 6 gb 8 gb"
             hidden
           >
             <summary class="hw-item-summary">
               <span class="hw-item-name">MacBook Air（2015–2017 · Intel）</span>
               <span class="hw-item-right">
-                <span class="hw-status hw-status-supported">支持</span>
+                <span class="hw-status hw-status-tested">已实测</span>
                 <svg class="hw-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
               </span>
             </summary>
             <div class="hw-item-body">
               <p class="hw-item-spec">Intel Core i5 / i7 (Gen 5–6) · HD 6000 &middot; 6 GB–8 GB &middot; U 盘 / 双系统</p>
-              <p class="hw-item-note">无 T2 芯片，USB UEFI 直装（内置 Broadcom Wi-Fi 与风扇控制）。</p>
+              <p class="hw-item-note">已实机验证（无 T2 芯片）。USB UEFI 直装，内置 Broadcom Wi-Fi 与风扇控制。</p>
               <button
                 type="button"
                 class="hw-select-btn"
@@ -671,7 +671,7 @@
             </div>
               </div>
               <div class="hw-meta-foot">
-                <p class="hw-lab-note">已在 Apple Silicon 虚拟机（arm64）与 KVM（amd64）验证；实机遵循 Ubuntu 26.04 LTS。</p>
+                <p class="hw-lab-note">已在 MacBook Air（Intel · amd64）实机与 Apple Silicon 虚拟机（arm64）实测通过；其余机型遵循 Ubuntu 26.04 LTS。</p>
                 <a class="hw-report-link" href="https://github.com/stevedat/Nido_OS/issues/new?template=hardware_report.yml" target="_blank" rel="noopener noreferrer">在 GitHub 反馈设备</a>
               </div>
             </div>

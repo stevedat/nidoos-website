@@ -49,7 +49,7 @@
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "Claude, ChatGPT, Gemini 또는 로컬 AI를 앱과 파일 전반에서 사용 — 스위치 하나로 완전 끄기.",
+        "desc": "Claude·ChatGPT·Gemini 또는 로컬 AI를 연결해 번역·리마인더·NidoOffice 연동을 바로 실행 — 스위치 하나로 완전 끄기.",
         "alt": "클라우드 및 로컬 AI가 연결된 NidoAI"
       },
       {
@@ -145,7 +145,7 @@
         "arch": "amd64",
         "label": "구형 Intel MacBook",
         "sub": "2015–2020년 모델",
-        "hint": "설치 후 NidoHub에서 Wi-Fi·카메라·키보드 설정을 안내합니다."
+        "hint": "설치 후 NidoHub에서 Wi-Fi·카메라·하드웨어 드라이버 설정을 안내합니다."
       },
       {
         "id": "apple-silicon",

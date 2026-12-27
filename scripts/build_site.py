@@ -37,7 +37,7 @@ RELEASE = {
     "version": "0.2.1",
     "ubuntu_version": "26.04",
     "release_id": "v0.2.1",
-    "date": "2026-12-24",
+    "date": "2026-12-27",
     "cdn_base": "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev",
     "amd64": {
         "url": "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso",
@@ -250,6 +250,9 @@ def render_home_page(loc: dict, all_locales: list[dict]) -> str:
     touch = loc["touch"]
     touch_items = touch["items"]
     first_item = touch_items[0]
+    # NidoAI & NidoHub tabs showcase the latest Jade 0.3.46 / Airbnb Clean UI posters directly
+    # without falling back to older v1 R2 recordings.
+    static_poster_tabs = {"ai", "hub"}
 
     capsule_buttons_html = "\n".join(
         f"""            <button
@@ -259,7 +262,7 @@ def render_home_page(loc: dict, all_locales: list[dict]) -> str:
               aria-selected="{'true' if idx == 0 else 'false'}"
               tabindex="{'0' if idx == 0 else '-1'}"
               data-feature-btn
-              data-clip="{esc(item['id'])}"
+              data-clip="{esc('' if item['id'] in static_poster_tabs else item['id'])}"
               data-poster="{esc(item['poster'])}"
               data-desc="{esc(item['desc'])}"
               data-alt="{esc(item['alt'])}"

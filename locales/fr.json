@@ -49,7 +49,7 @@
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "Connectez Claude, ChatGPT, Gemini ou une IA locale hors ligne dans tout le système — désactivable en un geste.",
+        "desc": "Claude, ChatGPT, Gemini ou IA locale hors ligne — traduire, planifier des rappels, ouvrir dans NidoOffice ou tout couper en un geste.",
         "alt": "NidoAI connecté au cloud et en local"
       },
       {
@@ -145,7 +145,7 @@
         "arch": "amd64",
         "label": "MacBook Intel",
         "sub": "Modèles 2015–2020",
-        "hint": "Wi-Fi, clavier et caméra se règlent directement dans NidoHub."
+        "hint": "Wi-Fi, caméra et pilotes matériel se règlent directement dans NidoHub."
       },
       {
         "id": "apple-silicon",

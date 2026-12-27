@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastReviewed": "2026-12-22",
+  "lastReviewed": "2026-12-27",
   "labVerifiedNote": {
-    "en": "Verified on Apple Silicon VM (arm64) and KVM (amd64); physical baselines follow Ubuntu 26.04 LTS.",
-    "vi": "Đã kiểm thử trên Apple Silicon VM (arm64) và KVM (amd64); máy thật theo chuẩn Ubuntu 26.04 LTS.",
-    "ja": "Apple Silicon VM（arm64）と KVM（amd64）で検証済。実機は Ubuntu 26.04 LTS 基準。",
-    "ko": "Apple Silicon VM(arm64)과 KVM(amd64) 검증됨. 실기기는 Ubuntu 26.04 LTS 기준.",
-    "zh": "已在 Apple Silicon 虚拟机（arm64）与 KVM（amd64）验证；实机遵循 Ubuntu 26.04 LTS。",
-    "de": "Verifiziert auf Apple Silicon VM (arm64) und KVM (amd64); Basis Ubuntu 26.04 LTS.",
-    "fr": "Vérifié sur VM Apple Silicon (arm64) et KVM (amd64) ; base Ubuntu 26.04 LTS.",
-    "es": "Verificado en VM Apple Silicon (arm64) y KVM (amd64); base Ubuntu 26.04 LTS."
+    "en": "Verified on physical MacBook Air (Intel · amd64) and Apple Silicon VM (arm64); other baselines follow Ubuntu 26.04 LTS.",
+    "vi": "Đã kiểm thử thực tế trên MacBook Air Intel (amd64) và Apple Silicon VM (arm64); các dòng máy khác theo chuẩn Ubuntu 26.04 LTS.",
+    "ja": "MacBook Air（Intel・amd64）実機と Apple Silicon VM（arm64）で検証済。その他は Ubuntu 26.04 LTS 基準。",
+    "ko": "MacBook Air(Intel · amd64) 실기기와 Apple Silicon VM(arm64)에서 검증됨. 기타 모델은 Ubuntu 26.04 LTS 기준.",
+    "zh": "已在 MacBook Air（Intel · amd64）实机与 Apple Silicon 虚拟机（arm64）实测通过；其余机型遵循 Ubuntu 26.04 LTS。",
+    "de": "Verifiziert auf echtem MacBook Air (Intel · amd64) und Apple Silicon VM (arm64); übrige Modelle nach Ubuntu 26.04 LTS.",
+    "fr": "Vérifié sur MacBook Air Intel réel (amd64) et VM Apple Silicon (arm64) ; autres modèles selon Ubuntu 26.04 LTS.",
+    "es": "Verificado en MacBook Air Intel físico (amd64) y VM Apple Silicon (arm64); el resto sigue la base Ubuntu 26.04 LTS."
   },
   "devices": [
     {
       "id": "macbook-air-2015-2017",
       "categories": ["macbook"],
       "arch": "amd64",
-      "status": "supported",
+      "status": "tested",
       "method": "bare-metal",
       "ramMin": "6 GB",
       "ramRec": "8 GB",
@@ -32,14 +32,14 @@
       },
       "chip": "Intel Core i5 / i7 (Gen 5–6) · HD 6000",
       "note": {
-        "en": "Non-T2 Mac. Direct USB UEFI install with Broadcom Wi-Fi & fan control built in.",
-        "vi": "Không chip T2. Cài trực tiếp USB UEFI; đã tích hợp sẵn Wi-Fi Broadcom & quản lý quạt.",
-        "ja": "非T2機。USB UEFI直導入対応（Broadcom Wi-Fi・ファン制御内蔵）。",
-        "ko": "비 T2 모델. USB UEFI 직접 설치(Broadcom Wi-Fi·팬 제어 내장).",
-        "zh": "无 T2 芯片，USB UEFI 直装（内置 Broadcom Wi-Fi 与风扇控制）。",
-        "de": "Ohne T2. Direkte USB-UEFI-Installation inkl. Broadcom-WLAN & Lüftersteuerung.",
-        "fr": "Sans puce T2. Installation USB UEFI directe avec Wi-Fi Broadcom et ventilation intégrés.",
-        "es": "Sin T2. Instalación USB UEFI directa con Wi-Fi Broadcom y control de ventilador incluidos."
+        "en": "Verified on real hardware (non-T2 Mac). Direct USB UEFI install with Broadcom Wi-Fi & fan control built in.",
+        "vi": "Đã kiểm thử trên máy thật (không chip T2). Cài trực tiếp USB UEFI; tích hợp sẵn Wi-Fi Broadcom & quản lý quạt.",
+        "ja": "実機検証済（非T2機）。USB UEFI直導入対応（Broadcom Wi-Fi・ファン制御内蔵）。",
+        "ko": "실기기 검증됨(비 T2 모델). USB UEFI 직접 설치(Broadcom Wi-Fi·팬 제어 내장).",
+        "zh": "已实机验证（无 T2 芯片）。USB UEFI 直装，内置 Broadcom Wi-Fi 与风扇控制。",
+        "de": "Auf echter Hardware verifiziert (ohne T2). Direkte USB-UEFI-Installation inkl. Broadcom-WLAN & Lüftersteuerung.",
+        "fr": "Vérifié sur matériel réel (sans puce T2). Installation USB UEFI directe avec Wi-Fi Broadcom et ventilation intégrés.",
+        "es": "Verificado en equipo real (sin T2). Instalación USB UEFI directa con Wi-Fi Broadcom y control de ventilador incluidos."
       }
     },
     {

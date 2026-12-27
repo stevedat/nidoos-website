@@ -49,7 +49,7 @@
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "Claude・ChatGPT・GeminiやローカルAIをアプリ横断で活用。スイッチ1つで完全オフ。",
+        "desc": "Claude・ChatGPT・GeminiやローカルAIを横断利用。翻訳・リマインダー・NidoOffice連携も、スイッチ1つで完全オフ。",
         "alt": "クラウドとローカルAIをつなぐ NidoAI"
       },
       {
@@ -145,7 +145,7 @@
         "arch": "amd64",
         "label": "Intel MacBook",
         "sub": "2015–2020年モデル",
-        "hint": "Wi-Fiやカメラなどの設定は、導入後にNidoHubが案内します。"
+        "hint": "Wi-Fi・カメラ・ドライバ設定は、導入後にNidoHubが案内します。"
       },
       {
         "id": "apple-silicon",
