@@ -298,8 +298,8 @@
       const moon = btn.querySelector("[data-icon-moon]");
       const sun = btn.querySelector("[data-icon-sun]");
       if (moon && sun) {
-        moon.hidden = isDark;
-        sun.hidden = !isDark;
+        moon.toggleAttribute("hidden", isDark);
+        sun.toggleAttribute("hidden", !isDark);
       }
     }
 
@@ -339,8 +339,8 @@
     const pauseIcon = btn.querySelector("[data-icon-pause]");
     const playIcon = btn.querySelector("[data-icon-play]");
     if (pauseIcon && playIcon) {
-      pauseIcon.hidden = !isPlaying;
-      playIcon.hidden = isPlaying;
+      pauseIcon.toggleAttribute("hidden", !isPlaying);
+      playIcon.toggleAttribute("hidden", isPlaying);
     }
     btn.classList.toggle("is-paused", !isPlaying);
     btn.setAttribute(
@@ -354,17 +354,23 @@
     const playbackBtn = stage.querySelector("[data-playback-toggle]");
     if (!video) return;
 
+    const reqId = (stage._clipReqId || 0) + 1;
+    stage._clipReqId = reqId;
+
     video.pause();
     video.classList.remove("is-playing");
     video.setAttribute("poster", posterUrl);
     if (playbackBtn) playbackBtn.hidden = true;
 
-    if (!clipName) return;
+    if (!clipName) {
+      video.innerHTML = "";
+      video.removeAttribute("src");
+      video.load();
+      return;
+    }
 
     const base = getVideoBase();
     const cacheKey = `${base}/${clipName}`;
-    const reqId = (stage._clipReqId || 0) + 1;
-    stage._clipReqId = reqId;
     if (videoAvailabilityCache.get(cacheKey) === false) return;
 
     video.innerHTML = "";
