@@ -11,7 +11,7 @@
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-vi.jpg",
   "rssPath": "/vi/rss.xml",
   "metaTitle": "NidoOS — Tĩnh tại & Sẵn sàng",
-  "metaDescription": "Không gian làm việc tĩnh tại trên máy tính, miễn phí và không quảng cáo. Văn phòng, AI và mọi thứ cần dùng đã ở sẵn.",
+  "metaDescription": "Hệ điều hành máy tính tĩnh tại, không quảng cáo trên nền Ubuntu 26.04 LTS — hồi sinh laptop & MacBook cũ, sẵn NidoOffice, gửi tệp đa thiết bị và AI do bạn làm chủ.",
   "nav": {
     "homeLabel": "Trang chủ NidoOS",
     "hardware": "Bắt đầu",
@@ -35,57 +35,96 @@
         "id": "desktop",
         "poster": "desktop",
         "label": "Màn hình",
-        "desc": "Gọn gàng ngay từ lần mở đầu. Không quảng cáo, không theo dõi.",
+        "desc": "Gọn gàng ngay từ lần mở đầu. Không quảng cáo, không theo dõi, chạy nhẹ trên cả máy cũ.",
         "alt": "Màn hình NidoOS gọn gàng"
       },
       {
         "id": "office",
         "poster": "nidooffice",
         "label": "NidoOffice",
-        "desc": "Tài liệu, bảng tính, trình chiếu, PDF và AI trong một cửa sổ.",
+        "desc": "Word, Excel, trình chiếu, ký số PDF và AI tài liệu trong một cửa sổ — không phí thuê bao.",
         "alt": "NidoOffice soạn thảo tài liệu kèm trợ lý AI"
       },
       {
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "Dùng Claude, ChatGPT, Gemini hoặc chạy ngay trên máy — bật khi cần.",
+        "desc": "Kết nối Claude, ChatGPT, Gemini hoặc chạy ngoại tuyến xuyên suốt tệp và ứng dụng — tắt hẳn trong một chạm.",
         "alt": "NidoAI kết nối AI đám mây và AI cục bộ"
       },
       {
         "id": "hub",
         "poster": "about",
         "label": "NidoHub",
-        "desc": "Ứng dụng, sao lưu, bảo mật và cập nhật gọn trong một nơi.",
+        "desc": "Kho ứng dụng kiểm duyệt, driver phần cứng, sao lưu, khôi phục và chia sẻ tệp LAN gọn trong một nơi.",
         "alt": "NidoHub quản lý hệ thống và ứng dụng"
       }
     ]
   },
   "everyday": {
-    "title": "Sẵn sàng ngay khi mở máy.",
+    "title": "Đủ đầy cho công việc, nhẹ cho chiếc máy.",
     "items": [
       {
-        "title": "Văn phòng sẵn sàng",
-        "desc": "Tài liệu, bảng tính, trình chiếu, PDF và gõ tiếng Việt đã ở sẵn đó."
+        "title": "Tái sinh chiếc máy bạn đang có",
+        "desc": "Chạy mượt từ 6 GB RAM trên laptop Windows, PC và MacBook Intel cũ — hỗ trợ cài song song an toàn cùng hướng dẫn Wi-Fi & driver trong NidoHub."
       },
       {
-        "title": "AI theo cách của bạn",
-        "desc": "Dùng tài khoản sẵn có hoặc chạy ngay trên máy. Tắt bất cứ lúc nào muốn yên tĩnh."
+        "title": "Làm việc & gửi tệp đa thiết bị",
+        "desc": "NidoOffice mở trọn Word, Excel, trình chiếu và PDF không cần thuê bao; NidoBox gửi tệp LAN sang iPhone, Android, Mac, Windows kèm đọc chữ ảnh ngoại tuyến."
       },
       {
-        "title": "Không thừa thãi",
-        "desc": "Không quảng cáo, không thông báo mời mua, không ứng dụng cài sẵn vô ích."
+        "title": "AI cấp hệ thống do bạn làm chủ",
+        "desc": "Kết nối tài khoản Claude, ChatGPT, Gemini sẵn có hoặc chạy cục bộ ngoại tuyến. Dùng xuyên suốt ứng dụng và tệp tin, hoặc tắt hẳn bất cứ lúc nào."
       },
       {
-        "title": "Lo sẵn việc nền",
-        "desc": "Máy in, chia sẻ tệp, sao lưu và cập nhật tự chạy trong im lặng."
+        "title": "Sạch sẽ, an toàn & dễ khôi phục",
+        "desc": "Không quảng cáo, không thông báo mời mua, không theo dõi mặc định. Bản vá bảo mật Ubuntu LTS chuẩn, sao lưu nhanh và khôi phục độc lập tích hợp sẵn."
+      }
+    ]
+  },
+  "proof": {
+    "title": "Minh bạch ngay từ kiến trúc.",
+    "lead": "Dựa trên những chuẩn mực có thể kiểm chứng, không chỉ là lời hứa.",
+    "metrics": [
+      {
+        "value": "0",
+        "label": "Quảng cáo & theo dõi nền",
+        "detail": "Chỉ bật khi bạn đồng ý"
+      },
+      {
+        "value": "26.04 LTS",
+        "label": "Nền bảo mật Ubuntu LTS",
+        "detail": "APT chuẩn · dễ khôi phục"
+      },
+      {
+        "value": "100%",
+        "label": "Ngoại tuyến hoặc AI của bạn",
+        "detail": "Không bắt buộc tài khoản"
+      }
+    ],
+    "specs": [
+      {
+        "key": "Quyền riêng tư & dữ liệu",
+        "val": "Thống kê và báo lỗi mặc định tắt cho tới khi bạn tự bật. Không quảng cáo, không ứng dụng tài trợ, không theo dõi ngầm."
+      },
+      {
+        "key": "AI theo quyền kiểm soát của bạn",
+        "val": "Kết nối tài khoản Claude, ChatGPT, Gemini sẵn có, chạy mô hình ngoại tuyến ngay trên máy, hoặc tắt hẳn AI bằng một công tắc."
+      },
+      {
+        "key": "Phần cứng & cài song song an toàn",
+        "val": "Hỗ trợ hướng dẫn Wi-Fi, camera và driver đồ họa cho PC phổ thông lẫn MacBook Intel, kèm menu khởi động sạch giữ nguyên Windows hoặc macOS."
+      },
+      {
+        "key": "Cập nhật, khôi phục & phòng máy",
+        "val": "Bản vá bảo mật Ubuntu LTS chuẩn, gói ký GPG, bộ cài kiểm chứng SHA-256, khôi phục hệ thống tích hợp và chế độ tập trung cho gia đình lẫn trường học."
       }
     ]
   },
   "ready": {
     "title": "Trên chính chiếc máy bạn đang dùng.",
-    "sub": "Laptop, PC ở nhà hay MacBook cũ — cài một lần rồi thôi lo chuyện cài đặt.",
-    "cta": "Bắt đầu"
+    "sub": "Laptop, PC ở nhà hay MacBook Intel cũ — dùng thử trực tiếp từ USB hoặc cài song song an toàn.",
+    "cta": "Kiểm tra máy & tải về"
   },
   "hardwarePage": {
     "metaTitle": "Bắt đầu — NidoOS",

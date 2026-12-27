@@ -11,7 +11,7 @@
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
   "metaTitle": "NidoOS — 静谧，且已就绪",
-  "metaDescription": "免费、无广告的静谧桌面。办公与 AI 一切所需，打开即用。",
+  "metaDescription": "基于 Ubuntu 26.04 LTS 的纯净无广告桌面操作系统 — 兼顾旧笔记本与 Intel MacBook，内置 NidoOffice、跨设备局域网快传与由你掌控的 AI。",
   "nav": {
     "homeLabel": "NidoOS 首页",
     "hardware": "开始",
@@ -35,57 +35,96 @@
         "id": "desktop",
         "poster": "desktop",
         "label": "桌面",
-        "desc": "零广告。零追踪。打开即专注。",
+        "desc": "开机即安静专注。零广告、零追踪，旧笔记本与台式机同样轻快。",
         "alt": "纯净 NidoOS 桌面"
       },
       {
         "id": "office",
         "poster": "nidooffice",
         "label": "NidoOffice",
-        "desc": "文档、表格、演示、PDF 与 AI 尽在一个窗口。",
+        "desc": "Word、Excel、演示文稿、PDF 签章与文档 AI 集于一窗 — 无需订阅。",
         "alt": "NidoOffice 文档编辑界面"
       },
       {
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "在任意应用中调用 Claude、ChatGPT、Gemini 或本地 AI。",
+        "desc": "一次连接 Claude、ChatGPT、Gemini 或离线本地 AI，跨应用与文件协作，一键彻底关闭。",
         "alt": "连接云端与本地 AI 的 NidoAI"
       },
       {
         "id": "hub",
         "poster": "about",
         "label": "NidoHub",
-        "desc": "安全、备份、更新与应用安装汇聚一处。",
+        "desc": "精选应用、硬件驱动指引、备份、系统修复与局域网传文件尽在一处。",
         "alt": "NidoHub 系统与应用管理"
       }
     ]
   },
   "everyday": {
-    "title": "开机那一刻，一切都已备好。",
+    "title": "回归操作系统本来的样子。",
     "items": [
       {
-        "title": "办公开箱即用",
-        "desc": "文档、表格、演示、PDF 与日常书写，早已为你准备妥当。"
+        "title": "让手头的旧电脑重获新生",
+        "desc": "6 GB 内存即可流畅运行，适配 Windows 笔记本、台式机与旧款 Intel MacBook — 支持安全双系统及内置 Wi-Fi 与驱动指引。"
       },
       {
-        "title": "AI 由你做主",
-        "desc": "连接已有账号，或直接在本机运行；想安静时随时关闭。"
+        "title": "办公与跨设备互传一步到位",
+        "desc": "内置 NidoOffice 直接处理 Word、Excel、演示与 PDF；NidoBox 支持与 iPhone、Android、Mac、Windows 局域网快传及离线 OCR 识字。"
       },
       {
-        "title": "不多不少",
-        "desc": "没有广告，没有付费弹窗，也没有抢占注意力的多余软件。"
+        "title": "系统级 AI，完全由你做主",
+        "desc": "连接你已有的 Claude、ChatGPT、Gemini 账号，或直接在本机离线运行。跨文件与应用协同，想安静时随时一键关闭。"
       },
       {
-        "title": "后台默默打理",
-        "desc": "打印、文件共享、备份与更新，都在安静中自动完成。"
+        "title": "纯净无扰，自带恢复保障",
+        "desc": "没有广告、没有付费弹窗、默认不追踪。遵循标准 Ubuntu LTS 安全更新，内置便捷备份与独立系统恢复工具。"
+      }
+    ]
+  },
+  "proof": {
+    "title": "从架构出发的透明。",
+    "lead": "依靠可验证的底层机制，而非空洞承诺。",
+    "metrics": [
+      {
+        "value": "0",
+        "label": "广告与后台追踪",
+        "detail": "仅在你同意时开启"
+      },
+      {
+        "value": "26.04 LTS",
+        "label": "Ubuntu LTS 安全底座",
+        "detail": "标准 APT · 可恢复"
+      },
+      {
+        "value": "100%",
+        "label": "离线或自带 AI",
+        "detail": "无需强制登录账号"
+      }
+    ],
+    "specs": [
+      {
+        "key": "隐私与遥测",
+        "val": "诊断与崩溃报告默认保持关闭，仅在你主动开启后生效。零广告、零预装推广软件、零后台画像。"
+      },
+      {
+        "key": "AI 与数据掌控",
+        "val": "可直接连接已有的 Claude、ChatGPT、Gemini 账号，或在本机离线运行模型，随时一键彻底关闭 AI。"
+      },
+      {
+        "key": "硬件兼容与安全双系统",
+        "val": "为常见 PC 与 Intel MacBook 提供 Wi-Fi、摄像头与显卡驱动指引，搭配简洁引导菜单，安全共存 Windows 与 macOS。"
+      },
+      {
+        "key": "更新、恢复与机房场景",
+        "val": "标准 Ubuntu LTS 安全补丁、GPG 签名软件源、SHA-256 镜像校验、内置系统修复，兼顾个人日常与学校机房专注模式。"
       }
     ]
   },
   "ready": {
     "title": "就在你现有的电脑上。",
-    "sub": "笔记本、家用台式机或旧 MacBook — 装一次，从此不必再折腾设置。",
-    "cta": "开始"
+    "sub": "笔记本、家用台式机或旧款 Intel MacBook — 可先用 U 盘免安装体验，或安全安装双系统。",
+    "cta": "查看机型并下载"
   },
   "hardwarePage": {
     "metaTitle": "开始使用 — NidoOS",

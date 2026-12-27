@@ -11,7 +11,7 @@
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
   "metaTitle": "NidoOS — Calm, and ready",
-  "metaDescription": "A calm, ad-free desktop where your office tools, AI, and everyday essentials are already ready.",
+  "metaDescription": "A calm, ad-free desktop OS on Ubuntu 26.04 LTS — built for older laptops and PCs, with NidoOffice, cross-device LAN file sharing, and AI strictly on your terms.",
   "nav": {
     "homeLabel": "NidoOS home",
     "hardware": "Get started",
@@ -35,57 +35,96 @@
         "id": "desktop",
         "poster": "desktop",
         "label": "Desktop",
-        "desc": "Quiet from the first moment. No ads, no tracking.",
+        "desc": "Quiet from the first moment. Zero ads, zero tracking, light on older laptops and PCs.",
         "alt": "Calm NidoOS desktop"
       },
       {
         "id": "office",
         "poster": "nidooffice",
         "label": "NidoOffice",
-        "desc": "Documents, sheets, slides, PDF, and AI in one window.",
+        "desc": "Word, Excel, slides, PDF signing, and document AI in one fast app — no subscription.",
         "alt": "NidoOffice editing documents with built-in AI"
       },
       {
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "Use Claude, ChatGPT, Gemini, or run privately on your device — only when you want it.",
+        "desc": "Connect Claude, ChatGPT, or Gemini once, or run offline across files and apps — turn off in one switch.",
         "alt": "NidoAI connected to cloud and local AI"
       },
       {
         "id": "hub",
         "poster": "about",
         "label": "NidoHub",
-        "desc": "Apps, backups, security, and updates quietly in one place.",
+        "desc": "Curated apps, hardware drivers, backups, recovery, and LAN file sharing neatly in one place.",
         "alt": "NidoHub system controls and apps"
       }
     ]
   },
   "everyday": {
-    "title": "Ready from the moment it wakes.",
+    "title": "Built like an operating system should be.",
     "items": [
       {
-        "title": "Office, ready",
-        "desc": "Documents, spreadsheets, slides, PDFs, and everyday writing are already waiting."
+        "title": "Revive the computer you own",
+        "desc": "Runs smoothly from 6 GB RAM on Windows laptops, desktop PCs, and older Intel MacBooks — with safe dual-boot and guided Wi-Fi & driver setup."
       },
       {
-        "title": "AI on your terms",
-        "desc": "Bring an account you already use, or run right on your computer. Turn it off anytime."
+        "title": "Work & share across devices",
+        "desc": "NidoOffice handles Word, Excel, slides, and PDFs out of the box; NidoBox sends files over LAN to iPhone, Android, Mac, and Windows plus offline OCR."
       },
       {
-        "title": "Nothing extra",
-        "desc": "No ads, no upgrade nags, no preloaded apps competing for your attention."
+        "title": "System AI, on your terms",
+        "desc": "Bring your existing Claude, ChatGPT, or Gemini account, or run locally offline. Works across apps and files — or switch AI completely off anytime."
       },
       {
-        "title": "Quietly handled",
-        "desc": "Printers, file sharing, backups, and updates take care of themselves in the background."
+        "title": "Zero noise, built to recover",
+        "desc": "No ads, no upgrade nags, no default tracking. Standard Ubuntu LTS security patches, one-click backups, and independent system recovery built in."
+      }
+    ]
+  },
+  "proof": {
+    "title": "Transparent by design.",
+    "lead": "Built on verifiable fundamentals instead of promises.",
+    "metrics": [
+      {
+        "value": "0",
+        "label": "Ads & background tracking",
+        "detail": "Opt-in privacy only"
+      },
+      {
+        "value": "26.04 LTS",
+        "label": "Ubuntu LTS security base",
+        "detail": "Standard APT · reversible"
+      },
+      {
+        "value": "100%",
+        "label": "Offline or your own AI",
+        "detail": "No account required"
+      }
+    ],
+    "specs": [
+      {
+        "key": "Privacy & telemetry",
+        "val": "Diagnostics and crash reports stay off until you opt in. Zero ads, zero sponsored apps, zero background profiling."
+      },
+      {
+        "key": "AI & data control",
+        "val": "Use your existing Claude, ChatGPT, or Gemini account, run models locally on your machine, or turn AI completely off in one switch."
+      },
+      {
+        "key": "Hardware & safe dual-boot",
+        "val": "Guided Wi-Fi, camera, and GPU drivers for everyday PCs and Intel MacBooks, with a clean boot picker that keeps Windows and macOS intact."
+      },
+      {
+        "key": "Updates, recovery & labs",
+        "val": "Standard Ubuntu LTS security updates, GPG-signed packages, SHA-256 verified installers, built-in recovery, and distraction-free modes for home or classrooms."
       }
     ]
   },
   "ready": {
     "title": "On the computer you already have.",
-    "sub": "A laptop, home PC, or older MacBook — set it up once and stop thinking about setup.",
-    "cta": "Get started"
+    "sub": "Laptop, home PC, or older Intel MacBook — try live from USB or install alongside your current OS.",
+    "cta": "Check device & download"
   },
   "hardwarePage": {
     "metaTitle": "Get started — NidoOS",

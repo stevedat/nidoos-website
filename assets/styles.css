@@ -674,10 +674,103 @@ a:hover {
   color: var(--ink-soft);
 }
 
+/* Moment 2B — EDITORIAL PROOF & ARCHITECTURE SPEC (Airbnb-calm hairline rhythm) */
+.proof-section {
+  padding: 88px 0 84px;
+  background: var(--bg);
+}
+
+.proof-inner {
+  max-width: 980px;
+}
+
+.proof-lead {
+  margin: 0 auto 40px;
+  text-align: center;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  max-width: 54ch;
+  text-wrap: balance;
+}
+
+.proof-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.proof-card {
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.proof-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--accent);
+}
+
+.proof-label {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.proof-detail {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.spec-list {
+  margin: 36px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 16px 28px;
+  padding: 20px 8px;
+  align-items: baseline;
+}
+
+.spec-row + .spec-row {
+  border-top: 1px solid var(--border);
+}
+
+.spec-key {
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.spec-val {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
 /* Moment 3 — QUIET HANDOFF (Subtle lower mist glow) */
 .ready-section {
   position: relative;
-  padding: 96px 0 120px;
+  padding: 88px 0 116px;
+  background: var(--band-tint);
+  border-top: 1px solid var(--border);
   overflow-x: clip;
 }
 
@@ -1435,6 +1528,25 @@ a:hover {
     grid-template-columns: 1fr;
     gap: 24px;
     margin-top: 32px;
+  }
+
+  .proof-section {
+    padding: 56px 0 58px;
+  }
+
+  .proof-strip {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .proof-card {
+    padding: 20px;
+  }
+
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 18px 4px;
   }
 
   .ready-section {

@@ -676,6 +676,15 @@
           el,
           delay: i * 65,
         })),
+        { el: document.querySelector(".proof-inner > .quiet-heading"), delay: 0 },
+        ...Array.from(document.querySelectorAll(".proof-card")).map((el, i) => ({
+          el,
+          delay: i * 65,
+        })),
+        ...Array.from(document.querySelectorAll(".spec-row")).map((el, i) => ({
+          el,
+          delay: i * 55,
+        })),
         { el: document.querySelector(".ready-inner"), delay: 0 },
         { el: document.querySelector(".hw-stage"), delay: 0 },
         ...Array.from(document.querySelectorAll(".hw-step")).map((el, i) => ({

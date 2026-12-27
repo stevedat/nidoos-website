@@ -276,6 +276,23 @@ def render_home_page(loc: dict, all_locales: list[dict]) -> str:
         for item in everyday["items"]
     )
 
+    proof = loc["proof"]
+    proof_metrics_html = "\n".join(
+        f"""          <div class="proof-card">
+            <div class="proof-num">{esc(m['value'])}</div>
+            <div class="proof-label">{esc(m['label'])}</div>
+            <div class="proof-detail">{esc(m['detail'])}</div>
+          </div>"""
+        for m in proof["metrics"]
+    )
+    proof_specs_html = "\n".join(
+        f"""          <div class="spec-row">
+            <dt class="spec-key">{esc(s['key'])}</dt>
+            <dd class="spec-val">{esc(s['val'])}</dd>
+          </div>"""
+        for s in proof["specs"]
+    )
+
     json_ld = ""
     if lang == "en":
         json_ld = f"""
@@ -382,6 +399,21 @@ def render_home_page(loc: dict, all_locales: list[dict]) -> str:
         <ul class="everyday-grid">
 {everyday_items_html}
         </ul>
+      </div>
+    </section>
+
+    <section class="proof-section" id="proof">
+      <div class="wrap proof-inner">
+        <h2 class="quiet-heading">{esc(proof['title'])}</h2>
+        <p class="proof-lead">{esc(proof['lead'])}</p>
+
+        <div class="proof-strip">
+{proof_metrics_html}
+        </div>
+
+        <dl class="spec-list">
+{proof_specs_html}
+        </dl>
       </div>
     </section>
 

@@ -11,7 +11,7 @@
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
   "metaTitle": "NidoOS — Calme, et déjà prêt",
-  "metaDescription": "Un bureau apaisé et sans publicité. Bureautique, IA et essentiels sont déjà prêts.",
+  "metaDescription": "Un système de bureau calme et sans publicité basé sur Ubuntu 26.04 LTS — pensé pour prolonger PC et anciens MacBook, avec NidoOffice, partage LAN et IA sous votre contrôle.",
   "nav": {
     "homeLabel": "Accueil NidoOS",
     "hardware": "Commencer",
@@ -35,57 +35,96 @@
         "id": "desktop",
         "poster": "desktop",
         "label": "Bureau",
-        "desc": "Zéro pub. Zéro pistage. Ouvrez et concentrez-vous.",
+        "desc": "Calme dès la première seconde. Zéro pub, zéro pistage, léger même sur un ancien PC.",
         "alt": "Bureau NidoOS apaisé"
       },
       {
         "id": "office",
         "poster": "nidooffice",
         "label": "NidoOffice",
-        "desc": "Textes, tableaux, diapos, PDF et IA dans une seule fenêtre.",
+        "desc": "Word, Excel, diapos, signature PDF et IA documentaire dans une seule app — sans abonnement.",
         "alt": "NidoOffice avec IA intégrée"
       },
       {
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "Claude, ChatGPT, Gemini ou IA locale dans chaque app.",
+        "desc": "Connectez Claude, ChatGPT, Gemini ou une IA locale hors ligne dans tout le système — désactivable en un geste.",
         "alt": "NidoAI connecté au cloud et en local"
       },
       {
         "id": "hub",
         "poster": "about",
         "label": "NidoHub",
-        "desc": "Sécurité, sauvegardes, mises à jour et apps réunies.",
+        "desc": "Applications vérifiées, pilotes matériel, sauvegardes, récupération et partage LAN réunis au même endroit.",
         "alt": "NidoHub contrôle système et apps"
       }
     ]
   },
   "everyday": {
-    "title": "Prêt dès le réveil.",
+    "title": "Ce qu’un système d’exploitation devrait offrir.",
     "items": [
       {
-        "title": "Bureautique prête",
-        "desc": "Textes, tableaux, diapos, PDF et écriture sont déjà en place."
+        "title": "Prolongez votre ordinateur actuel",
+        "desc": "Fluide dès 6 Go de RAM sur PC portables Windows, fixes et anciens MacBook Intel — avec double démarrage sûr et configuration Wi-Fi et pilotes guidée."
       },
       {
-        "title": "L'IA selon vos envies",
-        "desc": "Utilisez votre compte actuel ou en local. Désactivable à tout moment."
+        "title": "Travaillez et partagez entre appareils",
+        "desc": "NidoOffice ouvre Word, Excel, diapos et PDF sans abonnement ; NidoBox envoie vos fichiers en réseau local vers iPhone, Android, Mac et Windows avec OCR hors ligne."
       },
       {
-        "title": "Rien de superflu",
-        "desc": "Zéro publicité, zéro relance, aucune application inutile."
+        "title": "L’IA système, selon vos règles",
+        "desc": "Connectez votre compte Claude, ChatGPT ou Gemini, ou utilisez un modèle local hors ligne. Coupez totalement l’IA à tout moment d’un seul interrupteur."
       },
       {
-        "title": "Géré en silence",
-        "desc": "Imprimantes, partage de fichiers, sauvegardes et mises à jour suivent tout seuls."
+        "title": "Sans bruit, pensé pour durer",
+        "desc": "Zéro publicité, zéro relance, zéro télémétrie par défaut. Correctifs Ubuntu LTS officiels, sauvegardes rapides et récupération indépendante intégrée."
+      }
+    ]
+  },
+  "proof": {
+    "title": "Transparent par conception.",
+    "lead": "Fondé sur des garanties vérifiables, pas de simples promesses.",
+    "metrics": [
+      {
+        "value": "0",
+        "label": "Pub et pistage en arrière-plan",
+        "detail": "Uniquement avec votre accord"
+      },
+      {
+        "value": "26.04 LTS",
+        "label": "Base de sécurité Ubuntu LTS",
+        "detail": "APT standard · réversible"
+      },
+      {
+        "value": "100%",
+        "label": "Hors ligne ou votre propre IA",
+        "detail": "Aucun compte requis"
+      }
+    ],
+    "specs": [
+      {
+        "key": "Confidentialité & télémétrie",
+        "val": "Diagnostics et rapports d’erreur restent désactivés tant que vous ne les activez pas. Zéro publicité, zéro app sponsorisée, zéro profilage."
+      },
+      {
+        "key": "Contrôle de l’IA et des données",
+        "val": "Connectez votre compte Claude, ChatGPT ou Gemini, exécutez des modèles locaux sur votre machine ou coupez totalement l’IA d’un interrupteur."
+      },
+      {
+        "key": "Matériel & double démarrage sûr",
+        "val": "Pilotes Wi-Fi, caméra et carte graphique guidés pour PC courants et MacBook Intel, avec un sélecteur de démarrage propre respectant Windows et macOS."
+      },
+      {
+        "key": "Mises à jour, récupération & écoles",
+        "val": "Correctifs Ubuntu LTS officiels, paquets signés GPG, images vérifiées SHA-256, récupération intégrée et modes sans distraction pour la maison ou les salles de cours."
       }
     ]
   },
   "ready": {
-    "title": "Sur l'ordinateur que vous avez déjà.",
-    "sub": "Portable, PC familial ou ancien MacBook — installez-le une fois et oubliez la technique.",
-    "cta": "Commencer"
+    "title": "Sur l’ordinateur que vous avez déjà.",
+    "sub": "PC portable, fixe ou ancien MacBook Intel — essayez en direct depuis une clé USB ou installez à côté de votre système.",
+    "cta": "Vérifier l’appareil et télécharger"
   },
   "hardwarePage": {
     "metaTitle": "Commencer — NidoOS",

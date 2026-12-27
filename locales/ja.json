@@ -11,7 +11,7 @@
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
   "metaTitle": "NidoOS — 静かで、すぐ使える",
-  "metaDescription": "広告ゼロの静かなデスクトップ。オフィスもAIも、開いた瞬間から使えます。",
+  "metaDescription": "Ubuntu 26.04 LTSベースの静かで広告のないデスクトップOS。古いPCやMacBookにも対応し、NidoOffice、LANファイル共有、自分で選べるAIを標準搭載。",
   "nav": {
     "homeLabel": "NidoOS ホーム",
     "hardware": "はじめる",
@@ -35,57 +35,96 @@
         "id": "desktop",
         "poster": "desktop",
         "label": "デスクトップ",
-        "desc": "広告ゼロ。追跡ゼロ。開いてすぐ集中。",
+        "desc": "最初から静かで軽快。広告ゼロ、追跡ゼロ、少し古いPCでも快適。",
         "alt": "静かな NidoOS デスクトップ"
       },
       {
         "id": "office",
         "poster": "nidooffice",
         "label": "NidoOffice",
-        "desc": "文書・表計算・スライド・PDF・AIをひとつの画面で。",
+        "desc": "Word、Excel、スライド、PDF署名、文書AIを1つのアプリで。サブスク不要。",
         "alt": "NidoOffice の編集画面"
       },
       {
         "id": "ai",
         "poster": "nidohub-ai",
         "label": "NidoAI",
-        "desc": "Claude・ChatGPT・Gemini・ローカルAIをどのアプリでも。",
+        "desc": "Claude・ChatGPT・GeminiやローカルAIをアプリ横断で活用。スイッチ1つで完全オフ。",
         "alt": "クラウドとローカルAIをつなぐ NidoAI"
       },
       {
         "id": "hub",
         "poster": "about",
         "label": "NidoHub",
-        "desc": "セキュリティ、バックアップ、更新、アプリ管理を一か所で。",
+        "desc": "厳選アプリ、ドライバ案内、バックアップ、復旧、LAN共有を1か所に集約。",
         "alt": "NidoHub 管理画面"
       }
     ]
   },
   "everyday": {
-    "title": "開いた瞬間から、もう準備完了。",
+    "title": "OS本来のあるべき姿を、シンプルに。",
     "items": [
       {
-        "title": "オフィスが最初から",
-        "desc": "文書、表計算、スライド、PDF、文字入力まで最初から揃っています。"
+        "title": "手元のPCを長く活かす",
+        "desc": "6 GB RAMから軽快に動作。Windowsノート、PC、旧Intel MacBookに対応し、安全なデュアルブートとWi-Fi・ドライバ案内を備えます。"
       },
       {
-        "title": "AIはあなたのペースで",
-        "desc": "お使いのアカウントでも、端末内でも。静かにしたい時はいつでもオフに。"
+        "title": "仕事もデバイス間共有も標準で",
+        "desc": "NidoOfficeでWord・Excel・スライド・PDFをすぐ編集。NidoBoxでiPhone、Android、Mac、WindowsへLAN高速共有やオフラインOCRも行えます。"
       },
       {
-        "title": "余計なものなし",
-        "desc": "広告も、購入の催促も、気を取られる不要なアプリもありません。"
+        "title": "自分のルールで使えるOS標準AI",
+        "desc": "既存のClaude、ChatGPT、Geminiアカウントを接続するか、端末内でオフライン実行。不要なときはいつでも完全にオフにできます。"
       },
       {
-        "title": "裏側はおまかせ",
-        "desc": "印刷、ファイル共有、バックアップ、更新は静かに自動で整います。"
+        "title": "ノイズなし、安心の復旧設計",
+        "desc": "広告も購入促進も既定の追跡もなし。標準のUbuntu LTSセキュリティ更新、ワンクリックバックアップ、独立したシステム復旧を内蔵。"
+      }
+    ]
+  },
+  "proof": {
+    "title": "設計から透明。",
+    "lead": "約束ではなく、検証できる仕組みで支えています。",
+    "metrics": [
+      {
+        "value": "0",
+        "label": "広告・バックグラウンド追跡",
+        "detail": "同意なしの送信なし"
+      },
+      {
+        "value": "26.04 LTS",
+        "label": "Ubuntu LTS セキュリティ基盤",
+        "detail": "標準 APT・復旧可能"
+      },
+      {
+        "value": "100%",
+        "label": "オフラインでも自分のAIでも",
+        "detail": "アカウント不要"
+      }
+    ],
+    "specs": [
+      {
+        "key": "プライバシーと診断",
+        "val": "診断データやクラッシュ報告は、明示的に有効にするまで既定でオフ。広告、スポンサーアプリ、バックグラウンド追跡は一切ありません。"
+      },
+      {
+        "key": "AIとデータの主導権",
+        "val": "手元のClaude・ChatGPT・Geminiアカウントを接続するか、ローカルモデルを実行。スイッチ1つでAIを完全に停止できます。"
+      },
+      {
+        "key": "ハードウェアと安全なデュアルブート",
+        "val": "一般PCやIntel MacBook向けにWi-Fi・カメラ・GPUドライバを案内。WindowsやmacOSを壊さない静かなブート選択を備えます。"
+      },
+      {
+        "key": "更新・復旧・教室利用",
+        "val": "標準のUbuntu LTSセキュリティ更新、GPG署名パッケージ、SHA-256検証済みISO、内蔵リカバリ、家庭や実習室向けの集中モードに対応。"
       }
     ]
   },
   "ready": {
-    "title": "今お使いのパソコンで。",
-    "sub": "ノートPCも、家のデスクトップも、古いMacBookも。一度入れれば、設定に悩むことはありません。",
-    "cta": "はじめる"
+    "title": "今お使いのパソコンで、そのまま。",
+    "sub": "ノートPC、自宅PC、旧Intel MacBookまで — USBから試すか、既存OSと安全に共存できます。",
+    "cta": "対応機種を見てダウンロード"
   },
   "hardwarePage": {
     "metaTitle": "はじめる — NidoOS",
