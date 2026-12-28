@@ -330,7 +330,7 @@
   function getVideoBase() {
     const attr = document.body.getAttribute("data-video-base");
     if (attr) return attr.replace(/\/$/, "");
-    return `https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/web-media/v1/${resolveMediaLang()}`;
+    return `https://downloads.nido-holdings.com/web-media/v2/${resolveMediaLang()}`;
   }
 
   function updatePlaybackButton(stage, isPlaying) {

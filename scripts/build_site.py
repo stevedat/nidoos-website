@@ -29,6 +29,8 @@ HELP_DATA_PATH = ROOT / "data" / "help.json"
 
 REPO_URL = "https://github.com/stevedat/Nido_OS"
 SITE_URL = "https://nidoos.nido-holdings.com"
+PRESS_KIT_VI_URL = "https://downloads.nido-holdings.com/press/NidoOS-MediaKit-v1.0.0-VI.zip"
+PRESS_KIT_EN_URL = "https://downloads.nido-holdings.com/press/NidoOS-MediaKit-v1.0.0-EN.zip"
 PRESS_KIT_URL = "https://downloads.nido-holdings.com/press/NidoOS-PressKit-v1.0.0.zip"
 
 LANG_ORDER = ("en", "vi", "ja", "ko", "zh", "de", "fr", "es")
@@ -55,7 +57,7 @@ RELEASE = {
     },
     "checksums_url": "https://downloads.nido-holdings.com/releases/v1.0.0/SHA256SUMS.txt",
     "release_manifest_url": "https://downloads.nido-holdings.com/releases/v1.0.0/release-manifest.json",
-    "video_base": "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/web-media/v1",
+    "video_base": "https://downloads.nido-holdings.com/web-media/v2",
 }
 
 
@@ -287,6 +289,7 @@ def build_footer(loc: dict, *, page_kind: str, help_data: dict | None = None) ->
         if page_kind == "help"
         else f'          <a href="{esc(help_path_for(lang))}">{esc(help_nav_label)}</a>\n'
     )
+    press_href = PRESS_KIT_VI_URL if lang == "vi" else PRESS_KIT_EN_URL
     return f"""  <footer class="footer">
     <div class="wrap">
       <div class="footer-row">
@@ -294,7 +297,7 @@ def build_footer(loc: dict, *, page_kind: str, help_data: dict | None = None) ->
         <nav class="footer-links" aria-label="Footer">
 {hw_link}{help_link}          <a href="{REPO_URL}/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
           <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="{PRESS_KIT_URL}">Press Kit</a>
+          <a href="{press_href}">Press Kit</a>
           <a href="/llms.txt">llms.txt</a>
           <a href="{REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">{esc(ft['license'])}</a>
         </nav>
@@ -1123,7 +1126,9 @@ def render_llms_txt(help_data: dict, hardware: dict) -> str:
         "- Signed APT Repository: https://apt.nido-holdings.com",
         f"- Public ISO Builder & Issue Tracker: {REPO_URL}",
         f"- Community Forum (GitHub Discussions): {REPO_URL}/discussions",
-        f"- Press Kit (logos, wallpapers, fact sheets, infographics): {PRESS_KIT_URL}",
+        f"- Media Kit — English (logos, wallpapers, screenshots, videos, infographics, fact sheet): {PRESS_KIT_EN_URL}",
+        f"- Media Kit — Tiếng Việt (logo, hình nền, ảnh, video, infographic, tờ thông tin): {PRESS_KIT_VI_URL}",
+        f"- Combined Bilingual Press Kit: {PRESS_KIT_URL}",
         "- Privacy-First Telemetry Stats (Aggregate Zero-PII): https://telemetry.nido-holdings.com/v1/os/stats",
         "",
         "## Hardware Highlights",
