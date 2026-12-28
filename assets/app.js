@@ -5,23 +5,23 @@
 
   const state = {
     arch: "amd64",
-    releaseId: "v0.2.1",
-    version: "0.2.1",
+    releaseId: "v1.0.0",
+    version: "1.0.0",
     ubuntuVersion: "26.04",
-    checksumsUrl: "https://downloads.nido-holdings.com/releases/v0.2.1/SHA256SUMS.txt",
-    manifestUrl: "https://downloads.nido-holdings.com/releases/v0.2.1/release-manifest.json",
+    checksumsUrl: "https://downloads.nido-holdings.com/releases/v1.0.0/SHA256SUMS.txt",
+    manifestUrl: "https://downloads.nido-holdings.com/releases/v1.0.0/release-manifest.json",
     artifacts: {
       amd64: {
-        url: "https://downloads.nido-holdings.com/releases/v0.2.1/NidoOS-desktop-amd64.iso",
-        sizeBytes: 4707178496,
-        sha256: "38119b6d99d8577af817f8388fb513526ae0a3a804143f6e245f1022b821b4a8",
-        pkgManifestUrl: "https://downloads.nido-holdings.com/releases/v0.2.1/NidoOS-desktop-amd64.manifest",
+        url: "https://downloads.nido-holdings.com/releases/v1.0.0/NidoOS-desktop-amd64.iso",
+        sizeBytes: 4707194880,
+        sha256: "033c3012efd673ef174b74d8595d90652fa5b358da87f6ff694943240eea8dab",
+        pkgManifestUrl: "https://downloads.nido-holdings.com/releases/v1.0.0/NidoOS-desktop-amd64.manifest",
       },
       arm64: {
-        url: "https://downloads.nido-holdings.com/releases/v0.2.1/NidoOS-desktop-arm64.iso",
-        sizeBytes: 3091062784,
-        sha256: "f0242ff5133f603865f3c7b9b5eb3730176feff6d2ab4c6dbf71ee79fb1094de",
-        pkgManifestUrl: "https://downloads.nido-holdings.com/releases/v0.2.1/NidoOS-desktop-arm64.manifest",
+        url: "https://downloads.nido-holdings.com/releases/v1.0.0/NidoOS-desktop-arm64.iso",
+        sizeBytes: 3091066880,
+        sha256: "38336910caac050b89d9020ff2dac600b87ea0dc185af6c4d381a2f304e2cb50",
+        pkgManifestUrl: "https://downloads.nido-holdings.com/releases/v1.0.0/NidoOS-desktop-arm64.manifest",
       },
     },
   };
