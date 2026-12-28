@@ -171,6 +171,7 @@ def build_head(
 
     turnstile_head = (
         '\n  <link rel="preconnect" href="https://challenges.cloudflare.com" />'
+        '\n  <script>window.onNidoHelpTurnstileLoad=function(){window.__nidoTurnstileLoaded=true;if(typeof window.__nidoMountTurnstile==="function"){window.__nidoMountTurnstile();}};</script>'
         '\n  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onNidoHelpTurnstileLoad&render=explicit" async defer></script>'
         if page_kind == "help"
         else ""

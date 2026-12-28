@@ -3,11 +3,6 @@
 
   const LATEST_JSON_URL = "https://downloads.nido-holdings.com/latest.json";
 
-  let onTurnstileReady = null;
-  window.onNidoHelpTurnstileLoad = function () {
-    if (typeof onTurnstileReady === "function") onTurnstileReady();
-  };
-
   const state = {
     arch: "amd64",
     releaseId: "v1.0.0",
@@ -1055,8 +1050,8 @@
         });
       };
 
-      onTurnstileReady = () => mountTurnstile(false);
-      if (window.turnstile && typeof window.turnstile.render === "function") {
+      window.__nidoMountTurnstile = () => mountTurnstile(false);
+      if (window.__nidoTurnstileLoaded || (window.turnstile && typeof window.turnstile.render === "function")) {
         mountTurnstile(false);
       }
 
