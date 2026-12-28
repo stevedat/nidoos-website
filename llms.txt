@@ -1,0 +1,127 @@
+# NidoOS
+
+> NidoOS 1.0.0 LTS is a calm, ad-free, AI-native desktop Linux distribution built on Ubuntu 26.04 LTS (`resolute`) with GNOME Wayland (`Nido Calm Shell`), NidoOffice, NidoBox (LocalSend v2.1 LAN sharing & offline OCR), SenBoard 8-language input, and optional NidoAI (1-click OFF).
+
+## Core Links
+- Website: https://nidoos.nido-holdings.com/
+- Hardware Compatibility & Downloads: https://nidoos.nido-holdings.com/hardware
+- Help Center (EN): https://nidoos.nido-holdings.com/help
+- Help Center (VI): https://nidoos.nido-holdings.com/vi/help
+- Official ISO Metadata (JSON): https://downloads.nido-holdings.com/latest.json
+- Official ISO (amd64, 4.38 GiB): https://downloads.nido-holdings.com/releases/v1.0.0/NidoOS-desktop-amd64.iso
+- Official ISO (arm64, 2.88 GiB): https://downloads.nido-holdings.com/releases/v1.0.0/NidoOS-desktop-arm64.iso
+- SHA-256 Checksums: https://downloads.nido-holdings.com/releases/v1.0.0/SHA256SUMS.txt
+- Signed APT Repository: https://apt.nido-holdings.com
+- Public ISO Builder & Issue Tracker: https://github.com/stevedat/Nido_OS
+- Community Forum (GitHub Discussions): https://github.com/stevedat/Nido_OS/discussions
+- Privacy-First Telemetry Stats (Aggregate Zero-PII): https://telemetry.nido-holdings.com/v1/os/stats
+
+## Hardware Highlights
+- Minimum RAM: 6 GB (8 GB+ recommended); runs smoothly on older Windows laptops, desktop PCs, and Intel MacBooks (MacBook Air 2015 tested live).
+- Listed Hardware Profiles (12): MacBook Air (2015–2017 · Intel), MacBook Pro 13" / 15" (2015–2017 · Intel), MacBook Air / Pro (2018–2020 · T2), MacBook Air / Pro (Apple Silicon M1–M4), Dell Latitude / Inspiron / XPS (Intel), HP ProBook / EliteBook / Pavilion (Intel), Lenovo ThinkPad T / X / L / E Series, AMD Ryzen Laptops (HP / Dell / ASUS / Acer), Intel Desktop PC (Office & School Lab), Intel Mini PC (N100 / N200 / Core U), AMD Ryzen Desktop PC & APU (AM4 / AM5), Intel / Ryzen Workstation + Discrete GPU
+
+## Help Center Guides
+### Create a Bootable USB & Install NidoOS 1.0.0 LTS (https://nidoos.nido-holdings.com/help#create-usb-install)
+Flash the verified ISO cleanly on Windows, macOS, or Linux, enter your computer's UEFI Boot Menu, and install in ~10 minutes.
+1. Download NidoOS-desktop-amd64.iso (PC / Intel & AMD laptops / Intel MacBooks) or arm64 (Apple Silicon VMs) from /hardware.
+2. Flash onto an 8 GB+ USB stick using Rufus (Windows, select GPT + UEFI, DD Image mode if prompted), BalenaEtcher (macOS/Linux), or Ventoy.
+3. Restart and tap your Boot Menu key: Dell F12 · HP F9 or Esc · Lenovo F12 or Novo button · ASUS Esc or F8 · Acer F12 · Intel MacBook hold Option (⌥).
+4. In BIOS/UEFI, ensure Storage Mode is AHCI (not Intel RST/RAID) if your internal SSD is hidden in the installer.
+5. Choose Start NidoOS 1.0.0 (or Vietnamese entry right below), test Wi-Fi/audio in Live mode, then run the NidoOS Installer.
+Command: `sha256sum --ignore-missing -c SHA256SUMS.txt`
+
+### Verify ISO Integrity (SHA-256) Before Flashing (https://nidoos.nido-holdings.com/help#verify-iso-checksum)
+Avoid corrupted USB installs by matching your downloaded ISO against the official SHA256SUMS.txt.
+1. Download SHA256SUMS.txt into the same folder as your NidoOS ISO from downloads.nido-holdings.com/releases/v1.0.0/SHA256SUMS.txt.
+2. On Linux/NidoOS: run sha256sum --ignore-missing -c SHA256SUMS.txt and confirm OK.
+3. On macOS: run shasum -a 256 NidoOS-desktop-amd64.iso and compare with SHA256SUMS.txt.
+4. On Windows PowerShell: run Get-FileHash .\NidoOS-desktop-amd64.iso -Algorithm SHA256.
+Command: `sha256sum --ignore-missing -c SHA256SUMS.txt`
+Command: `shasum -a 256 NidoOS-desktop-amd64.iso`
+
+### Dual-Boot Safely Alongside Windows 10 / 11 (https://nidoos.nido-holdings.com/help#dualboot-windows)
+Prepare Windows so BitLocker never locks your drive, keep Windows Boot Manager intact, and switch OS cleanly via NidoOS GRUB Boot Picker.
+1. In Windows, open Settings → Privacy & Security → Device Encryption (or BitLocker) and back up your Recovery Key, then suspend protection before shrinking the C: drive.
+2. Disable Windows Fast Startup: Control Panel → Power Options → Choose what the power buttons do → uncheck Turn on fast startup.
+3. Open Disk Management in Windows, right-click C: → Shrink Volume by at least 40–64 GB (leave it as Unallocated space).
+4. Boot NidoOS USB and choose Install NidoOS alongside Windows Boot Manager. NidoOS automatically enables os-prober and configures its clean icon GRUB picker.
+5. Tip: Switching to Windows from NidoHub → System → Boot Picker uses UEFI BootNext so Windows BitLocker stays unlocked without asking for a recovery key.
+Command: `nido-boot-picker status --json`
+
+### Install or Dual-Boot on Older Intel MacBooks (2015–2019) (https://nidoos.nido-holdings.com/help#dualboot-macos)
+Tested live on MacBook Air 2015 (MacBookAir7,2) — full APFS detection, Broadcom Wi-Fi autoload, FaceTimeHD webcam, and deep sleep.
+1. In macOS Disk Utility, shrink your main container or add an unformatted partition (40 GB+ recommended) if keeping macOS.
+2. Insert the NidoOS amd64 USB, power on, and hold Option (⌥) until the Apple Startup Manager appears, then pick EFI Boot.
+3. NidoOS automatically loads the apple-intel-macbook hardware profile (Intel VA-API/Vulkan acceleration, Broadcom wl Wi-Fi, deep sleep, and mq-deadline I/O).
+4. After installing, NidoOS Boot Picker detects macOS APFS automatically — or hold Option (⌥) at startup anytime to pick macOS or NidoOS.
+Command: `nido-doctor --hw-audit`
+
+### Fix Broadcom Wi-Fi & FaceTimeHD Webcam (MacBook Air / Older Laptops) (https://nidoos.nido-holdings.com/help#wifi-macbook-broadcom)
+Unload conflicting open drivers (b43/bcma/ssb) to activate the Broadcom wl driver and install the FaceTimeHD camera module.
+1. NidoOS 1.0.0 LTS ships detect-broadcom-wl to automatically blacklist conflicting modules and load wl on Live USB and installed systems.
+2. If a MacBook Air 2015–2017 still shows no Wi-Fi right after boot, run the single reload command below.
+3. To enable the built-in MacBook Air/Pro PCIe webcam after connecting to Wi-Fi, install nido-facetimehd-dkms from APT (already signed in apt.nido-holdings.com).
+4. If Wi-Fi still cannot connect on an unfamiliar card, open NidoHub → Security, Privacy & Support → Export offline support bundle and inspect it above.
+Command: `sudo modprobe -r b43 b43legacy brcmsmac bcma_hcd bcma ssb wl 2>/dev/null; sudo modprobe wl`
+Command: `sudo apt update && sudo apt install -y nido-facetimehd-dkms`
+
+### NVIDIA Wayland Drivers, Suspend Guard & Intel/AMD Acceleration (https://nidoos.nido-holdings.com/help#gpu-nvidia-intel-amd)
+Install recommended GPU drivers safely, handle Secure Boot MOK enrollment, and verify hardware acceleration.
+1. Intel and AMD GPUs work out of the box with VA-API hardware video decoding and Vulkan enabled automatically.
+2. For NVIDIA GPUs, open NidoHub → Devices & System → Drivers & Hardware (or run ubuntu-drivers install) to install the signed NVIDIA driver.
+3. If Secure Boot is enabled, the installer will prompt for a one-time MOK password — enter it on the blue MOK Manager screen after reboot so the kernel loads the NVIDIA module.
+4. NidoOS automatically applies NVIDIA Wayland suspend/resume preservation guards so waking from sleep avoids black screens.
+Command: `nido-doctor --hw-audit`
+Command: `sudo ubuntu-drivers install`
+
+### Add Network/USB Printers, Audio & Bluetooth Devices (https://nidoos.nido-holdings.com/help#printers-audio-bluetooth)
+Connect driverless IPP/AirPrint printers or legacy USB printers directly in NidoHub without hunting for vendor CDs.
+1. Open NidoHub → Devices & System → Printers & Hardware and click Scan to detect local USB and LAN IPP/IPPS printers automatically.
+2. For a manual network printer, enter its IP or URI (e.g. ipp://192.168.1.50/ipp/print or socket://192.168.1.50:9100).
+3. For Epson/Canon/HP/Brother printers requiring extra PPDs, install printer-driver-escpr, hplip, or brother-cups packages via NidoHub or APT.
+4. Audio uses PipeWire out of the box; switch output/mic devices in the top-right Quick Settings panel.
+Command: `nido-hub --page printers`
+Command: `lpstat -p -d`
+
+### Security Updates, Btrfs Snapshots & System Recovery (https://nidoos.nido-holdings.com/help#updates-btrfs-rollback)
+Keep NidoOS 1.0.0 LTS patched automatically, roll back any bad change in one reboot, and create encrypted personal backups.
+1. Security updates from Ubuntu 26.04 LTS and apt.nido-holdings.com (resolute-security) arrive automatically without nagging pop-ups.
+2. To upgrade all packages manually anytime (including upgrading NidoOS 0.2.1 preview to 1.0.0 LTS), run sudo apt update && sudo apt upgrade -y or click Update in NidoHub.
+3. On Btrfs installations, NidoOS automatically creates a pre-upgrade snapshot via nido-apt-pre-snapshot. If an update ever causes trouble, select the previous snapshot in GRUB or manage snapshots via nido-snapshot.
+4. For full personal document & config backups to an external USB drive, open NidoHub → Devices & System → Backup & Recovery (encrypted vault via nido-recovery).
+Command: `sudo apt update && sudo apt upgrade -y`
+Command: `nido-snapshot list`
+Command: `nido-doctor`
+
+### NidoOffice, NidoBox LAN File Sharing (LocalSend v2.1) & SenBoard (https://nidoos.nido-holdings.com/help#nidooffice-nidobox-senboard)
+Edit Office documents & sign PDFs offline, transfer files/folders over LAN to iPhone/Android/Mac/Windows, and switch between 8 UI & typing languages.
+1. NidoOffice opens .docx, .xlsx, .pptx, .pdf (including USB Token digital signatures), Markdown, and HTML locally — no subscription required.
+2. NidoBox includes LocalSend v2.1 compatibility (HTTPS/HTTP port 53317, auto-opened for LAN RFC1918 only) — open NidoBox → NidoDrop to send files, folders, or clipboard text directly to phones and other computers on the same Wi-Fi.
+3. Press the quick screenshot OCR shortcut in NidoBox to extract Vietnamese/English text from any screen area completely offline.
+4. Click the SenBoard icon on the top bar (or press Super+Space) to toggle Vietnamese Telex/VNI and English typing cleanly with zero underline flicker.
+Command: `nidobox drop localsend status --json`
+
+### Set Up NidoAI (Cloud or Offline Ollama) — or Turn AI Off Completely (https://nidoos.nido-holdings.com/help#nidoai-local-cloud-off)
+Connect your own Claude, ChatGPT, or Gemini key, run Ollama locally with zero cloud calls, or disable AI completely for a classic desktop.
+1. Open NidoHub → Overview (or press Super+Shift+A to open NidoAI) and toggle AI Assistant ON or OFF anytime.
+2. When OFF, the AI gateway and all scheduled automations stop completely — NidoOS runs as a pure lightweight Linux desktop.
+3. When ON, sign in with Nido Account, paste your own Gemini/OpenAI/Claude API key, or run Ollama / Jan / vLLM locally on your machine.
+4. Enable 100% local MCP tools (Filesystem, Playwright, Memory, Sequential Thinking) in NidoHub → AI Tools so NidoAI works across your files and NidoOffice.
+Command: `nido-hub --page ai-settings`
+Command: `nidoagent mcp list`
+
+### Export an Offline Support Bundle (Works on Live USB & Without Wi-Fi) (https://nidoos.nido-holdings.com/help#offline-support-bundle)
+Generate a single privacy-redacted .txt diagnostic report (0600 permissions) to inspect locally or attach to a support ticket.
+1. In NidoHub, go to System → Security, Privacy & Support and click Export file next to Export offline support bundle.
+2. Or run nido-telemetry export-support-bundle in Terminal (works 100% offline, including on a Live USB boot).
+3. The file automatically masks usernames, home paths, tokens, emails, and MAC/IP addresses while keeping hardware tier, nido-doctor results, nido-hw-probe, and recent system errors.
+4. Copy the file to a USB stick or phone, then drop it into the Offline support-bundle analyzer at the top of this page to see exact matching fixes immediately.
+Command: `nido-telemetry export-support-bundle`
+
+### Priority Support, 1-1 Remote Assist & NidoFleet (Schools / Labs) (https://nidoos.nido-holdings.com/help#priority-support-fleet)
+Compare Community support, optional 1-1 remote dual-boot setup via RustDesk, and NidoFleet managed SLA for schools and labs.
+1. Community (Free): Use this Help Center, NidoAI offline knowledge base, and GitHub Discussions (stevedat/Nido_OS/discussions).
+2. 1-1 Remote Assist / Nido Supporter: Install RustDesk directly from NidoHub Apps, export your support bundle, and submit a Pro support ticket below for guided dual-boot or hardware migration.
+3. Schools / Labs / Organizations (NidoFleet SLA): Deploy nido-fleet-server + nido-fleet-agent for centralized device inventory, Exam Mode lockdown, browser allowlists, and staged update rings — submit a Fleet SLA ticket below with your organization code.
+4. Direct security or institutional inquiries: contact@nido-holdings.com.
+Command: `nido-fleet status`

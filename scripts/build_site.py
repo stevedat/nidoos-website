@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LOCALES_DIR = ROOT / "locales"
 HARDWARE_DATA_PATH = ROOT / "data" / "hardware.json"
+HELP_DATA_PATH = ROOT / "data" / "help.json"
 
 REPO_URL = "https://github.com/stevedat/Nido_OS"
 SITE_URL = "https://nidoos.nido-holdings.com"
@@ -85,6 +86,27 @@ def load_hardware() -> dict:
     return data
 
 
+def load_help() -> dict:
+    data = json.loads(HELP_DATA_PATH.read_text(encoding="utf-8"))
+    if not data.get("articles"):
+        raise ValueError("data/help.json must contain a non-empty articles array")
+    return data
+
+
+def help_path_for(lang: str) -> str:
+    return "/help" if lang == "en" else f"/{lang}/help"
+
+
+def help_canonical_for(lang: str) -> str:
+    return f"{SITE_URL}{help_path_for(lang)}"
+
+
+def pick_help_text(obj: dict, lang: str) -> str:
+    if not isinstance(obj, dict):
+        return str(obj or "")
+    return str(obj.get(lang) or obj.get("en") or "")
+
+
 def build_logo_svg(grad_suffix: str) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
           <defs>
@@ -120,13 +142,24 @@ def build_head(
     json_ld: str = "",
 ) -> str:
     lang = loc["lang"]
-    canon_key = "hardwareCanonical" if page_kind == "hardware" else "canonical"
-    x_default_url = f"{SITE_URL}/hardware" if page_kind == "hardware" else f"{SITE_URL}/"
-
-    hreflang_links = "\n".join(
-        f'  <link rel="alternate" hreflang="{esc(item["lang"])}" href="{esc(item[canon_key])}" />'
-        for item in all_locales
-    )
+    if page_kind == "hardware":
+        x_default_url = f"{SITE_URL}/hardware"
+        hreflang_links = "\n".join(
+            f'  <link rel="alternate" hreflang="{esc(item["lang"])}" href="{esc(item["hardwareCanonical"])}" />'
+            for item in all_locales
+        )
+    elif page_kind == "help":
+        x_default_url = f"{SITE_URL}/help"
+        hreflang_links = "\n".join(
+            f'  <link rel="alternate" hreflang="{esc(item["lang"])}" href="{esc(help_canonical_for(item["lang"]))}" />'
+            for item in all_locales
+        )
+    else:
+        x_default_url = f"{SITE_URL}/"
+        hreflang_links = "\n".join(
+            f'  <link rel="alternate" hreflang="{esc(item["lang"])}" href="{esc(item["canonical"])}" />'
+            for item in all_locales
+        )
     hreflang_links += f'\n  <link rel="alternate" hreflang="x-default" href="{esc(x_default_url)}" />'
 
     og_alternates = "\n".join(
@@ -168,29 +201,40 @@ def build_head(
 </head>"""
 
 
-def build_header(loc: dict, all_locales: list[dict], *, page_kind: str) -> str:
+def build_header(loc: dict, all_locales: list[dict], *, page_kind: str, help_data: dict | None = None) -> str:
     lang = loc["lang"]
-    path_key = "hardwarePath" if page_kind == "hardware" else "path"
     hw_active_attr = ' aria-current="page" class="nav-link active"' if page_kind == "hardware" else ' class="nav-link"'
+    help_active_attr = ' aria-current="page" class="nav-link active"' if page_kind == "help" else ' class="nav-link"'
+    help_nav_label = (help_data or {}).get("navLabel", {}).get(lang) or (help_data or {}).get("navLabel", {}).get("en") or "Help"
+    help_href = help_path_for(lang)
+
+    def _lang_href(item: dict) -> str:
+        if page_kind == "hardware":
+            return item["hardwarePath"]
+        if page_kind == "help":
+            return help_path_for(item["lang"])
+        return item["path"]
 
     lang_dropdown_items = "\n".join(
         (
-            f'              <li><a href="{esc(item[path_key])}" lang="{esc(item["lang"])}"'
+            f'              <li><a href="{esc(_lang_href(item))}" lang="{esc(item["lang"])}"'
             + (' aria-current="page" class="active"' if item["lang"] == lang else "")
             + f'><span>{esc(item["nativeName"])}</span><span class="lang-code">{esc(item["shortLabel"])}</span></a></li>'
         )
         for item in all_locales
     )
 
+    logo_suffix = lang.upper() + ("Hw" if page_kind == "hardware" else ("Help" if page_kind == "help" else ""))
     return f"""  <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="{esc(loc['path'])}" aria-label="{esc(loc['nav']['homeLabel'])}">
-        {build_logo_svg(lang.upper() + ('Hw' if page_kind == 'hardware' else ''))}
+        {build_logo_svg(logo_suffix)}
         <span>NidoOS</span>
       </a>
 
       <div class="nav-controls">
         <a href="{esc(loc['hardwarePath'])}"{hw_active_attr}>{esc(loc['nav']['hardware'])}</a>
+        <a href="{esc(help_href)}"{help_active_attr}>{esc(help_nav_label)}</a>
 
         <a class="icon-btn" href="{REPO_URL}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -220,19 +264,28 @@ def build_header(loc: dict, all_locales: list[dict], *, page_kind: str) -> str:
   </header>"""
 
 
-def build_footer(loc: dict, *, page_kind: str) -> str:
+def build_footer(loc: dict, *, page_kind: str, help_data: dict | None = None) -> str:
     ft = loc["footer"]
+    lang = loc["lang"]
+    help_nav_label = (help_data or {}).get("navLabel", {}).get(lang) or (help_data or {}).get("navLabel", {}).get("en") or "Help"
     hw_link = (
         ""
         if page_kind == "hardware"
         else f'          <a href="{esc(loc["hardwarePath"])}">{esc(ft["hardware"])}</a>\n'
+    )
+    help_link = (
+        ""
+        if page_kind == "help"
+        else f'          <a href="{esc(help_path_for(lang))}">{esc(help_nav_label)}</a>\n'
     )
     return f"""  <footer class="footer">
     <div class="wrap">
       <div class="footer-row">
         <span class="footer-version">NidoOS <span data-release-version>{RELEASE['version']}</span></span>
         <nav class="footer-links" aria-label="Footer">
-{hw_link}          <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+{hw_link}{help_link}          <a href="{REPO_URL}/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
+          <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="/llms.txt">llms.txt</a>
           <a href="{REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">{esc(ft['license'])}</a>
         </nav>
       </div>
@@ -241,7 +294,7 @@ def build_footer(loc: dict, *, page_kind: str) -> str:
   </footer>"""
 
 
-def render_home_page(loc: dict, all_locales: list[dict]) -> str:
+def render_home_page(loc: dict, all_locales: list[dict], help_data: dict) -> str:
     lang = loc["lang"]
     media_lang = loc["mediaLang"]
     shot_base = f"/assets/screenshots/{media_lang}"
@@ -331,8 +384,8 @@ def render_home_page(loc: dict, all_locales: list[dict]) -> str:
         canonical=loc["canonical"],
         json_ld=json_ld,
     )
-    header = build_header(loc, all_locales, page_kind="home")
-    footer = build_footer(loc, page_kind="home")
+    header = build_header(loc, all_locales, page_kind="home", help_data=help_data)
+    footer = build_footer(loc, page_kind="home", help_data=help_data)
 
     return f"""{head}
 <body
@@ -437,7 +490,7 @@ def render_home_page(loc: dict, all_locales: list[dict]) -> str:
 """
 
 
-def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> str:
+def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict, help_data: dict) -> str:
     lang = loc["lang"]
     hw = loc["hardwarePage"]
     devices = hardware["devices"]
@@ -606,8 +659,8 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
         canonical=loc["hardwareCanonical"],
         json_ld=json_ld,
     )
-    header = build_header(loc, all_locales, page_kind="hardware")
-    footer = build_footer(loc, page_kind="hardware")
+    header = build_header(loc, all_locales, page_kind="hardware", help_data=help_data)
+    footer = build_footer(loc, page_kind="hardware", help_data=help_data)
 
     return f"""{head}
 <body data-page-lang="{esc(lang)}" data-page-kind="hardware">
@@ -727,6 +780,372 @@ def render_hardware_page(loc: dict, all_locales: list[dict], hardware: dict) -> 
 """
 
 
+def render_help_page(loc: dict, all_locales: list[dict], help_data: dict) -> str:
+    lang = loc["lang"]
+    content_lang = "vi" if lang == "vi" else "en"
+    meta = help_data["meta"].get(lang) or help_data["meta"]["en"]
+    ui = help_data["ui"].get(content_lang) or help_data["ui"]["en"]
+    categories = help_data["categories"]
+    articles = help_data["articles"]
+    cat_label = {c["id"]: (c.get(content_lang) or c["en"]) for c in categories}
+
+    cat_pills = [
+        f'          <button type="button" class="hw-filter-btn active" data-help-cat="all" aria-pressed="true">{esc(ui["allCategories"])} <span class="hw-count">{len(articles)}</span></button>'
+    ]
+    for c in categories:
+        cnt = sum(1 for a in articles if a["category"] == c["id"])
+        cat_pills.append(
+            f'          <button type="button" class="hw-filter-btn" data-help-cat="{esc(c["id"])}" aria-pressed="false">{esc(c.get(content_lang) or c["en"])} <span class="hw-count">{cnt}</span></button>'
+        )
+    cat_pills_html = "\n".join(cat_pills)
+
+    symptom_opts = "\n".join(
+        f'                <option value="{esc(s["id"])}">{esc(s.get(content_lang) or s["en"])}</option>'
+        for s in help_data["symptoms"]
+    )
+    machine_opts = "\n".join(
+        f'                <option value="{esc(m["id"])}">{esc(m.get(content_lang) or m["en"])}</option>'
+        for m in help_data["machines"]
+    )
+
+    article_cards = []
+    for idx, art in enumerate(articles):
+        title_txt = pick_help_text(art["title"], content_lang)
+        summary_txt = pick_help_text(art["summary"], content_lang)
+        steps_list = art["steps"].get(content_lang) or art["steps"]["en"]
+        note_txt = pick_help_text(art.get("note") or {}, content_lang) if art.get("note") else ""
+        cmds = art.get("commands") or []
+        search_blob = norm_search(
+            " ".join(
+                [
+                    art["id"],
+                    art["category"],
+                    title_txt,
+                    summary_txt,
+                    " ".join(art.get("tags") or []),
+                    " ".join(steps_list),
+                    " ".join(cmds),
+                ]
+            )
+        )
+        steps_html = "\n".join(f"                <li>{esc(st)}</li>" for st in steps_list)
+        cmd_blocks = []
+        for cmd in cmds:
+            cmd_blocks.append(
+                f"""              <div class="help-cmd">
+                <code>{esc(cmd)}</code>
+                <button type="button" class="help-copy-btn" data-copy-text="{esc(cmd)}" data-copy-label="{esc(ui['copyBtn'])}" data-copied-label="{esc(ui['copiedBtn'])}">{esc(ui['copyBtn'])}</button>
+              </div>"""
+            )
+        cmds_html = f'\n            <div class="help-cmds">\n' + "\n".join(cmd_blocks) + "\n            </div>" if cmd_blocks else ""
+        note_html = f'\n            <p class="help-note">{esc(note_txt)}</p>' if note_txt else ""
+        open_attr = " open" if idx < 2 else ""
+
+        article_cards.append(
+            f"""          <article class="help-card" id="{esc(art['id'])}" data-help-article data-cat="{esc(art['category'])}" data-search="{esc(search_blob)}">
+            <details class="help-details"{open_attr}>
+              <summary class="help-summary">
+                <div class="help-summary-copy">
+                  <span class="help-cat-pill">{esc(cat_label.get(art['category'], art['category']))}</span>
+                  <h3>{esc(title_txt)}</h3>
+                  <p>{esc(summary_txt)}</p>
+                </div>
+                <span class="hw-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="help-body">
+                <ol class="help-steps">
+{steps_html}
+                </ol>{cmds_html}{note_html}
+              </div>
+            </details>
+          </article>"""
+        )
+    articles_html = "\n".join(article_cards)
+
+    tier_cards = []
+    for t in help_data["tiers"]:
+        ext_attrs = ' target="_blank" rel="noopener noreferrer"' if t.get("external") else ""
+        tier_pick = f' data-pick-tier="{esc(t["tierValue"])}"' if t.get("tierValue") else ""
+        btn_cls = "btn-primary" if t["id"] == "fleet" else "help-tier-btn"
+        tier_cards.append(
+            f"""          <div class="help-tier-card">
+            <span class="help-tier-badge">{esc(pick_help_text(t['badge'], content_lang))}</span>
+            <h3>{esc(pick_help_text(t['title'], content_lang))}</h3>
+            <p>{esc(pick_help_text(t['desc'], content_lang))}</p>
+            <a class="{btn_cls}" href="{esc(t['href'])}"{ext_attrs}{tier_pick}>{esc(pick_help_text(t['cta'], content_lang))}</a>
+          </div>"""
+        )
+    tiers_html = "\n".join(tier_cards)
+
+    routes_json = esc(json.dumps(help_data["troubleshooterRoutes"], ensure_ascii=False))
+
+    json_ld = f"""
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "name": "{esc(meta['title'])}",
+    "url": "{esc(help_canonical_for(lang))}",
+    "mainEntity": [
+      {", ".join(
+        json.dumps(
+            {
+                "@type": "Question",
+                "name": pick_help_text(a["title"], content_lang),
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": pick_help_text(a["summary"], content_lang) + " " + " ".join(a["steps"].get(content_lang) or a["steps"]["en"]),
+                },
+            },
+            ensure_ascii=False,
+        )
+        for a in articles[:8]
+      )}
+    ]
+  }}
+  </script>"""
+
+    head = build_head(
+        loc,
+        all_locales,
+        page_kind="help",
+        title=meta["title"],
+        description=meta["description"],
+        canonical=help_canonical_for(lang),
+        json_ld=json_ld,
+    )
+    header = build_header(loc, all_locales, page_kind="help", help_data=help_data)
+    footer = build_footer(loc, page_kind="help", help_data=help_data)
+
+    return f"""{head}
+<body data-page-lang="{esc(lang)}" data-page-kind="help" data-help-routes="{routes_json}">
+{header}
+
+  <main class="help-main">
+    <section class="help-hero">
+      <div class="wrap">
+        <p class="help-eyebrow">{esc(ui['eyebrow'])}</p>
+        <h1 class="help-title">{esc(ui['title'])}</h1>
+        <p class="help-sub">{esc(ui['sub'])}</p>
+
+        <div class="help-search-wrap">
+          <input type="search" class="help-search-input" data-help-search placeholder="{esc(ui['searchPlaceholder'])}" aria-label="{esc(ui['searchPlaceholder'])}" autocomplete="off" />
+          <kbd class="help-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <div class="hw-filters help-filters" role="group" aria-label="Help categories">
+{cat_pills_html}
+        </div>
+
+        <p class="help-ai-banner">
+          <span>{esc(ui['aiNote'])}</span>
+          <a href="/llms.txt">{esc(ui['llmsLabel'])}</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="help-tools-band">
+      <div class="wrap help-tools-grid">
+        <div class="help-tool-card">
+          <h2>{esc(ui['troubleshooterTitle'])}</h2>
+          <p class="help-tool-sub">{esc(ui['troubleshooterSub'])}</p>
+          <div class="help-form-grid">
+            <label class="help-field">
+              <span>{esc(ui['symptomLabel'])}</span>
+              <select data-ts-symptom>
+{symptom_opts}
+              </select>
+            </label>
+            <label class="help-field">
+              <span>{esc(ui['machineLabel'])}</span>
+              <select data-ts-machine>
+{machine_opts}
+              </select>
+            </label>
+          </div>
+          <div class="help-tool-actions">
+            <button type="button" class="btn-primary" data-ts-go>{esc(ui['troubleshooterCta'])}</button>
+          </div>
+          <div class="help-ts-result" data-ts-result hidden></div>
+        </div>
+
+        <div class="help-tool-card" data-bundle-dropzone>
+          <h2>{esc(ui['bundleTitle'])}</h2>
+          <p class="help-tool-sub">{esc(ui['bundleSub'])}</p>
+          <div class="help-tool-actions">
+            <label class="help-file-btn">
+              <input type="file" accept=".txt,.log,text/plain" data-bundle-input hidden />
+              <span>{esc(ui['bundlePick'])}</span>
+            </label>
+            <button type="button" class="help-tier-btn" data-bundle-attach hidden>{esc(ui['bundleAttach'])}</button>
+          </div>
+          <div class="help-bundle-out" data-bundle-out data-clean-msg="{esc(ui['bundleClean'])}" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="help-guides-band" id="guides">
+      <div class="wrap">
+        <div class="help-sec-head">
+          <h2>{esc(ui['guidesHeading'])}</h2>
+          <p>{esc(ui['guidesSub'])}</p>
+        </div>
+
+        <div class="help-list" data-help-list>
+{articles_html}
+        </div>
+        <p class="help-empty" data-help-empty hidden>{esc(ui['emptySearch'])}</p>
+      </div>
+    </section>
+
+    <section class="help-tiers-band" id="support-tiers">
+      <div class="wrap">
+        <div class="help-sec-head">
+          <h2>{esc(ui['tiersHeading'])}</h2>
+          <p>{esc(ui['tiersSub'])}</p>
+        </div>
+        <div class="help-tiers-grid">
+{tiers_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="help-ticket-band" id="support-ticket">
+      <div class="wrap">
+        <div class="help-ticket-card">
+          <div class="help-sec-head">
+            <h2>{esc(ui['ticketHeading'])}</h2>
+            <p>{esc(ui['ticketSub'])}</p>
+          </div>
+
+          <form class="help-ticket-form" data-support-ticket-form data-sending="{esc(ui['ticketSending'])}" data-submit-label="{esc(ui['ticketSubmit'])}" data-success-label="{esc(ui['ticketSuccess'])}">
+            <div class="help-form-grid">
+              <label class="help-field">
+                <span>{esc(ui['ticketTier'])}</span>
+                <select name="supportTier" data-ticket-tier>
+                  <option value="community">{esc(ui['ticketTierCommunity'])}</option>
+                  <option value="pro">{esc(ui['ticketTierPro'])}</option>
+                  <option value="fleet">{esc(ui['ticketTierFleet'])}</option>
+                </select>
+              </label>
+              <label class="help-field">
+                <span>{esc(ui['ticketCategory'])}</span>
+                <select name="category">
+                  <option value="bug">{esc(ui['ticketCatBug'])}</option>
+                  <option value="hardware">{esc(ui['ticketCatHardware'])}</option>
+                  <option value="install">{esc(ui['ticketCatInstall'])}</option>
+                  <option value="fleet">{esc(ui['ticketCatFleet'])}</option>
+                  <option value="feature">{esc(ui['ticketCatFeature'])}</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="help-form-grid">
+              <label class="help-field">
+                <span>{esc(ui['ticketEmail'])}</span>
+                <input type="email" name="contactEmail" placeholder="name@example.com" autocomplete="email" />
+              </label>
+              <label class="help-field">
+                <span>{esc(ui['ticketOrgCode'])}</span>
+                <input type="text" name="orgCode" placeholder="e.g. SCHOOL-LAB-01" maxlength="64" />
+              </label>
+            </div>
+
+            <label class="help-field">
+              <span>{esc(ui['ticketSubject'])}</span>
+              <input type="text" name="subject" required minlength="2" maxlength="160" />
+            </label>
+
+            <label class="help-field">
+              <span>{esc(ui['ticketMessage'])}</span>
+              <textarea name="message" rows="4" required minlength="10" maxlength="4000"></textarea>
+            </label>
+
+            <label class="help-field">
+              <span>{esc(ui['ticketDiagLabel'])}</span>
+              <textarea name="diagnostics" rows="3" data-ticket-diagnostics placeholder="Paste or attach support-bundle.txt from above..."></textarea>
+            </label>
+
+            <div class="help-ticket-footer">
+              <p class="help-privacy-note">{esc(ui['ticketPrivacy'])}</p>
+              <button type="submit" class="btn-primary" data-ticket-submit>{esc(ui['ticketSubmit'])}</button>
+            </div>
+            <div class="help-ticket-status" data-ticket-status hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{footer}
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+def render_llms_txt(help_data: dict, hardware: dict) -> str:
+    lines = [
+        "# NidoOS",
+        "",
+        f"> NidoOS {RELEASE['version']} LTS is a calm, ad-free, AI-native desktop Linux distribution built on Ubuntu {RELEASE['ubuntu_version']} LTS (`resolute`) with GNOME Wayland (`Nido Calm Shell`), NidoOffice, NidoBox (LocalSend v2.1 LAN sharing & offline OCR), SenBoard 8-language input, and optional NidoAI (1-click OFF).",
+        "",
+        "## Core Links",
+        f"- Website: {SITE_URL}/",
+        f"- Hardware Compatibility & Downloads: {SITE_URL}/hardware",
+        f"- Help Center (EN): {SITE_URL}/help",
+        f"- Help Center (VI): {SITE_URL}/vi/help",
+        f"- Official ISO Metadata (JSON): https://downloads.nido-holdings.com/latest.json",
+        f"- Official ISO (amd64, {RELEASE['amd64']['size_label']}): {RELEASE['amd64']['url']}",
+        f"- Official ISO (arm64, {RELEASE['arm64']['size_label']}): {RELEASE['arm64']['url']}",
+        f"- SHA-256 Checksums: {RELEASE['checksums_url']}",
+        "- Signed APT Repository: https://apt.nido-holdings.com",
+        f"- Public ISO Builder & Issue Tracker: {REPO_URL}",
+        f"- Community Forum (GitHub Discussions): {REPO_URL}/discussions",
+        "- Privacy-First Telemetry Stats (Aggregate Zero-PII): https://telemetry.nido-holdings.com/v1/os/stats",
+        "",
+        "## Hardware Highlights",
+        f"- Minimum RAM: 6 GB (8 GB+ recommended); runs smoothly on older Windows laptops, desktop PCs, and Intel MacBooks (MacBook Air 2015 tested live).",
+        f"- Listed Hardware Profiles ({len(hardware['devices'])}): " + ", ".join(d["model"]["en"] for d in hardware["devices"]),
+        "",
+        "## Help Center Guides",
+    ]
+    for art in help_data["articles"]:
+        lines.append(f"### {art['title']['en']} ({SITE_URL}/help#{art['id']})")
+        lines.append(art["summary"]["en"])
+        for i, st in enumerate(art["steps"]["en"], 1):
+            lines.append(f"{i}. {st}")
+        for cmd in art.get("commands") or []:
+            lines.append(f"Command: `{cmd}`")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def render_help_index_json(help_data: dict) -> str:
+    payload = {
+        "schemaVersion": 1,
+        "osVersion": RELEASE["version"],
+        "helpUrl": f"{SITE_URL}/help",
+        "helpUrlVi": f"{SITE_URL}/vi/help",
+        "discussionsUrl": f"{REPO_URL}/discussions",
+        "articles": [
+            {
+                "id": a["id"],
+                "category": a["category"],
+                "urlEn": f"{SITE_URL}/help#{a['id']}",
+                "urlVi": f"{SITE_URL}/vi/help#{a['id']}",
+                "title": a["title"],
+                "summary": a["summary"],
+                "tags": a.get("tags") or [],
+                "commands": a.get("commands") or [],
+            }
+            for a in help_data["articles"]
+        ],
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+
+
 def render_sitemap(all_locales: list[dict]) -> str:
     home_alts = "\n".join(
         f'    <xhtml:link rel="alternate" hreflang="{esc(item["lang"])}" href="{esc(item["canonical"])}" />'
@@ -739,6 +1158,12 @@ def render_sitemap(all_locales: list[dict]) -> str:
         for item in all_locales
     )
     hw_alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/hardware" />'
+
+    help_alts = "\n".join(
+        f'    <xhtml:link rel="alternate" hreflang="{esc(item["lang"])}" href="{esc(help_canonical_for(item["lang"]))}" />'
+        for item in all_locales
+    )
+    help_alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/help" />'
 
     urls = []
     for item in all_locales:
@@ -763,6 +1188,17 @@ def render_sitemap(all_locales: list[dict]) -> str:
 {hw_alts}
   </url>"""
         )
+    for item in all_locales:
+        priority = "0.9" if item["lang"] == "en" else "0.8"
+        urls.append(
+            f"""  <url>
+    <loc>{esc(help_canonical_for(item['lang']))}</loc>
+    <lastmod>{RELEASE['date']}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>{priority}</priority>
+{help_alts}
+  </url>"""
+        )
 
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -776,30 +1212,39 @@ def render_sitemap(all_locales: list[dict]) -> str:
 def main() -> None:
     all_locales = load_locales()
     hardware = load_hardware()
+    help_data = load_help()
     for loc in all_locales:
-        home_html = render_home_page(loc, all_locales)
-        hw_html = render_hardware_page(loc, all_locales, hardware)
+        home_html = render_home_page(loc, all_locales, help_data)
+        hw_html = render_hardware_page(loc, all_locales, hardware, help_data)
+        help_html = render_help_page(loc, all_locales, help_data)
         if loc["lang"] == "en":
             home_path = ROOT / "index.html"
             hw_dir = ROOT / "hardware"
+            help_dir = ROOT / "help"
         else:
             home_dir = ROOT / loc["lang"]
             home_dir.mkdir(parents=True, exist_ok=True)
             home_path = home_dir / "index.html"
             hw_dir = home_dir / "hardware"
+            help_dir = home_dir / "help"
         hw_dir.mkdir(parents=True, exist_ok=True)
+        help_dir.mkdir(parents=True, exist_ok=True)
         hw_path = hw_dir / "index.html"
+        help_path = help_dir / "index.html"
 
         home_path.write_text(home_html, encoding="utf-8")
         hw_path.write_text(hw_html, encoding="utf-8")
+        help_path.write_text(help_html, encoding="utf-8")
         print(
-            f"Generated {home_path.relative_to(ROOT)} + {hw_path.relative_to(ROOT)} "
-            f"(lang={loc['lang']}, mediaLang={loc['mediaLang']}, devices={len(hardware['devices'])})"
+            f"Generated {home_path.relative_to(ROOT)} + {hw_path.relative_to(ROOT)} + {help_path.relative_to(ROOT)} "
+            f"(lang={loc['lang']}, mediaLang={loc['mediaLang']}, devices={len(hardware['devices'])}, guides={len(help_data['articles'])})"
         )
 
+    (ROOT / "llms.txt").write_text(render_llms_txt(help_data, hardware), encoding="utf-8")
+    (ROOT / "help" / "index.json").write_text(render_help_index_json(help_data), encoding="utf-8")
     sitemap_path = ROOT / "sitemap.xml"
     sitemap_path.write_text(render_sitemap(all_locales), encoding="utf-8")
-    print(f"Generated {sitemap_path.relative_to(ROOT)} ({len(all_locales) * 2} URLs across {len(all_locales)} locales)")
+    print(f"Generated llms.txt + help/index.json + {sitemap_path.relative_to(ROOT)} ({len(all_locales) * 3} URLs across {len(all_locales)} locales)")
 
 
 if __name__ == "__main__":

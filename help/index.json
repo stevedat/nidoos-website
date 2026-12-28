@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "osVersion": "1.0.0",
+  "helpUrl": "https://nidoos.nido-holdings.com/help",
+  "helpUrlVi": "https://nidoos.nido-holdings.com/vi/help",
+  "discussionsUrl": "https://github.com/stevedat/Nido_OS/discussions",
+  "articles": [
+    {
+      "id": "create-usb-install",
+      "category": "install",
+      "urlEn": "https://nidoos.nido-holdings.com/help#create-usb-install",
+      "urlVi": "https://nidoos.nido-holdings.com/vi/help#create-usb-install",
+      "title": {
+        "en": "Create a Bootable USB & Install NidoOS 1.0.0 LTS",
+        "vi": "Tạo USB cài đặt & Cài mới NidoOS 1.0.0 LTS"
+      },
+      "summary": {
+        "en": "Flash the verified ISO cleanly on Windows, macOS, or Linux, enter your computer's UEFI Boot Menu, and install in ~10 minutes.",
+        "vi": "Ghi bộ cài ISO chuẩn trên Windows, macOS hoặc Linux, vào đúng Boot Menu theo hãng máy và hoàn tất cài đặt trong khoảng 10 phút."
+      },
+      "tags": [
+        "usb",
+        "rufus",
+        "ventoy",
+        "balena",
+        "bios",
+        "uefi",
+        "boot menu",
+        "secure boot",
+        "ahci",
+        "cai dat",
+        "tao usb"
+      ],
+      "commands": [
+        "sha256sum --ignore-missing -c SHA256SUMS.txt"
+      ]
+    },
+    {
+      "id": "verify-iso-checksum",
+      "category": "install",
+      "urlEn": "https://nidoos.nido-holdings.com/help#verify-iso-checksum",
+      "urlVi": "https://nidoos.nido-holdings.com/vi/help#verify-iso-checksum",
+      "title": {
+        "en": "Verify ISO Integrity (SHA-256) Before Flashing",
+        "vi": "Kiểm tra mã SHA-256 trước khi ghi USB"
+      },
+      "summary": {
+        "en": "Avoid corrupted USB installs by matching your downloaded ISO against the official SHA256SUMS.txt.",
+        "vi": "Tránh lỗi treo khi cài do tải thiếu file bằng cách đối chiếu đúng mã SHA-256 chính thức."
+      },
+      "tags": [
+        "sha256",
+        "checksum",
+        "verify",
+        "corrupt",
+        "iso",
+        "kiem tra"
+      ],
+      "commands": [
+        "sha256sum --ignore-missing -c SHA256SUMS.txt",
+        "shasum -a 256 NidoOS-desktop-amd64.iso"
+      ]
+    },
+    {
+      "id": "dualboot-windows",
+      "category": "dualboot",
+      "urlEn": "https://nidoos.nido-holdings.com/help#dualboot-windows",
+      "urlVi": "https://nidoos.nido-holdings.com/vi/help#dualboot-windows",
+      "title": {
+        "en": "Dual-Boot Safely Alongside Windows 10 / 11",
+        "vi": "Cài song song an toàn với Windows 10 / 11 (BitLocker & GRUB)"
+      },
+      "summary": {
+        "en": "Prepare Windows so BitLocker never locks your drive, keep Windows Boot Manager intact, and switch OS cleanly via NidoOS GRUB Boot Picker.",
+        "vi": "Chuẩn bị đúng trên Windows để không bao giờ bị khóa BitLocker, giữ nguyên phân vùng Windows và chuyển hệ điều hành gọn bằng GRUB Boot Picker."
+      },
+      "tags": [
+        "dual-boot",
+        "dualboot",
+        "windows",
+        "bitlocker",
+        "fast startup",
+        "grub",
+        "boot picker",
+        "uefi",
+        "bootnext",
+        "song song"
+      ],
+      "commands": [
+        "nido-boot-picker status --json"
+      ]
+    },
+    {
+      "id": "dualboot-macos",
+      "category": "dualboot",
+      "urlEn": "https://nidoos.nido-holdings.com/help#dualboot-macos",
+      "urlVi": "https://nidoos.nido-holdings.com/vi/help#dualboot-macos",
+      "title": {
+        "en": "Install or Dual-Boot on Older Intel MacBooks (2015–2019)",
+        "vi": "Cài đặt & chạy song song trên MacBook Intel cũ (2015–2019)"
+      },
+      "summary": {
+        "en": "Tested live on MacBook Air 2015 (MacBookAir7,2) — full APFS detection, Broadcom Wi-Fi autoload, FaceTimeHD webcam, and deep sleep.",
+        "vi": "Đã kiểm chứng thực tế trên MacBook Air 2015 (MacBookAir7,2) — nhận diện macOS APFS, tự nạp Wi-Fi Broadcom, webcam FaceTimeHD và ngủ sâu ổn định."
+      },
+      "tags": [
+        "macbook",
+        "macos",
+        "apfs",
+        "intel mac",
+        "option key",
+        "dual-boot",
+        "boot picker",
+        "apple"
+      ],
+      "commands": [
+        "nido-doctor --hw-audit"
+      ]
+    },
+    {
+      "id": "wifi-macbook-broadcom",
+      "category": "hardware",
+      "urlEn": "https://nidoos.nido-holdings.com/help#wifi-macbook-broadcom",
+      "urlVi": "https://nidoos.nido-holdings.com/vi/help#wifi-macbook-broadcom",
+      "title": {
+        "en": "Fix Broadcom Wi-Fi & FaceTimeHD Webcam (MacBook Air / Older Laptops)",
+        "vi": "Sửa Wi-Fi Broadcom & Webcam FaceTimeHD (MacBook Air / Laptop cũ)"
+      },
+      "summary": {
+        "en": "Unload conflicting open drivers (b43/bcma/ssb) to activate the Broadcom wl driver and install the FaceTimeHD camera module.",
+        "vi": "Gỡ xung đột module mở (b43/bcma/ssb) để kích hoạt driver Broadcom wl và cài driver webcam FaceTimeHD."
+      },
+      "tags": [
+        "wifi",
+        "wi-fi",
+        "broadcom",
+        "wl",
+        "b43",
+        "macbook air",
+        "webcam",
+        "facetimehd",
+        "mang"
+      ],
+      "commands": [
+        "sudo modprobe -r b43 b43legacy brcmsmac bcma_hcd bcma ssb wl 2>/dev/null; sudo modprobe wl",
+        "sudo apt update && sudo apt install -y nido-facetimehd-dkms"
+      ]
+    },
+    {
+      "id": "gpu-nvidia-intel-amd",
+      "category": "hardware",
+      "urlEn": "https://nidoos.nido-holdings.com/help#gpu-nvidia-intel-amd",
+      "urlVi": "https://nidoos.nido-holdings.com/vi/help#gpu-nvidia-intel-amd",
+      "title": {
+        "en": "NVIDIA Wayland Drivers, Suspend Guard & Intel/AMD Acceleration",
+        "vi": "Driver NVIDIA Wayland, Chống treo khi ngủ & Tăng tốc Intel/AMD"
+      },
+      "summary": {
+        "en": "Install recommended GPU drivers safely, handle Secure Boot MOK enrollment, and verify hardware acceleration.",
+        "vi": "Cài đặt driver card rời an toàn, xử lý đăng ký khóa MOK khi bật Secure Boot và kiểm tra tăng tốc phần cứng."
+      },
+      "tags": [
+        "nvidia",
+        "gpu",
+        "wayland",
+        "suspend",
+        "sleep",
+        "mok",
+        "secure boot",
+        "intel",
+        "amd",
+        "vulkan",
+        "vaapi",
+        "driver"
+      ],
+      "commands": [
+        "nido-doctor --hw-audit",
+        "sudo ubuntu-drivers install"
+      ]
+    },
+    {
+      "id": "printers-audio-bluetooth",
+      "category": "hardware",
+      "urlEn": "https://nidoos.nido-holdings.com/help#printers-audio-bluetooth",
+      "urlVi": "https://nidoos.nido-holdings.com/vi/help#printers-audio-bluetooth",
+      "title": {
+        "en": "Add Network/USB Printers, Audio & Bluetooth Devices",
+        "vi": "Cài đặt Máy in LAN/USB, Âm thanh & Bluetooth"
+      },
+      "summary": {
+        "en": "Connect driverless IPP/AirPrint printers or legacy USB printers directly in NidoHub without hunting for vendor CDs.",
+        "vi": "Kết nối máy in mạng IPP/AirPrint hoặc máy in USB ngay trong NidoHub mà không cần tìm đĩa driver thủ công."
+      },
+      "tags": [
+        "printer",
+        "may in",
+        "cups",
+        "ipp",
+        "epson",
+        "canon",
+        "hp",
+        "brother",
+        "audio",
+        "pipewire",
+        "bluetooth"
+      ],
+      "commands": [
+        "nido-hub --page printers",
+        "lpstat -p -d"
+      ]
+    },
+    {
+      "id": "updates-btrfs-rollback",
+      "category": "recovery",
+      "urlEn": "https://nidoos.nido-holdings.com/help#updates-btrfs-rollback",
+      "urlVi": "https://nidoos.nido-holdings.com/vi/help#updates-btrfs-rollback",
+      "title": {
+        "en": "Security Updates, Btrfs Snapshots & System Recovery",
+        "vi": "Cập nhật bảo mật, Quay lui Btrfs Snapshot & Khôi phục hệ thống"
+      },
+      "summary": {
+        "en": "Keep NidoOS 1.0.0 LTS patched automatically, roll back any bad change in one reboot, and create encrypted personal backups.",
+        "vi": "Cập nhật vá lỗi bảo mật tự động, quay lui trạng thái cũ chỉ với 1 lần khởi động lại và sao lưu dữ liệu cá nhân có mã hóa."
+      },
+      "tags": [
+        "update",
+        "upgrade",
+        "apt",
+        "snapshot",
+        "btrfs",
+        "rollback",
+        "backup",
+        "recovery",
+        "khoi phuc",
+        "sao luu",
+        "cap nhat"
+      ],
+      "commands": [
+        "sudo apt update && sudo apt upgrade -y",
+        "nido-snapshot list",
+        "nido-doctor"
+      ]
+    },
+    {
+      "id": "nidooffice-nidobox-senboard",
+      "category": "apps",
+      "urlEn": "https://nidoos.nido-holdings.com/help#nidooffice-nidobox-senboard",
+      "urlVi": "https://nidoos.nido-holdings.com/vi/help#nidooffice-nidobox-senboard",
+      "title": {
+        "en": "NidoOffice, NidoBox LAN File Sharing (LocalSend v2.1) & SenBoard",
+        "vi": "NidoOffice, Chia sẻ tệp NidoBox (LocalSend v2.1) & Bộ gõ SenBoard"
+      },
+      "summary": {
+        "en": "Edit Office documents & sign PDFs offline, transfer files/folders over LAN to iPhone/Android/Mac/Windows, and switch between 8 UI & typing languages.",
+        "vi": "Soạn thảo Word/Excel/Slide & ký số PDF ngoại tuyến, gửi tệp/thư mục qua Wi-Fi nội bộ sang iPhone/Android/Mac/Windows và gõ tiếng Việt/đa ngôn ngữ mượt."
+      },
+      "tags": [
+        "nidooffice",
+        "nidobox",
+        "localsend",
+        "senboard",
+        "vielotus",
+        "ocr",
+        "pdf",
+        "lan",
+        "go tieng viet",
+        "chia se tep"
+      ],
+      "commands": [
+        "nidobox drop localsend status --json"
+      ]
+    },
+    {
+      "id": "nidoai-local-cloud-off",
+      "category": "apps",
+      "urlEn": "https://nidoos.nido-holdings.com/help#nidoai-local-cloud-off",
+      "urlVi": "https://nidoos.nido-holdings.com/vi/help#nidoai-local-cloud-off",
+      "title": {
+        "en": "Set Up NidoAI (Cloud or Offline Ollama) — or Turn AI Off Completely",
+        "vi": "Thiết lập NidoAI (Đám mây / Ngoại tuyến) — hoặc Tắt hẳn AI 1 chạm"
+      },
+      "summary": {
+        "en": "Connect your own Claude, ChatGPT, or Gemini key, run Ollama locally with zero cloud calls, or disable AI completely for a classic desktop.",
+        "vi": "Kết nối tài khoản Claude, ChatGPT, Gemini sẵn có, chạy Ollama ngoại tuyến 100%, hoặc tắt toàn bộ AI trong một công tắc."
+      },
+      "tags": [
+        "nidoai",
+        "ai",
+        "claude",
+        "chatgpt",
+        "gemini",
+        "ollama",
+        "mcp",
+        "offline",
+        "tat ai",
+        "gateway"
+      ],
+      "commands": [
+        "nido-hub --page ai-settings",
+        "nidoagent mcp list"
+      ]
+    },
+    {
+      "id": "offline-support-bundle",
+      "category": "support",
+      "urlEn": "https://nidoos.nido-holdings.com/help#offline-support-bundle",
+      "urlVi": "https://nidoos.nido-holdings.com/vi/help#offline-support-bundle",
+      "title": {
+        "en": "Export an Offline Support Bundle (Works on Live USB & Without Wi-Fi)",
+        "vi": "Xuất Gói Hỗ Trợ Ngoại Tuyến (Dùng được trên Live USB khi mất mạng)"
+      },
+      "summary": {
+        "en": "Generate a single privacy-redacted .txt diagnostic report (0600 permissions) to inspect locally or attach to a support ticket.",
+        "vi": "Tạo một tệp chẩn đoán .txt đã tự ẩn thông tin cá nhân (quyền 0600) để tự phân tích trên trang này hoặc gửi hỗ trợ kỹ thuật."
+      },
+      "tags": [
+        "support bundle",
+        "offline",
+        "diagnostics",
+        "log",
+        "nido-doctor",
+        "live usb",
+        "bao loi",
+        "goi ho tro",
+        "ngoai tuyen"
+      ],
+      "commands": [
+        "nido-telemetry export-support-bundle"
+      ]
+    },
+    {
+      "id": "priority-support-fleet",
+      "category": "support",
+      "urlEn": "https://nidoos.nido-holdings.com/help#priority-support-fleet",
+      "urlVi": "https://nidoos.nido-holdings.com/vi/help#priority-support-fleet",
+      "title": {
+        "en": "Priority Support, 1-1 Remote Assist & NidoFleet (Schools / Labs)",
+        "vi": "Hỗ trợ ưu tiên, Cài đặt 1-1 & Quản trị Phòng máy NidoFleet"
+      },
+      "summary": {
+        "en": "Compare Community support, optional 1-1 remote dual-boot setup via RustDesk, and NidoFleet managed SLA for schools and labs.",
+        "vi": "So sánh hỗ trợ Cộng đồng miễn phí, hỗ trợ cài đặt 1-1 qua RustDesk và gói triển khai phòng máy NidoFleet cho trường học/doanh nghiệp."
+      },
+      "tags": [
+        "fleet",
+        "school",
+        "lab",
+        "exam mode",
+        "enterprise",
+        "sla",
+        "rustdesk",
+        "supporter",
+        "pro",
+        "phong may",
+        "truong hoc"
+      ],
+      "commands": [
+        "nido-fleet status"
+      ]
+    }
+  ]
+}

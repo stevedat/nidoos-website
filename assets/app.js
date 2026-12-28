@@ -723,11 +723,340 @@
     }
   }
 
+  function initHelpCenter() {
+    if (document.body.getAttribute("data-page-kind") !== "help") return;
+
+    const searchInput = document.querySelector("[data-help-search]");
+    const catBtns = Array.from(document.querySelectorAll("[data-help-cat]"));
+    const cards = Array.from(document.querySelectorAll("[data-help-article]"));
+    const emptyEl = document.querySelector("[data-help-empty]");
+    let activeCat = "all";
+
+    const norm = (s) =>
+      String(s || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .trim();
+
+    function applyFilter() {
+      const q = norm(searchInput ? searchInput.value : "");
+      let visible = 0;
+      cards.forEach((card) => {
+        const matchCat = activeCat === "all" || card.getAttribute("data-cat") === activeCat;
+        const hay = card.getAttribute("data-search") || "";
+        const matchQ = !q || hay.includes(q);
+        const show = matchCat && matchQ;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    }
+
+    function openArticle(articleId) {
+      if (!articleId) return;
+      activeCat = "all";
+      catBtns.forEach((b) => {
+        const isAll = b.getAttribute("data-help-cat") === "all";
+        b.classList.toggle("active", isAll);
+        b.setAttribute("aria-pressed", isAll ? "true" : "false");
+      });
+      if (searchInput) searchInput.value = "";
+      applyFilter();
+      cards.forEach((c) => c.classList.remove("is-highlight"));
+      const target = document.getElementById(articleId);
+      if (!target) return;
+      const details = target.querySelector("details");
+      if (details) details.open = true;
+      target.classList.add("is-highlight");
+      target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      window.setTimeout(() => target.classList.remove("is-highlight"), 3600);
+    }
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.getAttribute("data-help-cat") || "all";
+        catBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        applyFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", applyFilter);
+      document.addEventListener("keydown", (ev) => {
+        const tag = (ev.target && ev.target.tagName) || "";
+        const editing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+        if ((ev.key === "/" && !editing) || ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k")) {
+          ev.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+    }
+
+    // Copy buttons inside Help articles
+    document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const txt = btn.getAttribute("data-copy-text") || "";
+        const orig = btn.getAttribute("data-copy-label") || "Copy";
+        const done = btn.getAttribute("data-copied-label") || "Copied";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => {
+            btn.textContent = done;
+            window.setTimeout(() => {
+              btn.textContent = orig;
+            }, 1600);
+          });
+        }
+      });
+    });
+
+    // 3-step Troubleshooter
+    const tsBtn = document.querySelector("[data-ts-go]");
+    const tsSym = document.querySelector("[data-ts-symptom]");
+    const tsMac = document.querySelector("[data-ts-machine]");
+    const tsRes = document.querySelector("[data-ts-result]");
+    let routes = {};
+    try {
+      routes = JSON.parse(document.body.getAttribute("data-help-routes") || "{}");
+    } catch {
+      routes = {};
+    }
+    if (tsBtn && tsSym && tsRes) {
+      tsBtn.addEventListener("click", () => {
+        const sym = tsSym.value;
+        const mac = tsMac ? tsMac.value : "";
+        let route = routes[sym] || { article: "offline-support-bundle", cmd: "nido-doctor" };
+        if (sym === "wifi" && mac === "macbook-intel") {
+          route = { article: "wifi-macbook-broadcom", cmd: "sudo modprobe -r b43 b43legacy brcmsmac bcma_hcd bcma ssb wl 2>/dev/null; sudo modprobe wl" };
+        }
+        const target = document.getElementById(route.article);
+        const heading = target ? target.querySelector("h3")?.textContent || route.article : route.article;
+        tsRes.innerHTML = "";
+        const link = document.createElement("a");
+        link.href = `#${route.article}`;
+        link.textContent = `→ ${heading}`;
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          openArticle(route.article);
+        });
+        tsRes.appendChild(link);
+        if (route.cmd) {
+          const code = document.createElement("div");
+          code.style.marginTop = "8px";
+          code.style.fontFamily = "var(--font-mono)";
+          code.style.fontSize = "0.8rem";
+          code.textContent = `$ ${route.cmd}`;
+          tsRes.appendChild(code);
+        }
+        tsRes.hidden = false;
+        openArticle(route.article);
+      });
+    }
+
+    // 100% Client-Side support-bundle.txt Analyzer
+    const dropzone = document.querySelector("[data-bundle-dropzone]");
+    const fileInput = document.querySelector("[data-bundle-input]");
+    const outEl = document.querySelector("[data-bundle-out]");
+    const attachBtn = document.querySelector("[data-bundle-attach]");
+    const ticketDiag = document.querySelector("[data-ticket-diagnostics]");
+    let lastBundleText = "";
+
+    const matchGuideForLine = (line) => {
+      const low = line.toLowerCase();
+      if (/wifi|wi-fi|broadcom|network|bluetooth|wl/.test(low)) return "wifi-macbook-broadcom";
+      if (/grub|boot|luks|os-prober|secure boot|mok/.test(low)) return "dualboot-windows";
+      if (/nvidia|gpu|graphics|wayland|vaapi|vulkan|sleep|power/.test(low)) return "gpu-nvidia-intel-amd";
+      if (/printer|cups|audio|pipewire/.test(low)) return "printers-audio-bluetooth";
+      if (/apt|package|integrity|disk|snapshot|btrfs|recovery|systemd/.test(low)) return "updates-btrfs-rollback";
+      if (/nidoai|gateway|ollama|mcp/.test(low)) return "nidoai-local-cloud-off";
+      if (/nidooffice|nidobox|nidocast|senboard|ime/.test(low)) return "nidooffice-nidobox-senboard";
+      return "offline-support-bundle";
+    };
+
+    function analyzeBundleText(rawText) {
+      if (!outEl) return;
+      const text = String(rawText || "").slice(0, 60000);
+      lastBundleText = text;
+      const lines = text.split(/\r?\n/);
+      const metaChips = [];
+      const issues = [];
+      let passCount = 0;
+
+      lines.forEach((ln) => {
+        const mVer = ln.match(/^NidoOS Version\s*:\s*(.+)$/i);
+        if (mVer) metaChips.push(`NidoOS ${mVer[1].trim()}`);
+        const mKernel = ln.match(/^Kernel\s*:\s*(.+)$/i);
+        if (mKernel) metaChips.push(`Kernel ${mKernel[1].trim()}`);
+        const mHw = ln.match(/^Hardware Tier\s*:\s*(.+)$/i);
+        if (mHw) metaChips.push(mHw[1].trim());
+        if (/^\[PASS\]/.test(ln)) passCount += 1;
+        if (/^\[(FAIL|WARN)\]/.test(ln)) {
+          issues.push({ line: ln.trim(), guideId: matchGuideForLine(ln) });
+        }
+      });
+
+      outEl.innerHTML = "";
+      const metaDiv = document.createElement("div");
+      metaDiv.className = "help-bundle-meta";
+      if (metaChips.length) {
+        metaChips.forEach((chip) => {
+          const sp = document.createElement("span");
+          sp.className = "help-bundle-chip";
+          sp.textContent = chip;
+          metaDiv.appendChild(sp);
+        });
+      }
+      const statChip = document.createElement("span");
+      statChip.className = "help-bundle-chip " + (issues.length ? "is-warn" : "is-ok");
+      statChip.textContent = `${passCount} PASS · ${issues.length} WARN/FAIL`;
+      metaDiv.appendChild(statChip);
+      outEl.appendChild(metaDiv);
+
+      if (!issues.length) {
+        const p = document.createElement("div");
+        p.textContent = outEl.getAttribute("data-clean-msg") || "All checks look healthy (0 FAIL / 0 WARN found).";
+        outEl.appendChild(p);
+      } else {
+        const ul = document.createElement("ul");
+        ul.className = "help-bundle-issues";
+        issues.slice(0, 10).forEach((item) => {
+          const li = document.createElement("li");
+          const code = document.createElement("span");
+          code.textContent = item.line + " ";
+          const a = document.createElement("a");
+          a.href = `#${item.guideId}`;
+          a.textContent = "→ Fix guide";
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            openArticle(item.guideId);
+          });
+          li.appendChild(code);
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        outEl.appendChild(ul);
+      }
+
+      outEl.hidden = false;
+      if (attachBtn) attachBtn.hidden = false;
+    }
+
+    function readBundleFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => analyzeBundleText(String(reader.result || ""));
+      reader.readAsText(file.slice(0, 128 * 1024));
+    }
+
+    if (fileInput) {
+      fileInput.addEventListener("change", () => {
+        if (fileInput.files && fileInput.files[0]) readBundleFile(fileInput.files[0]);
+      });
+    }
+    if (dropzone) {
+      ["dragenter", "dragover"].forEach((evName) => {
+        dropzone.addEventListener(evName, (ev) => {
+          ev.preventDefault();
+          dropzone.classList.add("is-dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach((evName) => {
+        dropzone.addEventListener(evName, (ev) => {
+          ev.preventDefault();
+          dropzone.classList.remove("is-dragover");
+        });
+      });
+      dropzone.addEventListener("drop", (ev) => {
+        const file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+        if (file) readBundleFile(file);
+      });
+    }
+    if (attachBtn && ticketDiag) {
+      attachBtn.addEventListener("click", () => {
+        ticketDiag.value = lastBundleText.slice(0, 22000);
+        const sec = document.getElementById("support-ticket");
+        if (sec) sec.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      });
+    }
+
+    // Tier cards pre-select ticket tier
+    const tierSelect = document.querySelector("[data-ticket-tier]");
+    document.querySelectorAll("[data-pick-tier]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-pick-tier");
+        if (tierSelect && val) tierSelect.value = val;
+      });
+    });
+
+    // Direct Support Ticket POST to telemetry.nido-holdings.com/v1/os/feedback
+    const ticketForm = document.querySelector("[data-support-ticket-form]");
+    const ticketStatus = document.querySelector("[data-ticket-status]");
+    const ticketSubmit = document.querySelector("[data-ticket-submit]");
+    if (ticketForm && ticketStatus && ticketSubmit) {
+      ticketForm.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(ticketForm);
+        const sendingTxt = ticketForm.getAttribute("data-sending") || "Sending...";
+        const origTxt = ticketForm.getAttribute("data-submit-label") || "Submit";
+        const okPrefix = ticketForm.getAttribute("data-success-label") || "Ticket received";
+        ticketSubmit.disabled = true;
+        ticketSubmit.textContent = sendingTxt;
+        ticketStatus.hidden = true;
+        try {
+          const payload = {
+            category: String(fd.get("category") || "bug"),
+            supportTier: String(fd.get("supportTier") || "community"),
+            orgCode: String(fd.get("orgCode") || "").trim(),
+            contactEmail: String(fd.get("contactEmail") || "").trim(),
+            subject: String(fd.get("subject") || "").trim(),
+            message: String(fd.get("message") || "").trim(),
+            diagnostics: String(fd.get("diagnostics") || "").trim().slice(0, 24000),
+            osVersion: state.version || "1.0.0",
+            desktopVersion: "web-help",
+            arch: state.arch || "amd64",
+            uiLang: document.body.getAttribute("data-page-lang") || "en",
+          };
+          const resp = await fetch("https://telemetry.nido-holdings.com/v1/os/feedback", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || `HTTP ${resp.status}`);
+          }
+          ticketStatus.className = "help-ticket-status is-ok";
+          ticketStatus.textContent = `${okPrefix}: #${data.feedbackId}`;
+          ticketStatus.hidden = false;
+          ticketForm.reset();
+        } catch (err) {
+          ticketStatus.className = "help-ticket-status is-err";
+          ticketStatus.textContent = String(err && err.message ? err.message : err);
+          ticketStatus.hidden = false;
+        } finally {
+          ticketSubmit.disabled = false;
+          ticketSubmit.textContent = origTxt;
+        }
+      });
+    }
+
+    if (window.location.hash && window.location.hash.length > 1) {
+      openArticle(window.location.hash.slice(1));
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initThemeToggle();
     initLangMenu();
     initArchSwitch();
     initHardwareMatrix();
+    initHelpCenter();
     initMediaStages();
     initCalmChromeAndMotion();
     initCopyButtons();
