@@ -57,7 +57,7 @@
   }
   </script>
 </head>
-<body data-page-lang="vi" data-page-kind="help" data-help-routes="{&quot;usb-boot&quot;: {&quot;article&quot;: &quot;create-usb-install&quot;, &quot;cmd&quot;: &quot;sha256sum --ignore-missing -c SHA256SUMS.txt&quot;}, &quot;dualboot-win&quot;: {&quot;article&quot;: &quot;dualboot-windows&quot;, &quot;cmd&quot;: &quot;nido-boot-picker status --json&quot;}, &quot;dualboot-mac&quot;: {&quot;article&quot;: &quot;dualboot-macos&quot;, &quot;cmd&quot;: &quot;nido-doctor --hw-audit&quot;}, &quot;wifi&quot;: {&quot;article&quot;: &quot;wifi-macbook-broadcom&quot;, &quot;cmd&quot;: &quot;sudo /usr/libexec/ubuntu-nido/detect-broadcom-wl &amp;&amp; nmcli device status&quot;}, &quot;gpu&quot;: {&quot;article&quot;: &quot;gpu-nvidia-intel-amd&quot;, &quot;cmd&quot;: &quot;nido-doctor --hw-audit&quot;}, &quot;printer&quot;: {&quot;article&quot;: &quot;printers-audio-bluetooth&quot;, &quot;cmd&quot;: &quot;nido-hub --page printers&quot;}, &quot;recovery&quot;: {&quot;article&quot;: &quot;updates-btrfs-rollback&quot;, &quot;cmd&quot;: &quot;nido-snapshot list&quot;}, &quot;ai-apps&quot;: {&quot;article&quot;: &quot;nidoai-local-cloud-off&quot;, &quot;cmd&quot;: &quot;nido-hub --page ai-settings&quot;}}">
+<body data-page-lang="vi" data-page-kind="help" data-help-routes="{&quot;usb-boot&quot;: {&quot;article&quot;: &quot;create-usb-install&quot;, &quot;cmd&quot;: &quot;sha256sum --ignore-missing -c SHA256SUMS.txt&quot;}, &quot;dualboot-win&quot;: {&quot;article&quot;: &quot;dualboot-windows&quot;, &quot;cmd&quot;: &quot;nido-boot-ctl status --json&quot;}, &quot;dualboot-mac&quot;: {&quot;article&quot;: &quot;dualboot-macos&quot;, &quot;cmd&quot;: &quot;nido-doctor --hw-audit&quot;}, &quot;wifi&quot;: {&quot;article&quot;: &quot;wifi-macbook-broadcom&quot;, &quot;cmd&quot;: &quot;sudo /usr/libexec/ubuntu-nido/detect-broadcom-wl &amp;&amp; nmcli device status&quot;}, &quot;gpu&quot;: {&quot;article&quot;: &quot;gpu-nvidia-intel-amd&quot;, &quot;cmd&quot;: &quot;nido-doctor --hw-audit&quot;}, &quot;printer&quot;: {&quot;article&quot;: &quot;printers-audio-bluetooth&quot;, &quot;cmd&quot;: &quot;nido-hub --page printers&quot;}, &quot;recovery&quot;: {&quot;article&quot;: &quot;updates-btrfs-rollback&quot;, &quot;cmd&quot;: &quot;nido-snapshot list&quot;}, &quot;ai-apps&quot;: {&quot;article&quot;: &quot;nidoai-local-cloud-off&quot;, &quot;cmd&quot;: &quot;nido-hub --page ai-settings&quot;}}">
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="/vi" aria-label="Trang chủ NidoOS">
@@ -268,7 +268,7 @@
               </div>
             </details>
           </article>
-          <article class="help-card" id="dualboot-windows" data-help-article data-cat="dualboot" data-search="dualboot-windows dualboot cai song song an toan voi windows 10 / 11 (bitlocker &amp; grub) chuan bi dung tren windows de khong bao gio bi khoa bitlocker, giu nguyen phan vung windows va chuyen he dieu hanh gon bang grub boot picker. dual-boot dualboot windows bitlocker fast startup grub boot picker uefi bootnext song song trong windows, sao luu khoa khoi phuc bitlocker (recovery key) va tam dung bitlocker truoc khi thu nho o c:. tat fast startup: control panel → power options → choose what the power buttons do → bo chon turn on fast startup. mo disk management trong windows, chuot phai o c: → shrink volume tach trong it nhat 40–64 gb (de nguyen unallocated). khoi dong usb nidoos va chon cai dat nidoos song song voi windows boot manager. nidoos tu bat os-prober va hien thi man hinh chon os bang bieu tuong gon gang. meo: khi chuyen sang windows bang nidohub → he thong → bo chon khoi dong, nidoos dung uefi bootnext giup windows co bitlocker khoi dong muot ma khong hoi lai khoa khoi phuc. nido-boot-picker status --json">
+          <article class="help-card" id="dualboot-windows" data-help-article data-cat="dualboot" data-search="dualboot-windows dualboot cai song song an toan voi windows 10 / 11 (bitlocker &amp; grub) chuan bi dung tren windows de khong bao gio bi khoa bitlocker, giu nguyen phan vung windows va chuyen he dieu hanh gon bang grub boot picker. dual-boot dualboot windows bitlocker fast startup grub boot picker uefi bootnext song song trong windows, sao luu khoa khoi phuc bitlocker (recovery key) va tam dung bitlocker truoc khi thu nho o c:. tat fast startup: control panel → power options → choose what the power buttons do → bo chon turn on fast startup. mo disk management trong windows, chuot phai o c: → shrink volume tach trong it nhat 40–64 gb (de nguyen unallocated). khoi dong usb nidoos va chon cai dat nidoos song song voi windows boot manager. nidoos tu bat os-prober va hien thi man hinh chon os bang bieu tuong gon gang. meo: khi chuyen sang windows bang nidohub → he thong → bo chon khoi dong, nidoos dung uefi bootnext giup windows co bitlocker khoi dong muot ma khong hoi lai khoa khoi phuc. nido-boot-ctl status --json">
             <details class="help-details">
               <summary class="help-summary">
                 <div class="help-summary-copy">
@@ -288,8 +288,8 @@
                 </ol>
             <div class="help-cmds">
               <div class="help-cmd">
-                <code>nido-boot-picker status --json</code>
-                <button type="button" class="help-copy-btn" data-copy-text="nido-boot-picker status --json" data-copy-label="Chép lệnh" data-copied-label="Đã chép">Chép lệnh</button>
+                <code>nido-boot-ctl status --json</code>
+                <button type="button" class="help-copy-btn" data-copy-text="nido-boot-ctl status --json" data-copy-label="Chép lệnh" data-copied-label="Đã chép">Chép lệnh</button>
               </div>
             </div>
               </div>

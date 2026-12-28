@@ -87,7 +87,7 @@
         "song song"
       ],
       "commands": [
-        "nido-boot-picker status --json"
+        "nido-boot-ctl status --json"
       ]
     },
     {

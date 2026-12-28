@@ -167,7 +167,7 @@
   ],
   "troubleshooterRoutes": {
     "usb-boot": { "article": "create-usb-install", "cmd": "sha256sum --ignore-missing -c SHA256SUMS.txt" },
-    "dualboot-win": { "article": "dualboot-windows", "cmd": "nido-boot-picker status --json" },
+    "dualboot-win": { "article": "dualboot-windows", "cmd": "nido-boot-ctl status --json" },
     "dualboot-mac": { "article": "dualboot-macos", "cmd": "nido-doctor --hw-audit" },
     "wifi": { "article": "wifi-macbook-broadcom", "cmd": "sudo /usr/libexec/ubuntu-nido/detect-broadcom-wl && nmcli device status" },
     "gpu": { "article": "gpu-nvidia-intel-amd", "cmd": "nido-doctor --hw-audit" },
@@ -312,7 +312,7 @@
         ]
       },
       "commands": [
-        "nido-boot-picker status --json"
+        "nido-boot-ctl status --json"
       ]
     },
     {

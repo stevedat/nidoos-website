@@ -57,7 +57,7 @@
   }
   </script>
 </head>
-<body data-page-lang="ja" data-page-kind="help" data-help-routes="{&quot;usb-boot&quot;: {&quot;article&quot;: &quot;create-usb-install&quot;, &quot;cmd&quot;: &quot;sha256sum --ignore-missing -c SHA256SUMS.txt&quot;}, &quot;dualboot-win&quot;: {&quot;article&quot;: &quot;dualboot-windows&quot;, &quot;cmd&quot;: &quot;nido-boot-picker status --json&quot;}, &quot;dualboot-mac&quot;: {&quot;article&quot;: &quot;dualboot-macos&quot;, &quot;cmd&quot;: &quot;nido-doctor --hw-audit&quot;}, &quot;wifi&quot;: {&quot;article&quot;: &quot;wifi-macbook-broadcom&quot;, &quot;cmd&quot;: &quot;sudo /usr/libexec/ubuntu-nido/detect-broadcom-wl &amp;&amp; nmcli device status&quot;}, &quot;gpu&quot;: {&quot;article&quot;: &quot;gpu-nvidia-intel-amd&quot;, &quot;cmd&quot;: &quot;nido-doctor --hw-audit&quot;}, &quot;printer&quot;: {&quot;article&quot;: &quot;printers-audio-bluetooth&quot;, &quot;cmd&quot;: &quot;nido-hub --page printers&quot;}, &quot;recovery&quot;: {&quot;article&quot;: &quot;updates-btrfs-rollback&quot;, &quot;cmd&quot;: &quot;nido-snapshot list&quot;}, &quot;ai-apps&quot;: {&quot;article&quot;: &quot;nidoai-local-cloud-off&quot;, &quot;cmd&quot;: &quot;nido-hub --page ai-settings&quot;}}">
+<body data-page-lang="ja" data-page-kind="help" data-help-routes="{&quot;usb-boot&quot;: {&quot;article&quot;: &quot;create-usb-install&quot;, &quot;cmd&quot;: &quot;sha256sum --ignore-missing -c SHA256SUMS.txt&quot;}, &quot;dualboot-win&quot;: {&quot;article&quot;: &quot;dualboot-windows&quot;, &quot;cmd&quot;: &quot;nido-boot-ctl status --json&quot;}, &quot;dualboot-mac&quot;: {&quot;article&quot;: &quot;dualboot-macos&quot;, &quot;cmd&quot;: &quot;nido-doctor --hw-audit&quot;}, &quot;wifi&quot;: {&quot;article&quot;: &quot;wifi-macbook-broadcom&quot;, &quot;cmd&quot;: &quot;sudo /usr/libexec/ubuntu-nido/detect-broadcom-wl &amp;&amp; nmcli device status&quot;}, &quot;gpu&quot;: {&quot;article&quot;: &quot;gpu-nvidia-intel-amd&quot;, &quot;cmd&quot;: &quot;nido-doctor --hw-audit&quot;}, &quot;printer&quot;: {&quot;article&quot;: &quot;printers-audio-bluetooth&quot;, &quot;cmd&quot;: &quot;nido-hub --page printers&quot;}, &quot;recovery&quot;: {&quot;article&quot;: &quot;updates-btrfs-rollback&quot;, &quot;cmd&quot;: &quot;nido-snapshot list&quot;}, &quot;ai-apps&quot;: {&quot;article&quot;: &quot;nidoai-local-cloud-off&quot;, &quot;cmd&quot;: &quot;nido-hub --page ai-settings&quot;}}">
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="/ja" aria-label="NidoOS ホーム">
@@ -268,7 +268,7 @@
               </div>
             </details>
           </article>
-          <article class="help-card" id="dualboot-windows" data-help-article data-cat="dualboot" data-search="dualboot-windows dualboot dual-boot safely alongside windows 10 / 11 prepare windows so bitlocker never locks your drive, keep windows boot manager intact, and switch os cleanly via nidoos grub boot picker. dual-boot dualboot windows bitlocker fast startup grub boot picker uefi bootnext song song in windows, open settings → privacy &amp; security → device encryption (or bitlocker) and back up your recovery key, then suspend protection before shrinking the c: drive. disable windows fast startup: control panel → power options → choose what the power buttons do → uncheck turn on fast startup. open disk management in windows, right-click c: → shrink volume by at least 40–64 gb (leave it as unallocated space). boot nidoos usb and choose install nidoos alongside windows boot manager. nidoos automatically enables os-prober and configures its clean icon grub picker. tip: switching to windows from nidohub → system → boot picker uses uefi bootnext so windows bitlocker stays unlocked without asking for a recovery key. nido-boot-picker status --json">
+          <article class="help-card" id="dualboot-windows" data-help-article data-cat="dualboot" data-search="dualboot-windows dualboot dual-boot safely alongside windows 10 / 11 prepare windows so bitlocker never locks your drive, keep windows boot manager intact, and switch os cleanly via nidoos grub boot picker. dual-boot dualboot windows bitlocker fast startup grub boot picker uefi bootnext song song in windows, open settings → privacy &amp; security → device encryption (or bitlocker) and back up your recovery key, then suspend protection before shrinking the c: drive. disable windows fast startup: control panel → power options → choose what the power buttons do → uncheck turn on fast startup. open disk management in windows, right-click c: → shrink volume by at least 40–64 gb (leave it as unallocated space). boot nidoos usb and choose install nidoos alongside windows boot manager. nidoos automatically enables os-prober and configures its clean icon grub picker. tip: switching to windows from nidohub → system → boot picker uses uefi bootnext so windows bitlocker stays unlocked without asking for a recovery key. nido-boot-ctl status --json">
             <details class="help-details">
               <summary class="help-summary">
                 <div class="help-summary-copy">
@@ -288,8 +288,8 @@
                 </ol>
             <div class="help-cmds">
               <div class="help-cmd">
-                <code>nido-boot-picker status --json</code>
-                <button type="button" class="help-copy-btn" data-copy-text="nido-boot-picker status --json" data-copy-label="Copy" data-copied-label="Copied">Copy</button>
+                <code>nido-boot-ctl status --json</code>
+                <button type="button" class="help-copy-btn" data-copy-text="nido-boot-ctl status --json" data-copy-label="Copy" data-copied-label="Copied">Copy</button>
               </div>
             </div>
               </div>

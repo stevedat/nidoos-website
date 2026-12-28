@@ -47,7 +47,7 @@ Prepare Windows so BitLocker never locks your drive, keep Windows Boot Manager i
 3. Open Disk Management in Windows, right-click C: → Shrink Volume by at least 40–64 GB (leave it as Unallocated space).
 4. Boot NidoOS USB and choose Install NidoOS alongside Windows Boot Manager. NidoOS automatically enables os-prober and configures its clean icon GRUB picker.
 5. Tip: Switching to Windows from NidoHub → System → Boot Picker uses UEFI BootNext so Windows BitLocker stays unlocked without asking for a recovery key.
-Command: `nido-boot-picker status --json`
+Command: `nido-boot-ctl status --json`
 
 ### Install or Dual-Boot on Older Intel MacBooks (2015–2019) (https://nidoos.nido-holdings.com/help#dualboot-macos)
 Tested live on MacBook Air 2015 (MacBookAir7,2) — full APFS detection, Broadcom Wi-Fi autoload, FaceTimeHD webcam, and deep sleep.
