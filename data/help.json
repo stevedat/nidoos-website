@@ -87,7 +87,8 @@
       "ticketSubmit": "Submit support ticket",
       "ticketSending": "Sending...",
       "ticketSuccess": "Support ticket received",
-      "ticketPrivacy": "Zero ads, zero tracking. Only the text and redacted bundle you explicitly submit are sent to telemetry.nido-holdings.com.",
+      "ticketTurnstileRequired": "Please complete the Cloudflare security check above before submitting.",
+      "ticketPrivacy": "Zero ads, zero tracking. Protected by Cloudflare Turnstile; only the text and redacted bundle you explicitly submit are sent to telemetry.nido-holdings.com.",
       "aiNote": "Tip: Already on NidoOS? Ask NidoAI directly on your desktop — these guides are built into its offline system knowledge base (nido-kb).",
       "llmsLabel": "AI / LLM Docs Index (/llms.txt)"
     },
@@ -134,7 +135,8 @@
       "ticketSubmit": "Gửi phiếu hỗ trợ",
       "ticketSending": "Đang gửi...",
       "ticketSuccess": "Đã tiếp nhận phiếu hỗ trợ",
-      "ticketPrivacy": "Không quảng cáo, không theo dõi ngầm. Chỉ nội dung bạn chủ động điền và tệp chẩn đoán đã lọc mới được gửi về telemetry.nido-holdings.com.",
+      "ticketTurnstileRequired": "Vui lòng hoàn tất xác minh bảo mật Cloudflare phía trên trước khi gửi.",
+      "ticketPrivacy": "Không quảng cáo, không theo dõi ngầm. Bảo vệ chống spam bằng Cloudflare Turnstile; chỉ nội dung bạn điền và tệp chẩn đoán đã lọc mới được gửi về telemetry.nido-holdings.com.",
       "aiNote": "Mẹo: Nếu đã cài NidoOS, bạn có thể hỏi thẳng NidoAI ngay trên máy — toàn bộ hướng dẫn cốt lõi đã nạp sẵn vào kho tri thức ngoại tuyến (nido-kb).",
       "llmsLabel": "Chỉ mục tài liệu cho AI (/llms.txt)"
     }

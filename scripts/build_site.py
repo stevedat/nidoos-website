@@ -169,6 +169,13 @@ def build_head(
         if item["lang"] != lang
     )
 
+    turnstile_head = (
+        '\n  <link rel="preconnect" href="https://challenges.cloudflare.com" />'
+        '\n  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onNidoHelpTurnstileLoad&render=explicit" async defer></script>'
+        if page_kind == "help"
+        else ""
+    )
+
     return f"""<!doctype html>
 <html lang="{esc(lang)}" data-theme="light">
 <head>
@@ -198,7 +205,7 @@ def build_head(
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/styles.css" />{json_ld}
+  <link rel="stylesheet" href="/assets/styles.css" />{turnstile_head}{json_ld}
 </head>"""
 
 
@@ -1020,7 +1027,13 @@ def render_help_page(loc: dict, all_locales: list[dict], help_data: dict) -> str
             <p>{esc(ui['ticketSub'])}</p>
           </div>
 
-          <form class="help-ticket-form" data-support-ticket-form data-sending="{esc(ui['ticketSending'])}" data-submit-label="{esc(ui['ticketSubmit'])}" data-success-label="{esc(ui['ticketSuccess'])}">
+          <form class="help-ticket-form" data-support-ticket-form data-sending="{esc(ui['ticketSending'])}" data-submit-label="{esc(ui['ticketSubmit'])}" data-success-label="{esc(ui['ticketSuccess'])}" data-turnstile-sitekey="0x4AAAAAAHFNnD56WE4Cqqj7" data-turnstile-action="nidoos_support_ticket" data-turnstile-required="{esc(ui.get('ticketTurnstileRequired', 'Please complete the security check before submitting.'))}">
+            <div class="help-hp-field" aria-hidden="true">
+              <label>
+                <span>Website</span>
+                <input type="text" name="website" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
             <div class="help-form-grid">
               <label class="help-field">
                 <span>{esc(ui['ticketTier'])}</span>
@@ -1067,6 +1080,10 @@ def render_help_page(loc: dict, all_locales: list[dict], help_data: dict) -> str
               <span>{esc(ui['ticketDiagLabel'])}</span>
               <textarea name="diagnostics" rows="3" data-ticket-diagnostics placeholder="{esc('Dán hoặc đính kèm tệp support-bundle.txt từ mục trên...' if lang == 'vi' else 'Paste or attach support-bundle.txt from above...')}"></textarea>
             </label>
+
+            <div class="help-turnstile-wrap">
+              <div id="help-turnstile-widget" data-turnstile-mount></div>
+            </div>
 
             <div class="help-ticket-footer">
               <p class="help-privacy-note">{esc(ui['ticketPrivacy'])}</p>

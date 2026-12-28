@@ -3,6 +3,11 @@
 
   const LATEST_JSON_URL = "https://downloads.nido-holdings.com/latest.json";
 
+  let onTurnstileReady = null;
+  window.onNidoHelpTurnstileLoad = function () {
+    if (typeof onTurnstileReady === "function") onTurnstileReady();
+  };
+
   const state = {
     arch: "amd64",
     releaseId: "v1.0.0",
@@ -998,13 +1003,96 @@
     const ticketForm = document.querySelector("[data-support-ticket-form]");
     const ticketStatus = document.querySelector("[data-ticket-status]");
     const ticketSubmit = document.querySelector("[data-ticket-submit]");
+    const turnstileMount = document.querySelector("[data-turnstile-mount]");
     if (ticketForm && ticketStatus && ticketSubmit) {
+      const formLoadedAt = Date.now();
+      const sitekey = ticketForm.getAttribute("data-turnstile-sitekey") || "";
+      const turnstileAction = ticketForm.getAttribute("data-turnstile-action") || "nidoos_support_ticket";
+      const turnstileRequiredMsg =
+        ticketForm.getAttribute("data-turnstile-required") ||
+        "Please complete the Cloudflare security check before submitting.";
+      let turnstileWidgetId;
+      let turnstileToken = "";
+      let lastRenderedTheme = "";
+
+      const currentTurnstileTheme = () =>
+        document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+
+      const mountTurnstile = (forceRerender = false) => {
+        if (!turnstileMount || !sitekey || !window.turnstile || typeof window.turnstile.render !== "function") {
+          return;
+        }
+        const nextTheme = currentTurnstileTheme();
+        if (turnstileWidgetId !== undefined && !forceRerender && nextTheme === lastRenderedTheme) {
+          return;
+        }
+        if (turnstileWidgetId !== undefined && typeof window.turnstile.remove === "function") {
+          try {
+            window.turnstile.remove(turnstileWidgetId);
+          } catch (_) {
+            // ignore stale widget cleanup error
+          }
+          turnstileWidgetId = undefined;
+          turnstileToken = "";
+        }
+        const pageLang = (document.body.getAttribute("data-page-lang") || "auto").toLowerCase();
+        const langMap = { zh: "zh-CN", en: "en", vi: "vi", ja: "ja", ko: "ko", de: "de", fr: "fr", es: "es" };
+        lastRenderedTheme = nextTheme;
+        turnstileWidgetId = window.turnstile.render(turnstileMount, {
+          sitekey,
+          action: turnstileAction,
+          theme: nextTheme,
+          language: langMap[pageLang] || "auto",
+          callback: (token) => {
+            turnstileToken = typeof token === "string" ? token : "";
+          },
+          "expired-callback": () => {
+            turnstileToken = "";
+          },
+          "error-callback": () => {
+            turnstileToken = "";
+          },
+        });
+      };
+
+      onTurnstileReady = () => mountTurnstile(false);
+      if (window.turnstile && typeof window.turnstile.render === "function") {
+        mountTurnstile(false);
+      }
+
+      if (typeof MutationObserver === "function") {
+        const themeObs = new MutationObserver(() => {
+          if (turnstileWidgetId !== undefined && currentTurnstileTheme() !== lastRenderedTheme) {
+            mountTurnstile(true);
+          }
+        });
+        themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      }
+
       ticketForm.addEventListener("submit", async (ev) => {
         ev.preventDefault();
         const fd = new FormData(ticketForm);
         const sendingTxt = ticketForm.getAttribute("data-sending") || "Sending...";
         const origTxt = ticketForm.getAttribute("data-submit-label") || "Submit";
         const okPrefix = ticketForm.getAttribute("data-success-label") || "Ticket received";
+
+        let liveToken = turnstileToken;
+        if (!liveToken && window.turnstile && turnstileWidgetId !== undefined && typeof window.turnstile.getResponse === "function") {
+          liveToken = window.turnstile.getResponse(turnstileWidgetId) || "";
+        }
+        if (!liveToken) {
+          liveToken = String(fd.get("cf-turnstile-response") || "").trim();
+        }
+        if (sitekey && !liveToken) {
+          ticketStatus.className = "help-ticket-status is-err";
+          ticketStatus.textContent = turnstileRequiredMsg;
+          ticketStatus.hidden = false;
+          if (turnstileMount && typeof turnstileMount.scrollIntoView === "function") {
+            turnstileMount.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          return;
+        }
+
         ticketSubmit.disabled = true;
         ticketSubmit.textContent = sendingTxt;
         ticketStatus.hidden = true;
@@ -1021,6 +1109,9 @@
             desktopVersion: "web-help",
             arch: state.arch || "amd64",
             uiLang: document.body.getAttribute("data-page-lang") || "en",
+            website: String(fd.get("website") || ""),
+            formDwellMs: Math.max(0, Date.now() - formLoadedAt),
+            "cf-turnstile-response": liveToken,
           };
           const resp = await fetch("https://telemetry.nido-holdings.com/v1/os/feedback", {
             method: "POST",
@@ -1042,6 +1133,10 @@
         } finally {
           ticketSubmit.disabled = false;
           ticketSubmit.textContent = origTxt;
+          turnstileToken = "";
+          if (window.turnstile && turnstileWidgetId !== undefined && typeof window.turnstile.reset === "function") {
+            window.turnstile.reset(turnstileWidgetId);
+          }
         }
       });
     }

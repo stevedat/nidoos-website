@@ -2266,6 +2266,25 @@ a:hover {
 .help-ticket-form {
   display: grid;
   gap: 14px;
+  position: relative;
+}
+
+.help-hp-field {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.help-turnstile-wrap {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
 }
 
 .help-ticket-footer {

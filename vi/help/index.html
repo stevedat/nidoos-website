@@ -42,6 +42,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="preconnect" href="https://challenges.cloudflare.com" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onNidoHelpTurnstileLoad&render=explicit" async defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -592,7 +594,13 @@
             <p>Đính kèm tệp chẩn đoán đã ẩn thông tin cá nhân để đội ngũ thấy ngay phần cứng, kernel và kết quả nido-doctor ngay tin nhắn đầu tiên.</p>
           </div>
 
-          <form class="help-ticket-form" data-support-ticket-form data-sending="Đang gửi..." data-submit-label="Gửi phiếu hỗ trợ" data-success-label="Đã tiếp nhận phiếu hỗ trợ">
+          <form class="help-ticket-form" data-support-ticket-form data-sending="Đang gửi..." data-submit-label="Gửi phiếu hỗ trợ" data-success-label="Đã tiếp nhận phiếu hỗ trợ" data-turnstile-sitekey="0x4AAAAAAHFNnD56WE4Cqqj7" data-turnstile-action="nidoos_support_ticket" data-turnstile-required="Vui lòng hoàn tất xác minh bảo mật Cloudflare phía trên trước khi gửi.">
+            <div class="help-hp-field" aria-hidden="true">
+              <label>
+                <span>Website</span>
+                <input type="text" name="website" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
             <div class="help-form-grid">
               <label class="help-field">
                 <span>Mức độ hỗ trợ</span>
@@ -640,8 +648,12 @@
               <textarea name="diagnostics" rows="3" data-ticket-diagnostics placeholder="Dán hoặc đính kèm tệp support-bundle.txt từ mục trên..."></textarea>
             </label>
 
+            <div class="help-turnstile-wrap">
+              <div id="help-turnstile-widget" data-turnstile-mount></div>
+            </div>
+
             <div class="help-ticket-footer">
-              <p class="help-privacy-note">Không quảng cáo, không theo dõi ngầm. Chỉ nội dung bạn chủ động điền và tệp chẩn đoán đã lọc mới được gửi về telemetry.nido-holdings.com.</p>
+              <p class="help-privacy-note">Không quảng cáo, không theo dõi ngầm. Bảo vệ chống spam bằng Cloudflare Turnstile; chỉ nội dung bạn điền và tệp chẩn đoán đã lọc mới được gửi về telemetry.nido-holdings.com.</p>
               <button type="submit" class="btn-primary" data-ticket-submit>Gửi phiếu hỗ trợ</button>
             </div>
             <div class="help-ticket-status" data-ticket-status hidden></div>
