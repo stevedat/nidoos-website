@@ -6,7 +6,14 @@
     <atom:link href="https://nidoos.nido-holdings.com/vi/rss.xml" rel="self" type="application/rss+xml" />
     <description>Thông báo phát hành chính thức, cập nhật bộ cài và nhật ký thay đổi của NidoOS — không gian làm việc tĩnh lặng và sẵn sàng (nền kỹ thuật Ubuntu 26.04 LTS).</description>
     <language>vi-VN</language>
-    <lastBuildDate>Mon, 28 Dec 2026 06:55:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 08:50:00 +0000</lastBuildDate>
+    <item>
+      <title>NidoOS 1.0.1 LTS — Bản phát hành Production Chính thức (amd64 &amp; arm64)</title>
+      <link>https://github.com/stevedat/Nido_OS/releases/tag/v1.0.1</link>
+      <guid isPermaLink="false">nidoos-release-v1.0.1-20261228-vi</guid>
+      <pubDate>Mon, 28 Dec 2026 08:50:00 +0000</pubDate>
+      <description>NidoOS 1.0.1 LTS phát hành bộ đôi ISO production mới nhất — amd64 (4.38 GiB, 1.694 gói) và arm64 (2.88 GiB, 1.683 gói) — tích hợp sẵn bản vá lưới 5 cột App Launcher, hiển thị đúng icon theo theme và gộp trùng Brave ngay trên Live USB (nido-desktop-settings 0.2.107, nido-desktop 0.2.139), kho tri thức Trung tâm Trợ giúp ngoại tuyến trong nido-kb, liên kết hỗ trợ trong NidoHub 0.3.52, đồng bộ lệnh nido-boot-ctl và cổng Trợ giúp 8 ngôn ngữ có chống bot Turnstile (/vi/help).</description>
+    </item>
     <item>
       <title>NidoOS 1.0.0 LTS — Bản phát hành chính thức ổn định (amd64 &amp; arm64)</title>
       <link>https://github.com/stevedat/Nido_OS/releases/tag/v1.0.0</link>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "osVersion": "1.0.0",
+  "osVersion": "1.0.1",
   "helpUrl": "https://nidoos.nido-holdings.com/help",
   "helpUrlVi": "https://nidoos.nido-holdings.com/vi/help",
   "discussionsUrl": "https://github.com/stevedat/Nido_OS/discussions",
@@ -11,8 +11,8 @@
       "urlEn": "https://nidoos.nido-holdings.com/help#create-usb-install",
       "urlVi": "https://nidoos.nido-holdings.com/vi/help#create-usb-install",
       "title": {
-        "en": "Create a Bootable USB & Install NidoOS 1.0.0 LTS",
-        "vi": "Tạo USB cài đặt & Cài mới NidoOS 1.0.0 LTS"
+        "en": "Create a Bootable USB & Install NidoOS 1.0.1 LTS",
+        "vi": "Tạo USB cài đặt & Cài mới NidoOS 1.0.1 LTS"
       },
       "summary": {
         "en": "Flash the verified ISO cleanly on Windows, macOS, or Linux, enter your computer's UEFI Boot Menu, and install in ~10 minutes.",
@@ -219,7 +219,7 @@
         "vi": "Cập nhật bảo mật, Quay lui Btrfs Snapshot & Khôi phục hệ thống"
       },
       "summary": {
-        "en": "Keep NidoOS 1.0.0 LTS patched automatically, roll back any bad change in one reboot, and create encrypted personal backups.",
+        "en": "Keep NidoOS 1.0.1 LTS patched automatically, roll back any bad change in one reboot, and create encrypted personal backups.",
         "vi": "Cập nhật vá lỗi bảo mật tự động, quay lui trạng thái cũ chỉ với 1 lần khởi động lại và sao lưu dữ liệu cá nhân có mã hóa."
       },
       "tags": [

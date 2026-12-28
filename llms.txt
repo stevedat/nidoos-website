@@ -1,6 +1,6 @@
 # NidoOS
 
-> NidoOS 1.0.0 LTS is a calm, ad-free, AI-native desktop Linux distribution built on Ubuntu 26.04 LTS (`resolute`) with GNOME Wayland (`Nido Calm Shell`), NidoOffice, NidoBox (LocalSend v2.1 LAN sharing & offline OCR), SenBoard 8-language input, and optional NidoAI (1-click OFF).
+> NidoOS 1.0.1 LTS is a calm, ad-free, AI-native desktop Linux distribution built on Ubuntu 26.04 LTS (`resolute`) with GNOME Wayland (`Nido Calm Shell`), NidoOffice, NidoBox (LocalSend v2.1 LAN sharing & offline OCR), SenBoard 8-language input, and optional NidoAI (1-click OFF).
 
 ## Core Links
 - Website: https://nidoos.nido-holdings.com/
@@ -8,9 +8,9 @@
 - Help Center (EN): https://nidoos.nido-holdings.com/help
 - Help Center (VI): https://nidoos.nido-holdings.com/vi/help
 - Official ISO Metadata (JSON): https://downloads.nido-holdings.com/latest.json
-- Official ISO (amd64, 4.38 GiB): https://downloads.nido-holdings.com/releases/v1.0.0/NidoOS-desktop-amd64.iso
-- Official ISO (arm64, 2.88 GiB): https://downloads.nido-holdings.com/releases/v1.0.0/NidoOS-desktop-arm64.iso
-- SHA-256 Checksums: https://downloads.nido-holdings.com/releases/v1.0.0/SHA256SUMS.txt
+- Official ISO (amd64, 4.38 GiB): https://downloads.nido-holdings.com/releases/v1.0.1/NidoOS-desktop-amd64.iso
+- Official ISO (arm64, 2.88 GiB): https://downloads.nido-holdings.com/releases/v1.0.1/NidoOS-desktop-arm64.iso
+- SHA-256 Checksums: https://downloads.nido-holdings.com/releases/v1.0.1/SHA256SUMS.txt
 - Signed APT Repository: https://apt.nido-holdings.com
 - Public ISO Builder & Issue Tracker: https://github.com/stevedat/Nido_OS
 - Community Forum (GitHub Discussions): https://github.com/stevedat/Nido_OS/discussions
@@ -24,18 +24,18 @@
 - Listed Hardware Profiles (12): MacBook Air (2015–2017 · Intel), MacBook Pro 13" / 15" (2015–2017 · Intel), MacBook Air / Pro (2018–2020 · T2), MacBook Air / Pro (Apple Silicon M1–M4), Dell Latitude / Inspiron / XPS (Intel), HP ProBook / EliteBook / Pavilion (Intel), Lenovo ThinkPad T / X / L / E Series, AMD Ryzen Laptops (HP / Dell / ASUS / Acer), Intel Desktop PC (Office & School Lab), Intel Mini PC (N100 / N200 / Core U), AMD Ryzen Desktop PC & APU (AM4 / AM5), Intel / Ryzen Workstation + Discrete GPU
 
 ## Help Center Guides
-### Create a Bootable USB & Install NidoOS 1.0.0 LTS (https://nidoos.nido-holdings.com/help#create-usb-install)
+### Create a Bootable USB & Install NidoOS 1.0.1 LTS (https://nidoos.nido-holdings.com/help#create-usb-install)
 Flash the verified ISO cleanly on Windows, macOS, or Linux, enter your computer's UEFI Boot Menu, and install in ~10 minutes.
 1. Download NidoOS-desktop-amd64.iso (PC / Intel & AMD laptops / Intel MacBooks) or arm64 (Apple Silicon VMs) from /hardware.
 2. Flash onto an 8 GB+ USB stick using Rufus (Windows, select GPT + UEFI, DD Image mode if prompted), BalenaEtcher (macOS/Linux), or Ventoy.
 3. Restart and tap your Boot Menu key: Dell F12 · HP F9 or Esc · Lenovo F12 or Novo button · ASUS Esc or F8 · Acer F12 · Intel MacBook hold Option (⌥).
 4. In BIOS/UEFI, ensure Storage Mode is AHCI (not Intel RST/RAID) if your internal SSD is hidden in the installer.
-5. Choose Start NidoOS 1.0.0 (or Vietnamese entry right below), test Wi-Fi/audio in Live mode, then run the NidoOS Installer.
+5. Choose Start NidoOS 1.0.1 (or Vietnamese entry right below), test Wi-Fi/audio in Live mode, then run the NidoOS Installer.
 Command: `sha256sum --ignore-missing -c SHA256SUMS.txt`
 
 ### Verify ISO Integrity (SHA-256) Before Flashing (https://nidoos.nido-holdings.com/help#verify-iso-checksum)
 Avoid corrupted USB installs by matching your downloaded ISO against the official SHA256SUMS.txt.
-1. Download SHA256SUMS.txt into the same folder as your NidoOS ISO from downloads.nido-holdings.com/releases/v1.0.0/SHA256SUMS.txt.
+1. Download SHA256SUMS.txt into the same folder as your NidoOS ISO from downloads.nido-holdings.com/releases/v1.0.1/SHA256SUMS.txt.
 2. On Linux/NidoOS: run sha256sum --ignore-missing -c SHA256SUMS.txt and confirm OK.
 3. On macOS: run shasum -a 256 NidoOS-desktop-amd64.iso and compare with SHA256SUMS.txt.
 4. On Windows PowerShell: run Get-FileHash .\NidoOS-desktop-amd64.iso -Algorithm SHA256.
@@ -61,7 +61,7 @@ Command: `nido-doctor --hw-audit`
 
 ### Fix Broadcom Wi-Fi & FaceTimeHD Webcam (MacBook Air / Older Laptops) (https://nidoos.nido-holdings.com/help#wifi-macbook-broadcom)
 Unload conflicting open drivers (b43/bcma/ssb) to activate the Broadcom wl driver and install the FaceTimeHD camera module.
-1. NidoOS 1.0.0 LTS ships detect-broadcom-wl to automatically blacklist conflicting modules and load wl on Live USB and installed systems.
+1. NidoOS 1.0.1 LTS ships detect-broadcom-wl to automatically blacklist conflicting modules and load wl on Live USB and installed systems.
 2. If a MacBook Air 2015–2017 still shows no Wi-Fi right after boot, run the single reload command below.
 3. To enable the built-in MacBook Air/Pro PCIe webcam after connecting to Wi-Fi, install nido-facetimehd-dkms from APT (already signed in apt.nido-holdings.com).
 4. If Wi-Fi still cannot connect on an unfamiliar card, open NidoHub → Security, Privacy & Support → Export offline support bundle and inspect it above.
@@ -87,9 +87,9 @@ Command: `nido-hub --page printers`
 Command: `lpstat -p -d`
 
 ### Security Updates, Btrfs Snapshots & System Recovery (https://nidoos.nido-holdings.com/help#updates-btrfs-rollback)
-Keep NidoOS 1.0.0 LTS patched automatically, roll back any bad change in one reboot, and create encrypted personal backups.
+Keep NidoOS 1.0.1 LTS patched automatically, roll back any bad change in one reboot, and create encrypted personal backups.
 1. Security updates from Ubuntu 26.04 LTS and apt.nido-holdings.com (resolute-security) arrive automatically without nagging pop-ups.
-2. To upgrade all packages manually anytime (including upgrading NidoOS 0.2.1 preview to 1.0.0 LTS), run sudo apt update && sudo apt upgrade -y or click Update in NidoHub.
+2. To upgrade all packages manually anytime (including upgrading NidoOS 0.2.1 preview to 1.0.1 LTS), run sudo apt update && sudo apt upgrade -y or click Update in NidoHub.
 3. On Btrfs installations, NidoOS automatically creates a pre-upgrade snapshot via nido-apt-pre-snapshot. If an update ever causes trouble, select the previous snapshot in GRUB or manage snapshots via nido-snapshot.
 4. For full personal document & config backups to an external USB drive, open NidoHub → Devices & System → Backup & Recovery (encrypted vault via nido-recovery).
 Command: `sudo apt update && sudo apt upgrade -y`

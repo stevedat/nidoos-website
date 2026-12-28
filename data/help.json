@@ -12,40 +12,40 @@
   "meta": {
     "en": {
       "title": "NidoOS Help Center — Install, Dual-Boot, Hardware & Support",
-      "description": "Step-by-step guides for installing NidoOS 1.0.0 LTS, safe Windows/macOS dual-boot, hardware & Wi-Fi drivers, Btrfs recovery, local support-bundle analyzer, and priority Fleet support."
+      "description": "Step-by-step guides for installing NidoOS 1.0.1 LTS, safe Windows/macOS dual-boot, hardware & Wi-Fi drivers, Btrfs recovery, local support-bundle analyzer, and priority Fleet support."
     },
     "vi": {
       "title": "Trung tâm Trợ giúp NidoOS — Cài đặt, Dual-Boot, Phần cứng & Hỗ trợ",
-      "description": "Hướng dẫn từng bước cài đặt NidoOS 1.0.0 LTS, chạy song song Windows/macOS an toàn, driver Wi-Fi/GPU, khôi phục Btrfs, trình đọc gói chẩn đoán ngoại tuyến và hỗ trợ ưu tiên."
+      "description": "Hướng dẫn từng bước cài đặt NidoOS 1.0.1 LTS, chạy song song Windows/macOS an toàn, driver Wi-Fi/GPU, khôi phục Btrfs, trình đọc gói chẩn đoán ngoại tuyến và hỗ trợ ưu tiên."
     },
     "ja": {
       "title": "NidoOS ヘルプセンター — インストール・デュアルブート・サポート",
-      "description": "NidoOS 1.0.0 LTS のインストール、Windows/macOS デュアルブート、ハードウェア、復旧、オフライン診断バンドル解析ガイド。"
+      "description": "NidoOS 1.0.1 LTS のインストール、Windows/macOS デュアルブート、ハードウェア、復旧、オフライン診断バンドル解析ガイド。"
     },
     "ko": {
       "title": "NidoOS 도움말 센터 — 설치, 듀얼 부팅, 하드웨어 및 지원",
-      "description": "NidoOS 1.0.0 LTS 설치, 안전한 Windows/macOS 듀얼 부팅, 드라이버, 복구 및 오프라인 진단 번들 분석 가이드."
+      "description": "NidoOS 1.0.1 LTS 설치, 안전한 Windows/macOS 듀얼 부팅, 드라이버, 복구 및 오프라인 진단 번들 분석 가이드."
     },
     "zh": {
       "title": "NidoOS 帮助中心 — 安装、双系统、硬件与支持",
-      "description": "NidoOS 1.0.0 LTS 安装、安全 Windows/macOS 双系统、硬件驱动、Btrfs 恢复及本地诊断包分析指南。"
+      "description": "NidoOS 1.0.1 LTS 安装、安全 Windows/macOS 双系统、硬件驱动、Btrfs 恢复及本地诊断包分析指南。"
     },
     "de": {
       "title": "NidoOS Hilfe-Center — Installation, Dual-Boot, Hardware & Support",
-      "description": "Anleitungen für NidoOS 1.0.0 LTS: USB-Installation, sicheres Windows/macOS Dual-Boot, Treiber, Btrfs-Wiederherstellung und lokaler Diagnose-Analyzer."
+      "description": "Anleitungen für NidoOS 1.0.1 LTS: USB-Installation, sicheres Windows/macOS Dual-Boot, Treiber, Btrfs-Wiederherstellung und lokaler Diagnose-Analyzer."
     },
     "fr": {
       "title": "Centre d’aide NidoOS — Installation, Dual-Boot, Matériel & Support",
-      "description": "Guides NidoOS 1.0.0 LTS : installation USB, dual-boot Windows/macOS sûr, pilotes, restauration Btrfs et analyseur local de diagnostic."
+      "description": "Guides NidoOS 1.0.1 LTS : installation USB, dual-boot Windows/macOS sûr, pilotes, restauration Btrfs et analyseur local de diagnostic."
     },
     "es": {
       "title": "Centro de ayuda de NidoOS — Instalación, Dual-Boot, Hardware y Soporte",
-      "description": "Guías de NidoOS 1.0.0 LTS: instalación USB, dual-boot seguro con Windows/macOS, controladores, recuperación Btrfs y analizador local."
+      "description": "Guías de NidoOS 1.0.1 LTS: instalación USB, dual-boot seguro con Windows/macOS, controladores, recuperación Btrfs y analizador local."
     }
   },
   "ui": {
     "en": {
-      "eyebrow": "NidoOS 1.0.0 LTS · Self-Service & Support",
+      "eyebrow": "NidoOS 1.0.1 LTS · Self-Service & Support",
       "title": "How can we help?",
       "sub": "Clear guides for USB install, safe dual-boot, hardware drivers, and recovery — plus an on-device diagnostic analyzer that reads your offline support bundle locally in your browser.",
       "searchPlaceholder": "Search guides, error messages, Wi-Fi, BitLocker, GRUB... (press /)",
@@ -64,7 +64,7 @@
       "bundleAttach": "Attach redacted log to ticket below",
       "bundleClean": "All checks look healthy (0 FAIL / 0 WARN found).",
       "guidesHeading": "Guides & Solutions",
-      "guidesSub": "Maintained alongside NidoOS 1.0.0 LTS and also indexed inside NidoAI for offline answers on your PC.",
+      "guidesSub": "Maintained alongside NidoOS 1.0.1 LTS and also indexed inside NidoAI for offline answers on your PC.",
       "tiersHeading": "Community & Priority Support",
       "tiersSub": "NidoOS is 100% free with every feature unlocked. Choose the support channel that fits your setup.",
       "ticketHeading": "Send a Support Request",
@@ -93,7 +93,7 @@
       "llmsLabel": "AI / LLM Docs Index (/llms.txt)"
     },
     "vi": {
-      "eyebrow": "NidoOS 1.0.0 LTS · Tự tra cứu & Hỗ trợ",
+      "eyebrow": "NidoOS 1.0.1 LTS · Tự tra cứu & Hỗ trợ",
       "title": "Bạn cần hỗ trợ điều gì?",
       "sub": "Hướng dẫn thực chiến cho tạo USB, cài song song an toàn, Wi-Fi/driver phần cứng và khôi phục — kèm trình đọc gói chẩn đoán ngoại tuyến chạy 100% cục bộ trên trình duyệt.",
       "searchPlaceholder": "Tìm hướng dẫn, mã lỗi, Wi-Fi, BitLocker, GRUB, máy in... (nhấn /)",
@@ -112,7 +112,7 @@
       "bundleAttach": "Đính kèm vào phiếu hỗ trợ bên dưới",
       "bundleClean": "Tệp chẩn đoán ổn định (0 FAIL / 0 WARN).",
       "guidesHeading": "Hướng dẫn & Giải pháp",
-      "guidesSub": "Đồng bộ trực tiếp với NidoOS 1.0.0 LTS và được nạp sẵn vào NidoAI để trả lời cả khi máy không có mạng.",
+      "guidesSub": "Đồng bộ trực tiếp với NidoOS 1.0.1 LTS và được nạp sẵn vào NidoAI để trả lời cả khi máy không có mạng.",
       "tiersHeading": "Cộng đồng & Hỗ trợ Ưu tiên",
       "tiersSub": "NidoOS hoàn toàn miễn phí và mở đủ mọi tính năng. Chọn kênh hỗ trợ phù hợp với nhu cầu của bạn.",
       "ticketHeading": "Gửi phiếu hỗ trợ kỹ thuật",
@@ -221,8 +221,8 @@
       "category": "install",
       "tags": ["usb", "rufus", "ventoy", "balena", "bios", "uefi", "boot menu", "secure boot", "ahci", "cai dat", "tao usb"],
       "title": {
-        "en": "Create a Bootable USB & Install NidoOS 1.0.0 LTS",
-        "vi": "Tạo USB cài đặt & Cài mới NidoOS 1.0.0 LTS"
+        "en": "Create a Bootable USB & Install NidoOS 1.0.1 LTS",
+        "vi": "Tạo USB cài đặt & Cài mới NidoOS 1.0.1 LTS"
       },
       "summary": {
         "en": "Flash the verified ISO cleanly on Windows, macOS, or Linux, enter your computer's UEFI Boot Menu, and install in ~10 minutes.",
@@ -234,14 +234,14 @@
           "Flash onto an 8 GB+ USB stick using Rufus (Windows, select GPT + UEFI, DD Image mode if prompted), BalenaEtcher (macOS/Linux), or Ventoy.",
           "Restart and tap your Boot Menu key: Dell F12 · HP F9 or Esc · Lenovo F12 or Novo button · ASUS Esc or F8 · Acer F12 · Intel MacBook hold Option (⌥).",
           "In BIOS/UEFI, ensure Storage Mode is AHCI (not Intel RST/RAID) if your internal SSD is hidden in the installer.",
-          "Choose Start NidoOS 1.0.0 (or Vietnamese entry right below), test Wi-Fi/audio in Live mode, then run the NidoOS Installer."
+          "Choose Start NidoOS 1.0.1 (or Vietnamese entry right below), test Wi-Fi/audio in Live mode, then run the NidoOS Installer."
         ],
         "vi": [
           "Tải NidoOS-desktop-amd64.iso (PC, laptop Intel/AMD, MacBook Intel) hoặc arm64 (máy ảo Apple Silicon) tại trang Bắt đầu (/vi/hardware).",
           "Ghi ra USB từ 8 GB trở lên bằng Rufus (Windows: chọn GPT + UEFI, chế độ DD nếu được hỏi), BalenaEtcher (macOS/Linux) hoặc Ventoy.",
           "Khởi động lại và bấm liên tục phím Boot Menu: Dell F12 · HP F9 hoặc Esc · Lenovo F12 hoặc nút Novo · ASUS Esc/F8 · Acer F12 · MacBook Intel giữ phím Option (⌥).",
           "Nếu trình cài đặt không thấy ổ SSD nội bộ trên laptop Intel, vào BIOS đổi Storage Mode từ Intel RST/RAID sang AHCI.",
-          "Chọn Start NidoOS 1.0.0 (hoặc dòng Tiếng Việt ngay bên dưới), thử nhanh Wi-Fi/loa ở chế độ Live rồi bấm Cài đặt NidoOS."
+          "Chọn Start NidoOS 1.0.1 (hoặc dòng Tiếng Việt ngay bên dưới), thử nhanh Wi-Fi/loa ở chế độ Live rồi bấm Cài đặt NidoOS."
         ]
       },
       "commands": [
@@ -266,13 +266,13 @@
       },
       "steps": {
         "en": [
-          "Download SHA256SUMS.txt into the same folder as your NidoOS ISO from downloads.nido-holdings.com/releases/v1.0.0/SHA256SUMS.txt.",
+          "Download SHA256SUMS.txt into the same folder as your NidoOS ISO from downloads.nido-holdings.com/releases/v1.0.1/SHA256SUMS.txt.",
           "On Linux/NidoOS: run sha256sum --ignore-missing -c SHA256SUMS.txt and confirm OK.",
           "On macOS: run shasum -a 256 NidoOS-desktop-amd64.iso and compare with SHA256SUMS.txt.",
           "On Windows PowerShell: run Get-FileHash .\\NidoOS-desktop-amd64.iso -Algorithm SHA256."
         ],
         "vi": [
-          "Tải tệp SHA256SUMS.txt vào cùng thư mục chứa tệp ISO từ downloads.nido-holdings.com/releases/v1.0.0/SHA256SUMS.txt.",
+          "Tải tệp SHA256SUMS.txt vào cùng thư mục chứa tệp ISO từ downloads.nido-holdings.com/releases/v1.0.1/SHA256SUMS.txt.",
           "Trên Linux/NidoOS: chạy sha256sum --ignore-missing -c SHA256SUMS.txt và kiểm tra kết quả OK.",
           "Trên macOS: chạy shasum -a 256 NidoOS-desktop-amd64.iso rồi so sánh với mã trong SHA256SUMS.txt.",
           "Trên Windows PowerShell: chạy Get-FileHash .\\NidoOS-desktop-amd64.iso -Algorithm SHA256."
@@ -359,13 +359,13 @@
       },
       "steps": {
         "en": [
-          "NidoOS 1.0.0 LTS ships detect-broadcom-wl to automatically blacklist conflicting modules and load wl on Live USB and installed systems.",
+          "NidoOS 1.0.1 LTS ships detect-broadcom-wl to automatically blacklist conflicting modules and load wl on Live USB and installed systems.",
           "If a MacBook Air 2015–2017 still shows no Wi-Fi right after boot, run the single reload command below.",
           "To enable the built-in MacBook Air/Pro PCIe webcam after connecting to Wi-Fi, install nido-facetimehd-dkms from APT (already signed in apt.nido-holdings.com).",
           "If Wi-Fi still cannot connect on an unfamiliar card, open NidoHub → Security, Privacy & Support → Export offline support bundle and inspect it above."
         ],
         "vi": [
-          "NidoOS 1.0.0 LTS đã tích hợp sẵn detect-broadcom-wl để tự chặn module xung đột và nạp wl ngay từ Live USB lẫn sau khi cài.",
+          "NidoOS 1.0.1 LTS đã tích hợp sẵn detect-broadcom-wl để tự chặn module xung đột và nạp wl ngay từ Live USB lẫn sau khi cài.",
           "Nếu máy MacBook Air 2015–2017 vẫn chưa hiện Wi-Fi ngay khi vào màn hình, chạy lệnh nạp lại driver bên dưới.",
           "Sau khi có Wi-Fi, cài thêm webcam tích hợp trên MacBook bằng gói nido-facetimehd-dkms đã có sẵn trên kho APT NidoOS.",
           "Nếu dùng card Wi-Fi lạ vẫn chưa nhận mạng, bấm NidoHub → Bảo mật, Quyền riêng tư & Hỗ trợ → Xuất gói hỗ trợ ngoại tuyến rồi thả tệp vào ô phân tích ở đầu trang này."
@@ -447,19 +447,19 @@
         "vi": "Cập nhật bảo mật, Quay lui Btrfs Snapshot & Khôi phục hệ thống"
       },
       "summary": {
-        "en": "Keep NidoOS 1.0.0 LTS patched automatically, roll back any bad change in one reboot, and create encrypted personal backups.",
+        "en": "Keep NidoOS 1.0.1 LTS patched automatically, roll back any bad change in one reboot, and create encrypted personal backups.",
         "vi": "Cập nhật vá lỗi bảo mật tự động, quay lui trạng thái cũ chỉ với 1 lần khởi động lại và sao lưu dữ liệu cá nhân có mã hóa."
       },
       "steps": {
         "en": [
           "Security updates from Ubuntu 26.04 LTS and apt.nido-holdings.com (resolute-security) arrive automatically without nagging pop-ups.",
-          "To upgrade all packages manually anytime (including upgrading NidoOS 0.2.1 preview to 1.0.0 LTS), run sudo apt update && sudo apt upgrade -y or click Update in NidoHub.",
+          "To upgrade all packages manually anytime (including upgrading NidoOS 0.2.1 preview to 1.0.1 LTS), run sudo apt update && sudo apt upgrade -y or click Update in NidoHub.",
           "On Btrfs installations, NidoOS automatically creates a pre-upgrade snapshot via nido-apt-pre-snapshot. If an update ever causes trouble, select the previous snapshot in GRUB or manage snapshots via nido-snapshot.",
           "For full personal document & config backups to an external USB drive, open NidoHub → Devices & System → Backup & Recovery (encrypted vault via nido-recovery)."
         ],
         "vi": [
           "Các bản vá bảo mật từ Ubuntu 26.04 LTS và kho APT NidoOS (resolute-security) được cập nhật gọn gàng, không làm phiền khi đang làm việc.",
-          "Để cập nhật toàn bộ gói bất cứ lúc nào (bao gồm nâng từ NidoOS 0.2.1 lên 1.0.0 LTS), chạy sudo apt update && sudo apt upgrade -y hoặc bấm Cập nhật trong NidoHub.",
+          "Để cập nhật toàn bộ gói bất cứ lúc nào (bao gồm nâng từ NidoOS 0.2.1 lên 1.0.1 LTS), chạy sudo apt update && sudo apt upgrade -y hoặc bấm Cập nhật trong NidoHub.",
           "Trên máy cài định dạng Btrfs, NidoOS tự tạo điểm chụp trước mỗi lần nâng cấp (nido-apt-pre-snapshot). Nếu gặp lỗi sau cập nhật, chọn lại bản chụp cũ trong GRUB hoặc dùng nido-snapshot.",
           "Để sao lưu dữ liệu và cấu hình cá nhân ra ổ cứng ngoài (có tùy chọn mã hóa), mở NidoHub → Thiết bị & Hệ thống → Sao lưu & Khôi phục (nido-recovery)."
         ]

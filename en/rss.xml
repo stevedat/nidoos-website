@@ -6,7 +6,14 @@
     <atom:link href="https://nidoos.nido-holdings.com/en/rss.xml" rel="self" type="application/rss+xml" />
     <description>Official release announcements, ISO updates, and changelog notes for NidoOS — a calm workspace, ready when you are (Ubuntu 26.04 LTS technical base).</description>
     <language>en-US</language>
-    <lastBuildDate>Mon, 28 Dec 2026 06:55:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 08:50:00 +0000</lastBuildDate>
+    <item>
+      <title>NidoOS 1.0.1 LTS — Official Production Release (amd64 &amp; arm64)</title>
+      <link>https://github.com/stevedat/Nido_OS/releases/tag/v1.0.1</link>
+      <guid isPermaLink="false">nidoos-release-v1.0.1-20261228</guid>
+      <pubDate>Mon, 28 Dec 2026 08:50:00 +0000</pubDate>
+      <description>NidoOS 1.0.1 LTS delivers refreshed dual-arch production ISOs — amd64 (4.38 GiB, 1,694 packages) and arm64 (2.88 GiB, 1,683 packages) — with out-of-the-box App Launcher 5-column geometry, full-color theme icon resolution, and Brave tile deduplication on Live USB (nido-desktop-settings 0.2.107, nido-desktop 0.2.139), offline Help Center knowledge base integrated into nido-kb, NidoHub 0.3.52 support links, nido-boot-ctl CLI documentation parity, and the Turnstile-protected 8-language Help Center (/help).</description>
+    </item>
     <item>
       <title>NidoOS 1.0.0 LTS — Stable Release (amd64 &amp; arm64)</title>
       <link>https://github.com/stevedat/Nido_OS/releases/tag/v1.0.0</link>

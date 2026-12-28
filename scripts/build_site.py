@@ -36,27 +36,27 @@ PRESS_KIT_URL = "https://downloads.nido-holdings.com/press/NidoOS-PressKit-v1.0.
 LANG_ORDER = ("en", "vi", "ja", "ko", "zh", "de", "fr", "es")
 FILTER_ORDER = ("laptop", "macbook", "desktop-intel", "ryzen")
 
-# Live promoted v1.0.0 Stable LTS dual-arch fallback metadata (hydrated live from latest.json at runtime on /hardware).
+# Live promoted v1.0.1 Stable LTS dual-arch fallback metadata (hydrated live from latest.json at runtime on /hardware).
 RELEASE = {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "ubuntu_version": "26.04",
-    "release_id": "v1.0.0",
+    "release_id": "v1.0.1",
     "date": "2026-12-28",
     "cdn_base": "https://downloads.nido-holdings.com",
     "amd64": {
-        "url": "https://downloads.nido-holdings.com/releases/v1.0.0/NidoOS-desktop-amd64.iso",
+        "url": "https://downloads.nido-holdings.com/releases/v1.0.1/NidoOS-desktop-amd64.iso",
         "size_label": "4.38 GiB",
-        "sha256": "033c3012efd673ef174b74d8595d90652fa5b358da87f6ff694943240eea8dab",
-        "manifest_url": "https://downloads.nido-holdings.com/releases/v1.0.0/NidoOS-desktop-amd64.manifest",
+        "sha256": "52d087209487a5539fdb7ca3c03e6585a1fe8ceccd1ba5ce83afe5cdb87ed2a8",
+        "manifest_url": "https://downloads.nido-holdings.com/releases/v1.0.1/NidoOS-desktop-amd64.manifest",
     },
     "arm64": {
-        "url": "https://downloads.nido-holdings.com/releases/v1.0.0/NidoOS-desktop-arm64.iso",
+        "url": "https://downloads.nido-holdings.com/releases/v1.0.1/NidoOS-desktop-arm64.iso",
         "size_label": "2.88 GiB",
-        "sha256": "38336910caac050b89d9020ff2dac600b87ea0dc185af6c4d381a2f304e2cb50",
-        "manifest_url": "https://downloads.nido-holdings.com/releases/v1.0.0/NidoOS-desktop-arm64.manifest",
+        "sha256": "594db76c8e54642fe69a7b252b9ee8ee988a8c4bf4a1e7d92feb152bae3b312d",
+        "manifest_url": "https://downloads.nido-holdings.com/releases/v1.0.1/NidoOS-desktop-arm64.manifest",
     },
-    "checksums_url": "https://downloads.nido-holdings.com/releases/v1.0.0/SHA256SUMS.txt",
-    "release_manifest_url": "https://downloads.nido-holdings.com/releases/v1.0.0/release-manifest.json",
+    "checksums_url": "https://downloads.nido-holdings.com/releases/v1.0.1/SHA256SUMS.txt",
+    "release_manifest_url": "https://downloads.nido-holdings.com/releases/v1.0.1/release-manifest.json",
     "video_base": "https://downloads.nido-holdings.com/web-media/v2",
 }
 
