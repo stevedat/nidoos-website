@@ -933,7 +933,7 @@ def render_help_page(loc: dict, all_locales: list[dict], help_data: dict) -> str
           <kbd class="help-kbd" aria-hidden="true">/</kbd>
         </div>
 
-        <div class="hw-filters help-filters" role="group" aria-label="Help categories">
+        <div class="hw-filters help-filters" role="group" aria-label="{esc(ui.get('guidesHeading', 'Help categories'))}">
 {cat_pills_html}
         </div>
 
@@ -1047,7 +1047,7 @@ def render_help_page(loc: dict, all_locales: list[dict], help_data: dict) -> str
               </label>
               <label class="help-field">
                 <span>{esc(ui['ticketOrgCode'])}</span>
-                <input type="text" name="orgCode" placeholder="e.g. SCHOOL-LAB-01" maxlength="64" />
+                <input type="text" name="orgCode" placeholder="{esc('VD: SCHOOL-LAB-01' if lang == 'vi' else 'e.g. SCHOOL-LAB-01')}" maxlength="64" />
               </label>
             </div>
 
@@ -1063,7 +1063,7 @@ def render_help_page(loc: dict, all_locales: list[dict], help_data: dict) -> str
 
             <label class="help-field">
               <span>{esc(ui['ticketDiagLabel'])}</span>
-              <textarea name="diagnostics" rows="3" data-ticket-diagnostics placeholder="Paste or attach support-bundle.txt from above..."></textarea>
+              <textarea name="diagnostics" rows="3" data-ticket-diagnostics placeholder="{esc('Dán hoặc đính kèm tệp support-bundle.txt từ mục trên...' if lang == 'vi' else 'Paste or attach support-bundle.txt from above...')}"></textarea>
             </label>
 
             <div class="help-ticket-footer">
