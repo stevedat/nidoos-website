@@ -10,8 +10,8 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — Calme, et déjà prêt",
-  "metaDescription": "Un système de bureau calme et sans publicité basé sur Ubuntu 26.04 LTS — pensé pour prolonger PC et anciens MacBook, avec NidoOffice, partage LAN et IA sous votre contrôle.",
+  "metaTitle": "NidoOS — Un espace de travail calme, prêt dès que vous l’êtes.",
+  "metaDescription": "Un espace de travail calme, prêt dès que vous l’êtes. Sans publicité, prêt pour le quotidien et une IA selon vos règles.",
   "nav": {
     "homeLabel": "Accueil NidoOS",
     "hardware": "Commencer",
@@ -19,8 +19,8 @@
     "langLabel": "Langue"
   },
   "hero": {
-    "title": "Le calme pour travailler.",
-    "sub": "Tout est déjà prêt. Rien ne vous interrompt.",
+    "title": "Un espace calme, prêt dès que vous l’êtes.",
+    "sub": "Ouvrez et travaillez. Rien ne vous interrompt.",
     "primaryCta": "Commencer",
     "secondaryCta": "Aperçu",
     "heroVideoAlt": "Bureau NidoOS"

@@ -10,8 +10,8 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — 静かで、すぐ使える",
-  "metaDescription": "Ubuntu 26.04 LTSベースの静かで広告のないデスクトップOS。古いPCやMacBookにも対応し、NidoOffice、LANファイル共有、自分で選べるAIを標準搭載。",
+  "metaTitle": "NidoOS — 静かで、すぐ使えるワークスペース。",
+  "metaDescription": "静かで、すぐ使えるワークスペース。広告なし、毎日の仕事にそのまま対応、AIはあなたの意思で制御。",
   "nav": {
     "homeLabel": "NidoOS ホーム",
     "hardware": "はじめる",
@@ -19,8 +19,8 @@
     "langLabel": "言語"
   },
   "hero": {
-    "title": "静かに、仕事へ。",
-    "sub": "必要なものはもう揃っています。余計な邪魔はありません。",
+    "title": "静かで、すぐ使えるワークスペース。",
+    "sub": "開けばすぐに仕事へ。余計な邪魔はありません。",
     "primaryCta": "はじめる",
     "secondaryCta": "見る",
     "heroVideoAlt": "NidoOS デスクトップ画面"

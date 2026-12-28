@@ -10,8 +10,8 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — Ruhig und sofort bereit",
-  "metaDescription": "Ein ruhiges, werbefreies Desktop-Betriebssystem auf Basis von Ubuntu 26.04 LTS — für ältere Laptops und PCs, mit NidoOffice, LAN-Dateifreigabe und selbstbestimmter KI.",
+  "metaTitle": "NidoOS — Ein ruhiger Arbeitsplatz, sofort bereit.",
+  "metaDescription": "Ein ruhiger Arbeitsplatz, sofort bereit. Ohne Werbung, bereit für die tägliche Arbeit und mit KI ganz nach deinen Regeln.",
   "nav": {
     "homeLabel": "NidoOS Startseite",
     "hardware": "Starten",
@@ -19,8 +19,8 @@
     "langLabel": "Sprache"
   },
   "hero": {
-    "title": "Ruhe zum Arbeiten.",
-    "sub": "Alles Wichtige ist schon da. Nichts steht im Weg.",
+    "title": "Ein ruhiger Arbeitsplatz, sofort bereit.",
+    "sub": "Aufklappen und loslegen. Nichts steht im Weg.",
     "primaryCta": "Starten",
     "secondaryCta": "Vorschau",
     "heroVideoAlt": "NidoOS Desktop-Arbeitsfläche"

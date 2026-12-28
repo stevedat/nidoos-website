@@ -10,8 +10,8 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — Calm, and ready",
-  "metaDescription": "A calm, ad-free desktop OS on Ubuntu 26.04 LTS — built for older laptops and PCs, with NidoOffice, cross-device LAN file sharing, and AI strictly on your terms.",
+  "metaTitle": "NidoOS — A calm workspace, ready when you are.",
+  "metaDescription": "A calm workspace, ready when you are. Zero ads, ready for everyday work, and AI strictly on your terms.",
   "nav": {
     "homeLabel": "NidoOS home",
     "hardware": "Get started",
@@ -19,8 +19,8 @@
     "langLabel": "Language"
   },
   "hero": {
-    "title": "A calmer desktop.",
-    "sub": "Everything you need is already here. Nothing gets in the way.",
+    "title": "A calm workspace, ready when you are.",
+    "sub": "Open it and get to work. Nothing gets in the way.",
     "primaryCta": "Get started",
     "secondaryCta": "Preview",
     "heroVideoAlt": "NidoOS desktop workspace"

@@ -29,6 +29,7 @@ HELP_DATA_PATH = ROOT / "data" / "help.json"
 
 REPO_URL = "https://github.com/stevedat/Nido_OS"
 SITE_URL = "https://nidoos.nido-holdings.com"
+PRESS_KIT_URL = "https://downloads.nido-holdings.com/press/NidoOS-PressKit-v1.0.0.zip"
 
 LANG_ORDER = ("en", "vi", "ja", "ko", "zh", "de", "fr", "es")
 FILTER_ORDER = ("laptop", "macbook", "desktop-intel", "ryzen")
@@ -285,6 +286,7 @@ def build_footer(loc: dict, *, page_kind: str, help_data: dict | None = None) ->
         <nav class="footer-links" aria-label="Footer">
 {hw_link}{help_link}          <a href="{REPO_URL}/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
           <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="{PRESS_KIT_URL}">Press Kit</a>
           <a href="/llms.txt">llms.txt</a>
           <a href="{REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">{esc(ft['license'])}</a>
         </nav>
@@ -1103,6 +1105,7 @@ def render_llms_txt(help_data: dict, hardware: dict) -> str:
         "- Signed APT Repository: https://apt.nido-holdings.com",
         f"- Public ISO Builder & Issue Tracker: {REPO_URL}",
         f"- Community Forum (GitHub Discussions): {REPO_URL}/discussions",
+        f"- Press Kit (logos, wallpapers, fact sheets, infographics): {PRESS_KIT_URL}",
         "- Privacy-First Telemetry Stats (Aggregate Zero-PII): https://telemetry.nido-holdings.com/v1/os/stats",
         "",
         "## Hardware Highlights",

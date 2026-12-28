@@ -10,8 +10,8 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — Calma, y todo listo",
-  "metaDescription": "Un sistema de escritorio tranquilo y sin anuncios sobre Ubuntu 26.04 LTS — ideal para portátiles y MacBook antiguos, con NidoOffice, envío LAN multidispositivo e IA bajo tu control.",
+  "metaTitle": "NidoOS — Un espacio de trabajo en calma, listo cuando tú lo estés.",
+  "metaDescription": "Un espacio de trabajo en calma, listo cuando tú lo estés. Sin anuncios, listo para tu día a día y con IA bajo tu control.",
   "nav": {
     "homeLabel": "Inicio NidoOS",
     "hardware": "Empezar",
@@ -19,8 +19,8 @@
     "langLabel": "Idioma"
   },
   "hero": {
-    "title": "Calma para trabajar.",
-    "sub": "Todo lo que necesitas ya está listo. Nada estorba.",
+    "title": "Un espacio en calma, listo cuando tú lo estés.",
+    "sub": "Ábrelo y ponte a trabajar. Nada estorba.",
     "primaryCta": "Empezar",
     "secondaryCta": "Ver",
     "heroVideoAlt": "Escritorio NidoOS"

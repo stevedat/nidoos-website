@@ -10,8 +10,8 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — 静谧，且已就绪",
-  "metaDescription": "基于 Ubuntu 26.04 LTS 的纯净无广告桌面操作系统 — 兼顾旧笔记本与 Intel MacBook，内置 NidoOffice、跨设备局域网快传与由你掌控的 AI。",
+  "metaTitle": "NidoOS — 静谧且随时就绪的工作空间。",
+  "metaDescription": "静谧且随时就绪的工作空间。无广告、开机即用，AI 完全由你掌控。",
   "nav": {
     "homeLabel": "NidoOS 首页",
     "hardware": "开始",
@@ -19,8 +19,8 @@
     "langLabel": "语言"
   },
   "hero": {
-    "title": "静下来，专注工作。",
-    "sub": "你所需的一切都已就绪，毫无打扰。",
+    "title": "静谧且随时就绪的工作空间。",
+    "sub": "打开即可专注工作，毫无打扰。",
     "primaryCta": "开始",
     "secondaryCta": "预览",
     "heroVideoAlt": "NidoOS 桌面工作空间"

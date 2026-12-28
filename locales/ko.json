@@ -10,8 +10,8 @@
   "mediaLang": "en",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-en.jpg",
   "rssPath": "/en/rss.xml",
-  "metaTitle": "NidoOS — 고요하고, 바로 준비된",
-  "metaDescription": "Ubuntu 26.04 LTS 기반의 광고 없는 차분한 데스크톱 OS. 구형 노트북과 MacBook도 가볍게 실행되며 NidoOffice, LAN 파일 공유, 선택형 AI를 기본 제공합니다.",
+  "metaTitle": "NidoOS — 고요하고, 언제든 준비된 작업 공간.",
+  "metaDescription": "고요하고, 언제든 준비된 작업 공간. 광고 없이 바로 일하고, AI는 완전히 당신의 기준대로.",
   "nav": {
     "homeLabel": "NidoOS 홈",
     "hardware": "시작하기",
@@ -19,8 +19,8 @@
     "langLabel": "언어"
   },
   "hero": {
-    "title": "고요하게, 일에 집중.",
-    "sub": "필요한 건 이미 준비되어 있습니다. 방해는 없습니다.",
+    "title": "고요하고, 언제든 준비된 작업 공간.",
+    "sub": "열면 바로 일에 집중. 방해는 없습니다.",
     "primaryCta": "시작하기",
     "secondaryCta": "둘러보기",
     "heroVideoAlt": "NidoOS 데스크톱 화면"

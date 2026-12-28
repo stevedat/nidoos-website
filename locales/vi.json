@@ -10,8 +10,8 @@
   "mediaLang": "vi",
   "ogImage": "https://nidoos.nido-holdings.com/assets/og-desktop-vi.jpg",
   "rssPath": "/vi/rss.xml",
-  "metaTitle": "NidoOS — Tĩnh tại & Sẵn sàng",
-  "metaDescription": "Hệ điều hành máy tính tĩnh tại, không quảng cáo trên nền Ubuntu 26.04 LTS — chạy mượt trên laptop & MacBook cũ, sẵn NidoOffice, gửi tệp đa thiết bị và AI do bạn làm chủ.",
+  "metaTitle": "NidoOS — Không gian làm việc tĩnh lặng và sẵn sàng.",
+  "metaDescription": "Không gian làm việc tĩnh lặng và sẵn sàng. Không quảng cáo, mở lên là làm việc, và AI hoàn toàn do bạn kiểm soát.",
   "nav": {
     "homeLabel": "Trang chủ NidoOS",
     "hardware": "Bắt đầu",
@@ -19,8 +19,8 @@
     "langLabel": "Ngôn ngữ"
   },
   "hero": {
-    "title": "Tĩnh tại để làm việc.",
-    "sub": "Mọi thứ đã sẵn sàng. Không gì làm phiền.",
+    "title": "Không gian làm việc tĩnh lặng và sẵn sàng.",
+    "sub": "Mở lên là làm việc. Không gì làm phiền.",
     "primaryCta": "Bắt đầu",
     "secondaryCta": "Xem qua",
     "heroVideoAlt": "Không gian làm việc NidoOS"
