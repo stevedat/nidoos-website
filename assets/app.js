@@ -1,27 +1,27 @@
 (function () {
   "use strict";
 
-  const LATEST_JSON_URL = "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/latest.json";
+  const LATEST_JSON_URL = "https://downloads.nido-holdings.com/latest.json";
 
   const state = {
     arch: "amd64",
     releaseId: "v0.2.1",
     version: "0.2.1",
     ubuntuVersion: "26.04",
-    checksumsUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/SHA256SUMS.txt",
-    manifestUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/release-manifest.json",
+    checksumsUrl: "https://downloads.nido-holdings.com/releases/v0.2.1/SHA256SUMS.txt",
+    manifestUrl: "https://downloads.nido-holdings.com/releases/v0.2.1/release-manifest.json",
     artifacts: {
       amd64: {
-        url: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.iso",
-        sizeBytes: 4709046272,
-        sha256: "08b17e9f3915151513d9d3c47060033b1fa71e6f2c397b4e655f0c645598ae57",
-        pkgManifestUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-amd64.manifest",
+        url: "https://downloads.nido-holdings.com/releases/v0.2.1/NidoOS-desktop-amd64.iso",
+        sizeBytes: 4707178496,
+        sha256: "38119b6d99d8577af817f8388fb513526ae0a3a804143f6e245f1022b821b4a8",
+        pkgManifestUrl: "https://downloads.nido-holdings.com/releases/v0.2.1/NidoOS-desktop-amd64.manifest",
       },
       arm64: {
-        url: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-arm64.iso",
-        sizeBytes: 3082553344,
-        sha256: "98f79701497dfca1f42e82d2210cbe54f580010c6fc3fb750d58092b3cbd6a74",
-        pkgManifestUrl: "https://pub-1972d169061247c2aec05aa7ba69026f.r2.dev/releases/v0.2.1/NidoOS-desktop-arm64.manifest",
+        url: "https://downloads.nido-holdings.com/releases/v0.2.1/NidoOS-desktop-arm64.iso",
+        sizeBytes: 3091062784,
+        sha256: "f0242ff5133f603865f3c7b9b5eb3730176feff6d2ab4c6dbf71ee79fb1094de",
+        pkgManifestUrl: "https://downloads.nido-holdings.com/releases/v0.2.1/NidoOS-desktop-arm64.manifest",
       },
     },
   };
