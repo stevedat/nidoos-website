@@ -1139,6 +1139,11 @@
     if (window.location.hash && window.location.hash.length > 1) {
       openArticle(window.location.hash.slice(1));
     }
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash && window.location.hash.length > 1) {
+        openArticle(window.location.hash.slice(1));
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {

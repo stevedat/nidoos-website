@@ -950,10 +950,13 @@ def render_help_page(loc: dict, all_locales: list[dict], help_data: dict) -> str
 {cat_pills_html}
         </div>
 
-        <p class="help-ai-banner">
-          <span>{esc(ui['aiNote'])}</span>
-          <a href="/llms.txt">{esc(ui['llmsLabel'])}</a>
-        </p>
+        <div class="help-ai-banner">
+          <div class="help-ai-copy">
+            <span class="help-ai-icon" aria-hidden="true">✦</span>
+            <span>{esc(ui['aiNote'])}</span>
+          </div>
+          <a class="help-ai-action" href="#nidoai-local-cloud-off">{esc(ui.get('aiCtaLabel') or ui['llmsLabel'])} &rarr;</a>
+        </div>
       </div>
     </section>
 
