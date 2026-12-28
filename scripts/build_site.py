@@ -29,9 +29,9 @@ HELP_DATA_PATH = ROOT / "data" / "help.json"
 
 REPO_URL = "https://github.com/stevedat/Nido_OS"
 SITE_URL = "https://nidoos.nido-holdings.com"
-PRESS_KIT_VI_URL = "https://downloads.nido-holdings.com/press/NidoOS-MediaKit-v1.0.0-VI.zip"
-PRESS_KIT_EN_URL = "https://downloads.nido-holdings.com/press/NidoOS-MediaKit-v1.0.0-EN.zip"
-PRESS_KIT_URL = "https://downloads.nido-holdings.com/press/NidoOS-PressKit-v1.0.0.zip"
+PRESS_KIT_VI_URL = "https://downloads.nido-holdings.com/press/NidoOS-MediaKit-v1.0.1-VI.zip"
+PRESS_KIT_EN_URL = "https://downloads.nido-holdings.com/press/NidoOS-MediaKit-v1.0.1-EN.zip"
+PRESS_KIT_URL = "https://downloads.nido-holdings.com/press/NidoOS-PressKit-v1.0.1.zip"
 
 LANG_ORDER = ("en", "vi", "ja", "ko", "zh", "de", "fr", "es")
 FILTER_ORDER = ("laptop", "macbook", "desktop-intel", "ryzen")

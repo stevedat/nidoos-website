@@ -14,9 +14,9 @@
 - Signed APT Repository: https://apt.nido-holdings.com
 - Public ISO Builder & Issue Tracker: https://github.com/stevedat/Nido_OS
 - Community Forum (GitHub Discussions): https://github.com/stevedat/Nido_OS/discussions
-- Media Kit — English (logos, wallpapers, screenshots, videos, infographics, fact sheet): https://downloads.nido-holdings.com/press/NidoOS-MediaKit-v1.0.0-EN.zip
-- Media Kit — Tiếng Việt (logo, hình nền, ảnh, video, infographic, tờ thông tin): https://downloads.nido-holdings.com/press/NidoOS-MediaKit-v1.0.0-VI.zip
-- Combined Bilingual Press Kit: https://downloads.nido-holdings.com/press/NidoOS-PressKit-v1.0.0.zip
+- Media Kit — English (logos, wallpapers, screenshots, videos, infographics, fact sheet): https://downloads.nido-holdings.com/press/NidoOS-MediaKit-v1.0.1-EN.zip
+- Media Kit — Tiếng Việt (logo, hình nền, ảnh, video, infographic, tờ thông tin): https://downloads.nido-holdings.com/press/NidoOS-MediaKit-v1.0.1-VI.zip
+- Combined Bilingual Press Kit: https://downloads.nido-holdings.com/press/NidoOS-PressKit-v1.0.1.zip
 - Privacy-First Telemetry Stats (Aggregate Zero-PII): https://telemetry.nido-holdings.com/v1/os/stats
 
 ## Hardware Highlights
